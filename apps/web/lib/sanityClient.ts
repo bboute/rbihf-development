@@ -224,7 +224,8 @@ export async function getPostBySlug(slug: string) {
     slug,
     excerpt,
     publishedAt,
-    body,
+    "body": coalesce(content, body),
+    categories[]->{ _id, title, slug },
     "imageUrl": mainImage.asset->url
   }`
 
