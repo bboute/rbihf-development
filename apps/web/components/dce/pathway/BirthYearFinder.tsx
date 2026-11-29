@@ -1,0 +1,183 @@
+"use client"
+
+import type { CSSProperties, JSX } from "react"
+import Link from "next/link"
+import { useMemo, useState } from "react"
+
+const HEAD = "var(--font-heading), 'Inter Tight', sans-serif"
+const R = "#C8102E"
+
+type Look = "club" | "tp" | "nt" | "senior"
+type Cat = { name: string; kind: string; look: Look; href: string }
+
+/** Season that is running now: a new season starts in August. */
+function currentSeason(now = new Date()): number {
+  return now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1
+}
+
+function category(age: number, girls: boolean): Cat {
+  if (age <= 13) return { name: "Club", kind: "Your club", look: "club", href: "/talent-pool#selection" }
+  if (age <= 16)
+    return girls
+      ? { name: "Girls U14–16", kind: "Talent Pool", look: "tp", href: "/talentpools/girls" }
+      : { name: `U${age}`, kind: "Talent Pool", look: "tp", href: `/talentpools/u${age}` }
+  if (age <= 18)
+    return {
+      name: girls ? "U18 Women" : "U18 Men",
+      kind: "National team",
+      look: "nt",
+      href: girls ? "/national-teams/u18w" : "/national-teams/u18m",
+    }
+  if (age <= 20 && !girls) return { name: "U20 Men", kind: "National team", look: "nt", href: "/national-teams/u20" }
+  return { name: "Senior", kind: "Club & senior hockey", look: "senior", href: "https://www.rbihf.be" }
+}
+
+const LOOKS: Record<Look, CSSProperties> = {
+  club: { background: "#FFFFFF", color: "#5A606B", boxShadow: "inset 0 0 0 1px #D8DADE" },
+  tp: { background: "#F6F4F3", color: "#16181C" },
+  nt: { background: "#16181C", color: "#FFFFFF" },
+  senior: { background: "#FFFFFF", color: "#5A606B", boxShadow: "inset 0 0 0 1px #D8DADE" },
+}
+
+const tab = (on: boolean): CSSProperties => ({
+  appearance: "none",
+  background: "none",
+  border: 0,
+  borderBottom: `2px solid ${on ? R : "transparent"}`,
+  marginBottom: -1,
+  padding: "0 0 12px",
+  font: "inherit",
+  fontSize: 16,
+  fontWeight: 600,
+  cursor: "pointer",
+  color: on ? "#16181C" : "#8C919A",
+})
+
+const chip = (on: boolean): CSSProperties => ({
+  appearance: "none",
+  font: "inherit",
+  fontFamily: HEAD,
+  fontSize: 18,
+  fontWeight: 600,
+  letterSpacing: "-0.01em",
+  padding: "12px 20px",
+  cursor: "pointer",
+  border: `1px solid ${on ? "#16181C" : "#D8DADE"}`,
+  background: on ? "#16181C" : "#FFFFFF",
+  color: on ? "#FFFFFF" : "#16181C",
+})
+
+export function BirthYearFinder(): JSX.Element {
+  const season = currentSeason()
+  const years = useMemo(() => Array.from({ length: 9 }, (_, i) => season - 19 + i), [season])
+  const [route, setRoute] = useState<"boys" | "girls">("boys")
+  const [year, setYear] = useState<number>(season - 14)
+  const girls = route === "girls"
+
+  const road = Array.from({ length: 6 }, (_, i) => {
+    const s = season + i
+    const c = category(s - year + 1, girls)
+    return { season: `${s}–${String(s + 1).slice(2)}`, cat: c, now: i === 0 }
+  })
+  const cur = category(season - year + 1, girls)
+  const copy: Record<Look, [string, string, string, string]> = {
+    club: [
+      "This season you play in your club.",
+      "The Talent Pool starts at U14. Keep developing: clubs put players forward for the selection day.",
+      "How players get in",
+      "/talent-pool#selection",
+    ],
+    tp: [
+      `This season you are ${cur.name}.`,
+      "If you are in the Talent Pool, you train with us on Talent Pool days and camps, next to club hockey.",
+      `Go to ${cur.name}`,
+      cur.href,
+    ],
+    nt: [
+      `This season you are ${cur.name} age.`,
+      "Players are called up for national team camps and the IIHF World Championship.",
+      `Go to ${cur.name}`,
+      cur.href,
+    ],
+    senior: [
+      "You have finished the youth pathway.",
+      "The next step is senior hockey, in your club and with the senior national team.",
+      "Senior national teams on rbihf.be",
+      "https://www.rbihf.be",
+    ],
+  }
+  const [lead, body, linkLabel, href] = copy[cur.look]
+  const external = href.startsWith("http")
+
+  return (
+    <section aria-labelledby="finder" style={{ position: "relative", marginTop: -136, padding: "0 40px" }}>
+      <div className="dce-panel-in" style={{ maxWidth: 1280, margin: "0 auto", background: "#FFFFFF", boxShadow: "0 24px 48px rgba(18,19,22,0.10)", padding: "48px 36px 44px", boxSizing: "border-box" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: "20px 48px", marginBottom: 28 }}>
+          <div style={{ flex: "1 1 420px", display: "flex", flexDirection: "column", gap: 8 }}>
+            <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: R }}>Find your place</span>
+            <h2 id="finder" style={{ margin: 0, fontFamily: HEAD, fontWeight: 600, fontSize: 36, letterSpacing: "-0.03em", lineHeight: 1.05 }}>
+              When were you born?
+            </h2>
+          </div>
+          <div role="tablist" aria-label="Pathway" style={{ display: "flex", gap: 28, borderBottom: "1px solid #D8DADE" }}>
+            {(["boys", "girls"] as const).map((id) => (
+              <button key={id} type="button" role="tab" aria-selected={route === id} onClick={() => setRoute(id)} style={tab(route === id)}>
+                {id === "boys" ? "Boys" : "Girls"}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div role="radiogroup" aria-label="Birth year" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 36 }}>
+          {years.map((y) => (
+            <button key={y} type="button" role="radio" aria-checked={y === year} onClick={() => setYear(y)} style={chip(y === year)}>
+              {y}
+            </button>
+          ))}
+        </div>
+
+        <ol aria-label="Your seasons" style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: 6 }}>
+          {road.map((r) => (
+            <li
+              key={r.season}
+              style={{
+                flex: "1 1 150px",
+                minHeight: 132,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "flex-end",
+                gap: 6,
+                padding: "20px 22px",
+                boxSizing: "border-box",
+                position: "relative",
+                ...(r.now ? { background: R, color: "#FFFFFF" } : LOOKS[r.cat.look]),
+              }}
+            >
+              <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: "0.04em", opacity: 0.8 }}>{r.season}</span>
+              <span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 30, letterSpacing: "-0.03em", lineHeight: 1 }}>{r.cat.name}</span>
+              <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", opacity: 0.85 }}>
+                {r.now ? `This season · ${r.cat.kind}` : r.cat.kind}
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 40px", marginTop: 32, paddingTop: 28, borderTop: "1px solid #E5E6E9" }}>
+          <p style={{ margin: "0 auto 0 0", flex: "1 1 480px", fontSize: 17, lineHeight: 1.55, color: "#3E434B" }}>
+            <strong style={{ color: "#16181C", fontWeight: 600 }}>{lead}</strong> {body}
+          </p>
+          {external ? (
+            <a href={href} target="_blank" rel="noreferrer" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 600, textDecoration: "none" }}>
+              {linkLabel} ↗
+            </a>
+          ) : (
+            <Link href={href} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 600, textDecoration: "none" }}>
+              {linkLabel}
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke={R} strokeWidth="1.6" /></svg>
+            </Link>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
