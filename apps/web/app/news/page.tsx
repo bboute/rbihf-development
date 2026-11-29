@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default async function NewsPage(): Promise<JSX.Element> {
   const posts = (await getAllPosts()) as NewsPost[]
   return (
-    <main className="dce-page" style={{ background: "#FFFFFF" }}>
+    <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
       <NewsList posts={posts} />
     </main>
   )

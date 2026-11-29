@@ -77,3 +77,6 @@
 .dce-page summary::-webkit-details-marker { display: none; }
 .dce-page summary > span[aria-hidden] svg { transition: transform 0.25s ease; }
 .dce-page details[open] summary > span[aria-hidden] svg { transform: rotate(45deg); }
+
+/* Pagefind excerpts highlight matches with <mark>. */
+.dce-search-excerpt mark { background: #F4DEE1; color: #16181C; padding: 0 2px; }

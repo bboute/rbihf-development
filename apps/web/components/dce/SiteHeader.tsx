@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
+import { useEffect } from "react"
 
 const NAV = [
   { label: "Talent Pool", href: "/talent-pool" },
@@ -14,6 +15,21 @@ const NAV = [
 /** Top bar and main header, ported 1:1 from the A+ Belgian red design. */
 export function SiteHeader() {
   const pathname = usePathname() ?? "/"
+  const router = useRouter()
+
+  // "/" opens search from anywhere, unless the visitor is typing in a field.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null
+      const typing = el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault()
+        router.push("/search")
+      }
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [router])
   return (
     <div className="dce dce-site-header">
 <div style={{ background: "#16181C" }}>

@@ -12,7 +12,7 @@ export function GoaliePage({
   entries: CalendarEntry[]
 }): JSX.Element {
   return (
-    <main className="dce-page" style={{ background: "#FFFFFF" }}>
+    <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
 <section style={{ position: "relative", background: "#16181C", color: "#FFFFFF", overflow: "hidden" }}>
 <div style={{ position: "absolute", inset: "0", background: "#2A2E34" }}></div>
 

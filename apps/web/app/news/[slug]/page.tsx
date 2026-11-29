@@ -43,7 +43,7 @@ export default async function NewsArticlePage({ params }: PageProps): Promise<JS
   const meta = [date, readingTime(post.body)].filter(Boolean).join(" · ")
 
   return (
-    <main className="dce-page" style={{ background: "#FFFFFF" }}>
+    <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
       <article>
         <header style={{ padding: "0 40px" }}>
           <div style={{ maxWidth: 1280, margin: "0 auto", padding: "72px 36px 48px", boxSizing: "border-box" }}>

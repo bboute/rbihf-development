@@ -30,7 +30,7 @@ export default async function Page(): Promise<JSX.Element> {
   ])
 
   return (
-    <main className="dce-page" style={{ background: "#FFFFFF" }}>
+    <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
       <HomeHero videoUrl={homePage?.heroVideoUrl} nextUp={nextUpFrom(entries)} />
       <ProgramsPanel />
       <PathwaySteps />

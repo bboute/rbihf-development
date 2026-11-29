@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default async function CalendarPage(): Promise<JSX.Element> {
   const entries = await getCalendarEntries()
   return (
-    <main className="dce-page" style={{ background: "#FFFFFF" }}>
+    <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
 <section style={{ position: "relative", background: "#16181C", color: "#FFFFFF", overflow: "hidden" }}>
 <svg aria-hidden="true" width="100%" height="100%" style={{ position: "absolute", inset: "0" }}>
 <defs>
