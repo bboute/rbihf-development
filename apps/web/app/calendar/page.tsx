@@ -1,73 +1,47 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { YearPlanner } from "@/components/calendar/YearPlanner";
-import {
-  getEventLabels,
-  getCalendarEntries,
-  getCalendarPageContent,
-} from "@/lib/sanityClient";
+import type { JSX } from "react"
+import type { Metadata } from "next"
+import Link from "next/link"
+import { getCalendarEntries } from "@/lib/sanityClient"
+import { CalendarBrowser } from "@/components/dce/calendar/CalendarBrowser"
+
+export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: "Calendar | RBIHF Development Centre of Excellence",
-  description:
-    "Explore events, camps and games across all age groups in the RBIHF year planner.",
-};
+  title: "Calendar — Development Center of Excellence",
+  description: "Every Talent Pool day, test day, camp and tournament of the season. Filter on what matters to you and subscribe.",
+}
 
-export default async function CalendarPage() {
-  const [events, { copy, heroImageUrl, heroImagePosition }, labels] =
-    await Promise.all([
-      getCalendarEntries(),
-      getCalendarPageContent(),
-      getEventLabels(),
-    ]);
-
+export default async function CalendarPage(): Promise<JSX.Element> {
+  const entries = await getCalendarEntries()
   return (
-    <main className="min-h-screen bg-background">
-      <section className="relative flex min-h-[60svh] items-end overflow-hidden bg-[#102D35] text-white">
-        <Image
-          src={heroImageUrl ?? "/image.png"}
-          alt={copy.heroImageAlt}
-          fill
-          priority
-          sizes="100vw"
-          style={{ objectPosition: heroImagePosition }}
-          className="object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25"
-        />
-        <div className="relative mx-auto w-full max-w-7xl px-4 pb-3 pt-32 sm:px-6 sm:pb-4 lg:px-8 lg:pb-20">
-          <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-white/70">
-              {copy.heroEyebrow}
-            </p>
-            <h1 className="mt-4 font-heading text-6xl font-bold leading-[0.95] text-white sm:text-7xl lg:text-8xl">
-              Calendar
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80 sm:text-xl">
-              {copy.calendarDescription}
-            </p>
-            <Link
-              href="/talent-pool#planner"
-              className="mt-9 inline-flex items-center gap-2 text-sm font-bold text-white/85 hover:text-white"
-            >
-              {copy.heroPlannerLink}{" "}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-      <div className="section-rhythm mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <YearPlanner
-          events={events}
-          now={Date.now()}
-          copy={copy}
-          labels={labels}
-        />
-      </div>
+    <main className="dce-page" style={{ background: "#FFFFFF" }}>
+<section style={{ position: "relative", background: "#16181C", color: "#FFFFFF", overflow: "hidden" }}>
+<svg aria-hidden="true" width="100%" height="100%" style={{ position: "absolute", inset: "0" }}>
+<defs>
+<pattern id="chDots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.6" fill="#FFFFFF" /></pattern>
+<linearGradient id="chFade" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFFFF" stopOpacity="0.9" /><stop offset="0.7" stopColor="#FFFFFF" stopOpacity="0" /></linearGradient>
+<mask id="chMask"><rect width="100%" height="100%" fill="url(#chFade)" /></mask>
+</defs>
+<rect width="100%" height="100%" fill="url(#chDots)" opacity="0.28" mask="url(#chMask)" />
+</svg>
+<div style={{ position: "relative", padding: "0 40px" }}>
+<div className="dce-hero-in" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 0 184px", display: "flex", flexWrap: "wrap", alignItems: "flex-end" }}>
+<div style={{ flex: "2 1 600px", padding: "0 36px", display: "flex", flexDirection: "column", gap: "22px", boxSizing: "border-box" }}>
+<nav aria-label="Breadcrumb" style={{ fontSize: "14px", color: "#C9CCD1" }}><Link href="/" style={{ color: "#C9CCD1", textDecoration: "none" }}>Home</Link> <span aria-hidden="true">/</span> <span style={{ color: "#FFFFFF" }}>Calendar</span></nav>
+<h1 className="dce-h1" style={{ margin: "0", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "88px", lineHeight: "0.95", letterSpacing: "-0.04em" }}>Calendar</h1>
+<p style={{ margin: "0", fontSize: "18px", lineHeight: "1.55", color: "#E2E4E8", maxWidth: "560px" }}>Every Talent Pool day, test day, camp and tournament of the season. Filter on what matters to you and add it to your own calendar.</p>
+</div>
+<div style={{ flex: "1 1 300px", padding: "4px 36px", borderLeft: "1px solid rgba(255,255,255,0.25)", display: "flex", flexDirection: "column", gap: "8px", boxSizing: "border-box" }}>
+<span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#C9CCD1" }}>Next up</span>
+<span style={{ fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "32px", letterSpacing: "-0.025em", lineHeight: "1.05" }}>Goalie practice</span>
+<span style={{ fontSize: "15px", color: "#C9CCD1" }}>Sun 29 November · [Rink, city]</span>
+</div>
+</div>
+</div>
+</section>
+
+
+<CalendarBrowser entries={entries} />
     </main>
-  );
+  )
 }
