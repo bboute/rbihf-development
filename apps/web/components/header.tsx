@@ -9,6 +9,7 @@ import { HeaderMenu } from "@/components/HeaderMenu"
 import {
   isAcademyEnabled,
   isClubDevelopmentEnabled,
+  isCoachPortalEnabled,
 } from "@/lib/featureFlags"
 
 const primaryLinks = [
@@ -107,7 +108,7 @@ export function Header(): JSX.Element {
             <HeaderMenu />
           </div>
 
-          {isSignedIn && (
+          {isCoachPortalEnabled && isSignedIn && (
             <div className="flex items-center">
               <UserButton />
             </div>

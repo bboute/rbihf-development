@@ -63,11 +63,13 @@ export function Footer(): JSX.Element {
                   Calendar
                 </Link>
               </li>
-              <li>
-                <Link href="/clubs" className="text-white/60 hover:text-white transition-colors">
-                  Find a Club
-                </Link>
-              </li>
+              {isClubDevelopmentEnabled && (
+                <li>
+                  <Link href="/clubs" className="text-white/60 hover:text-white transition-colors">
+                    Find a Club
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 
