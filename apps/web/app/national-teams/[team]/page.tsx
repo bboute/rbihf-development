@@ -1,49 +1,44 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { PathwayDetailPage } from "@/components/PathwayDetailPage";
-import { isNationalTeam } from "@/lib/nationalTeams";
-import { filterCalendarEntries } from "@/lib/calendar";
-import {
-  getEventLabels,
-  getCalendarEntries,
-  getNationalTeamPosts,
-  getPathwayPageContent,
-} from "@/lib/sanityClient";
+import type { JSX } from "react"
+import type { Metadata } from "next"
+import { notFound } from "next/navigation"
+import { filterCalendarEntries, type CalendarEntry } from "@/lib/calendar"
+import { getCalendarEntries } from "@/lib/sanityClient"
+import { nextEventFrom, type NextEvent } from "@/components/dce/shared/nextEvent"
+import { TeamU18Men } from "@/components/dce/nationalteams/TeamU18Men"
+import { TeamU18Women } from "@/components/dce/nationalteams/TeamU18Women"
+import { TeamU20Men } from "@/components/dce/nationalteams/TeamU20Men"
+
+export const revalidate = 300
+
+type Props = { entries: CalendarEntry[]; next: NextEvent | null }
+
+const TEAMS: Record<string, { title: string; description: string; Page: (p: Props) => JSX.Element }> = {
+  u18m: { title: "U18 Men", description: "The first national team: training camps and the IIHF U18 World Championship.", Page: TeamU18Men },
+  u18w: { title: "U18 Women", description: "The national team for girls: training camps and the IIHF U18 Women's World Championship.", Page: TeamU18Women },
+  u20: { title: "U20 Men", description: "The last youth step: the IIHF U20 World Championship, the bridge to senior hockey.", Page: TeamU20Men },
+}
 
 interface TeamPageProps {
-  params: Promise<{ team: string }>;
+  params: Promise<{ team: string }>
 }
 
-export async function generateMetadata({
-  params,
-}: TeamPageProps): Promise<Metadata> {
-  const { team } = await params;
-  if (!isNationalTeam(team)) notFound();
-  const { copy } = await getPathwayPageContent(`national-teams-${team}-page`);
-  return {
-    title: copy.heroTitle || undefined,
-    description: copy.heroDescription || undefined,
-  };
+export function generateStaticParams() {
+  return Object.keys(TEAMS).map((team) => ({ team }))
 }
 
-export default async function NationalTeamPage({ params }: TeamPageProps) {
-  const { team } = await params;
-  if (!isNationalTeam(team)) notFound();
-  const [calendarEntries, posts, content, labels] = await Promise.all([
-    getCalendarEntries(),
-    getNationalTeamPosts(team),
-    getPathwayPageContent(`national-teams-${team}-page`),
-    getEventLabels(),
-  ]);
-  return (
-    <PathwayDetailPage
-      kind="national-teams"
-      slug={team}
-      team={team}
-      content={content}
-      events={filterCalendarEntries(calendarEntries, team)}
-      posts={posts}
-      labels={labels}
-    />
-  );
+export async function generateMetadata({ params }: TeamPageProps): Promise<Metadata> {
+  const { team } = await params
+  const config = TEAMS[team.toLowerCase()]
+  if (!config) notFound()
+  return { title: `${config.title} — Development Center of Excellence`, description: config.description }
+}
+
+export default async function NationalTeamPage({ params }: TeamPageProps): Promise<JSX.Element> {
+  const { team } = await params
+  const slug = team.toLowerCase()
+  const config = TEAMS[slug]
+  if (!config) notFound()
+  const entries = filterCalendarEntries(await getCalendarEntries(), slug)
+  const { Page } = config
+  return <Page entries={entries} next={nextEventFrom(entries)} />
 }
