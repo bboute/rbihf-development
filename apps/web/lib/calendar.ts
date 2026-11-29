@@ -15,7 +15,7 @@ export interface CalendarEntry {
 export type CalendarScope = "all" | "talent-pool" | "national-teams";
 
 const scopeCategories = {
-  "talent-pool": ["u14", "u15", "u16"],
+  "talent-pool": ["u14", "u15", "u16", "girls"],
   "national-teams": ["u18", "u18m", "u18w", "u20"],
 };
 

@@ -21,14 +21,14 @@ type Step = { name: string; kind: Kind; text: string; href: string }
 const ROUTES: Record<"boys" | "girls", Step[]> = {
   boys: [
     { name: "Your club", kind: "club", text: "Play, train and develop in your own club. This is where every player starts.", href: "/pathway" },
-    { name: "Selection day", kind: "sel", text: "Clubs send players, federation scouts call them up. 3 vs 3 on the ice plus physical testing.", href: "/talent-pool#how-players-get-in" },
+    { name: "Selection day", kind: "sel", text: "Clubs send players, federation scouts call them up. 3 vs 3 on the ice plus physical testing.", href: "/talent-pool#selection" },
     { name: "Talent Pool", kind: "tp", text: "U14, U15 and U16. Talent Pool days, camps and the goalie track, next to club hockey.", href: "/talent-pool" },
     { name: "U18 Men", kind: "nt", text: "The first national team. Training camps and the IIHF U18 World Championship.", href: "/national-teams/u18m" },
     { name: "U20 Men", kind: "nt", text: "The last youth step: the IIHF U20 World Championship, the bridge to senior hockey.", href: "/national-teams/u20" },
   ],
   girls: [
     { name: "Your club", kind: "club", text: "Play, train and develop in your own club. This is where every player starts.", href: "/pathway" },
-    { name: "Selection day", kind: "sel", text: "Clubs send players, federation scouts call them up. 3 vs 3 on the ice plus physical testing.", href: "/talent-pool#how-players-get-in" },
+    { name: "Selection day", kind: "sel", text: "Clubs send players, federation scouts call them up. 3 vs 3 on the ice plus physical testing.", href: "/talent-pool#selection" },
     { name: "Talent Pool Girls", kind: "tp", text: "One combined Talent Pool for girls U14 to U16, with its own days and camps.", href: "/talentpools/girls" },
     { name: "U18 Women", kind: "nt", text: "The national team for girls: training camps and the IIHF U18 Women's World Championship.", href: "/national-teams/u18w" },
   ],

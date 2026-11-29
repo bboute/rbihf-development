@@ -72,3 +72,8 @@
   .dce-page section,
   .dce footer { padding-left: 16px !important; padding-right: 16px !important; }
 }
+
+/* FAQ accordions use native <details>. */
+.dce-page summary::-webkit-details-marker { display: none; }
+.dce-page summary > span[aria-hidden] svg { transition: transform 0.25s ease; }
+.dce-page details[open] summary > span[aria-hidden] svg { transform: rotate(45deg); }

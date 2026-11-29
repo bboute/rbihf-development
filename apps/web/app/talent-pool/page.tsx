@@ -1,68 +1,17 @@
-import { CalendarDays, FileText, Newspaper } from "lucide-react";
-import { HubHero } from "@/components/HubHero";
-import { TalentPoolHub } from "@/components/talentpools/TalentPoolHub";
-import { ContentSections } from "@/components/sections/ContentSections";
-import {
-  getTalentPoolDocuments,
-  getCalendarEntries,
-  getTalentPoolPosts,
-  getTalentPoolPageContent,
-  getEventLabels,
-} from "@/lib/sanityClient";
-import { scopeCalendarEntries } from "@/lib/calendar";
+import type { JSX } from "react"
+import type { Metadata } from "next"
+import { scopeCalendarEntries } from "@/lib/calendar"
+import { getCalendarEntries } from "@/lib/sanityClient"
+import { TalentPoolHub } from "@/components/dce/talentpool/TalentPoolHub"
 
-export default async function TalentPoolPage() {
-  const [
-    calendarEntries,
-    posts,
-    documents,
-    { copy, heroImageUrl, heroImagePosition, contentSections },
-    labels,
-  ] = await Promise.all([
-    getCalendarEntries(),
-    getTalentPoolPosts(),
-    getTalentPoolDocuments(),
-    getTalentPoolPageContent(),
-    getEventLabels(),
-  ]);
-  const events = scopeCalendarEntries(calendarEntries, "talent-pool");
-  return (
-    <main className="min-h-screen bg-background">
-      <HubHero
-        title={copy.heroTitle}
-        fallbackTitle="Talent Pool"
-        eyebrow={copy.heroEyebrow}
-        description={copy.heroDescription}
-        imageUrl={heroImageUrl}
-        imagePosition={heroImagePosition}
-        imageAlt={copy.heroImageAlt}
-        links={[
-          {
-            href: "#planner",
-            label: events.length > 0 ? copy.heroPlannerLink : "",
-            icon: CalendarDays,
-          },
-          {
-            href: "#updates",
-            label: posts.length > 0 ? copy.heroNewsLink : "",
-            icon: Newspaper,
-          },
-          {
-            href: "#documents",
-            label: documents.length > 0 ? copy.heroDocumentsLink : "",
-            icon: FileText,
-          },
-        ]}
-      />
-      <TalentPoolHub
-        events={events}
-        posts={posts}
-        documents={documents}
-        copy={copy}
-        labels={labels}
-      >
-        <ContentSections sections={contentSections} />
-      </TalentPoolHub>
-    </main>
-  );
+export const revalidate = 300
+
+export const metadata: Metadata = {
+  title: "Talent Pool — Development Center of Excellence",
+  description: "The first step beyond the club: how the Talent Pool works, how players get in, and what parents need to know.",
+}
+
+export default async function TalentPoolPage(): Promise<JSX.Element> {
+  const entries = scopeCalendarEntries(await getCalendarEntries(), "talent-pool")
+  return <TalentPoolHub entries={entries} />
 }
