@@ -1,0 +1,74 @@
+/* A+ Belgian red — shared rules that inline styles cannot express
+   (hover states, motion, responsive overrides). */
+
+.dce,
+.dce-page {
+  font-family: var(--font-sans), Inter, system-ui, sans-serif;
+  color: #16181c;
+  -webkit-font-smoothing: antialiased;
+}
+.dce a,
+.dce-page a {
+  color: #16181c;
+}
+.dce a:hover,
+.dce-page a:hover {
+  color: #c8102e;
+}
+.dce a:not([aria-label]) svg,
+.dce-page a:not([aria-label]) svg {
+  transition: transform 0.2s ease;
+}
+.dce a:not([aria-label]):hover svg,
+.dce-page a:not([aria-label]):hover svg {
+  transform: translateX(4px);
+}
+.dce-page nav[aria-label$="categories"] a {
+  transition: color 0.2s ease;
+}
+.dce-page li > a {
+  transition: background-color 0.2s ease;
+}
+.dce-page li > a:hover {
+  background-color: rgba(22, 24, 28, 0.03);
+}
+.dce-page button[role="tab"] {
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes dceFadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes dcePanelUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: none; }
+  }
+  .dce-hero-in { animation: dceFadeUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .dce-hero-in-2 { animation: dceFadeUp 0.7s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .dce-panel-in { animation: dcePanelUp 0.8s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @supports (animation-timeline: view()) {
+    .dce-reveal {
+      animation: dceFadeUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/* Tablet and phone: the design is drawn at 1440 px; these keep it readable
+   until the dedicated mobile components are ported. */
+@media (max-width: 1024px) {
+  .dce-h1 { font-size: 56px !important; }
+  .dce-h2 { font-size: 40px !important; }
+}
+@media (max-width: 720px) {
+  .dce-site-header > div:first-child { display: none; }
+  .dce-site-header nav[aria-label="Main"] { gap: 20px !important; font-size: 14px !important; overflow-x: auto; flex-wrap: nowrap !important; width: 100%; }
+  .dce-h1 { font-size: 40px !important; }
+  .dce-h2 { font-size: 32px !important; }
+  .dce section,
+  .dce-page section,
+  .dce footer { padding-left: 16px !important; padding-right: 16px !important; }
+}

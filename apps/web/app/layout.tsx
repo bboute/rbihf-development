@@ -1,21 +1,22 @@
 import type { ReactNode } from "react"
 import type { Metadata } from "next"
-import { Lato, Urbanist, Geist_Mono } from "next/font/google"
+import { Inter, Inter_Tight, Geist_Mono } from "next/font/google"
 
 import "@workspace/ui/globals.css"
+import "./dce.css"
 import { Providers } from "@/components/providers"
-import { Footer } from "@/components/layout/Footer"
-import { ConditionalHeader } from "@/components/layout/ConditionalHeader"
+import { SiteHeader } from "@/components/dce/SiteHeader"
+import { SiteFooter } from "@/components/dce/SiteFooter"
 
-const fontBody = Lato({
+const fontBody = Inter({
   subsets: ["latin"],
-  weight: ["400", "700", "900"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
 })
 
-const fontHeading = Urbanist({
+const fontHeading = Inter_Tight({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-heading",
 })
 
@@ -25,8 +26,8 @@ const fontMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "RBIHF Development Centre of Excellence",
-  description: "RBIHF Development Centre of Excellence (RDCE) for Belgian ice hockey",
+  title: "Development Center of Excellence — Belgian Ice Hockey",
+  description: "The Royal Belgian Ice Hockey Federation's centre for youth development: one pathway from your club to the Talent Pool and the U18 and U20 national teams.",
 }
 
 export default function RootLayout({
@@ -40,9 +41,9 @@ export default function RootLayout({
         className={`${fontBody.variable} ${fontHeading.variable} ${fontMono.variable} font-sans antialiased `}
       >
         <Providers>
-          <ConditionalHeader />
+          <SiteHeader />
           {children}
-          <Footer />
+          <SiteFooter />
         </Providers>
       </body>
     </html>

@@ -1,37 +1,42 @@
-import type { JSX } from "react";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { PathwayAccordion } from "@/components/sections/PathwayAccordion";
-import { NewsSection } from "@/components/sections/NewsSection";
-import { SeasonPlanningSection } from "@/components/sections/SeasonPlanningSection";
-import {
-  getAllPosts,
-  getCalendarEntries,
-  getHomePage,
-  getAllFundamentalCategoriesForPathway,
-  getEventLabels,
-} from "@/lib/sanityClient";
-import { isClubDevelopmentEnabled } from "@/lib/featureFlags";
+import type { JSX } from "react"
+import { HomeHero, type NextUp } from "@/components/dce/home/HomeHero"
+import { ProgramsPanel } from "@/components/dce/home/ProgramsPanel"
+import { PathwaySteps } from "@/components/dce/home/PathwaySteps"
+import { Philosophy } from "@/components/dce/home/Philosophy"
+import { HomeCalendar } from "@/components/dce/home/HomeCalendar"
+import { HomeNews, type HomePost } from "@/components/dce/home/HomeNews"
+import { getAllPosts, getCalendarEntries, getHomePage } from "@/lib/sanityClient"
+import type { CalendarEntry } from "@/lib/calendar"
+
+export const revalidate = 300
+
+function nextUpFrom(entries: CalendarEntry[]): NextUp | null {
+  const now = Date.now()
+  const next = entries
+    .filter((e) => e.status !== "cancelled" && new Date(e.eventDate).getTime() >= now)
+    .sort((a, b) => new Date(a.eventDate).getTime() - new Date(b.eventDate).getTime())[0]
+  if (!next) return null
+  const d = new Date(next.eventDate)
+  const day = d.toLocaleDateString("en-BE", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Brussels" })
+  const time = d.toLocaleTimeString("en-BE", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Brussels" })
+  return { title: next.title, when: time === "00:00" ? day : `${day} · ${time}`, venue: next.venue || undefined }
+}
 
 export default async function Page(): Promise<JSX.Element> {
-  const [posts, events, homePage, pathwayStages, labels] = await Promise.all([
-    getAllPosts(),
+  const [posts, entries, homePage] = await Promise.all([
+    getAllPosts() as Promise<HomePost[]>,
     getCalendarEntries(),
     getHomePage(),
-    getAllFundamentalCategoriesForPathway(),
-    getEventLabels(),
-  ]);
-  const featuredPost = posts[0];
+  ])
 
   return (
-    <main>
-      <HeroSection
-        videoUrl={homePage?.heroVideoUrl}
-        featuredPost={featuredPost}
-        highlightedPosts={posts.slice(1, 4)}
-      />
-      {isClubDevelopmentEnabled && <PathwayAccordion stages={pathwayStages} />}
-      <NewsSection posts={posts} />
-      <SeasonPlanningSection events={events} labels={labels} />
+    <main className="dce-page" style={{ background: "#FFFFFF" }}>
+      <HomeHero videoUrl={homePage?.heroVideoUrl} nextUp={nextUpFrom(entries)} />
+      <ProgramsPanel />
+      <PathwaySteps />
+      <Philosophy />
+      <HomeCalendar entries={entries} />
+      <HomeNews posts={posts} />
     </main>
-  );
+  )
 }
