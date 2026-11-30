@@ -1,8 +1,6 @@
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
-import {documentInternationalization} from '@sanity/document-internationalization'
-import {LANGUAGES} from './schemaTypes/languages'
 import {schemaTypes} from './schemaTypes'
 import {deskStructure} from './deskStructure'
 
@@ -29,18 +27,12 @@ export default defineConfig({
       structure: deskStructure,
     }),
     visionTool(),
-    documentInternationalization({
-      supportedLanguages: LANGUAGES,
-      schemaTypes: ['post'],
-    }),
   ],
 
   schema: {
     types: schemaTypes,
     templates: (templates) => [
-      // News is created per language through the translation plugin's templates,
-      // so the plain "Post" template (no language) is removed.
-      ...templates.filter((template) => !hubPageTypes.has(template.schemaType) && template.id !== 'post'),
+      ...templates.filter((template) => !hubPageTypes.has(template.schemaType)),
       {
         id: 'pagePhotos-page',
         title: 'Page photos',
