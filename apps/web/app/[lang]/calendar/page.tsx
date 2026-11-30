@@ -1,4 +1,6 @@
 import type { JSX } from "react"
+import { getCopy } from "@/lib/copy"
+import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import type { Metadata } from "next"
 import Link from "@/components/dce/LocaleLink"
 import { getCalendarEntries } from "@/lib/sanityClient"
@@ -11,7 +13,10 @@ export const metadata: Metadata = {
   description: "Every Talent Pool day, test day, camp and tournament of the season. Filter on what matters to you and subscribe.",
 }
 
-export default async function CalendarPage(): Promise<JSX.Element> {
+export default async function CalendarPage({ params }: { params: Promise<{ lang: string }> }): Promise<JSX.Element> {
+  const { lang: l } = await params
+  const lang = isLocale(l) ? l : DEFAULT_LOCALE
+  const c = await getCopy("calendar", lang)
   const entries = await getCalendarEntries()
   return (
     <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
@@ -27,14 +32,14 @@ export default async function CalendarPage(): Promise<JSX.Element> {
 <div style={{ position: "relative", padding: "0 40px" }}>
 <div className="dce-hero-in" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 0 184px", display: "flex", flexWrap: "wrap", alignItems: "flex-end" }}>
 <div style={{ flex: "2 1 600px", padding: "0 36px", display: "flex", flexDirection: "column", gap: "22px", boxSizing: "border-box" }}>
-<nav aria-label="Breadcrumb" style={{ fontSize: "14px", color: "#C9CCD1" }}><Link href="/" style={{ color: "#C9CCD1", textDecoration: "none" }}>Home</Link> <span aria-hidden="true">/</span> <span style={{ color: "#FFFFFF" }}>Calendar</span></nav>
-<h1 className="dce-h1" style={{ margin: "0", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "88px", lineHeight: "0.95", letterSpacing: "-0.04em" }}>Calendar</h1>
-<p style={{ margin: "0", fontSize: "18px", lineHeight: "1.55", color: "#E2E4E8", maxWidth: "560px" }}>Every Talent Pool day, test day, camp and tournament of the season. Filter on what matters to you and add it to your own calendar.</p>
+<nav aria-label="Breadcrumb" style={{ fontSize: "14px", color: "#C9CCD1" }}><Link href="/" style={{ color: "#C9CCD1", textDecoration: "none" }}>{c.p001}</Link> <span aria-hidden="true">/</span> <span style={{ color: "#FFFFFF" }}>{c.p002}</span></nav>
+<h1 className="dce-h1" style={{ margin: "0", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "88px", lineHeight: "0.95", letterSpacing: "-0.04em" }}>{c.p003}</h1>
+<p style={{ margin: "0", fontSize: "18px", lineHeight: "1.55", color: "#E2E4E8", maxWidth: "560px" }}>{c.p004}</p>
 </div>
 <div style={{ flex: "1 1 300px", padding: "4px 36px", borderLeft: "1px solid rgba(255,255,255,0.25)", display: "flex", flexDirection: "column", gap: "8px", boxSizing: "border-box" }}>
-<span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#C9CCD1" }}>Next up</span>
-<span style={{ fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "32px", letterSpacing: "-0.025em", lineHeight: "1.05" }}>Goalie practice</span>
-<span style={{ fontSize: "15px", color: "#C9CCD1" }}>Sun 29 November · [Rink, city]</span>
+<span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#C9CCD1" }}>{c.p005}</span>
+<span style={{ fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "32px", letterSpacing: "-0.025em", lineHeight: "1.05" }}>{c.p006}</span>
+<span style={{ fontSize: "15px", color: "#C9CCD1" }}>{c.p007}</span>
 </div>
 </div>
 </div>

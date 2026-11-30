@@ -1,4 +1,6 @@
 import type { JSX } from "react"
+import { getCopy } from "@/lib/copy"
+import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import type { Metadata } from "next"
 import { getCalendarEntries } from "@/lib/sanityClient"
 import { GoaliePage } from "@/components/dce/goalies/GoaliePage"
@@ -12,7 +14,10 @@ export const metadata: Metadata = {
 
 const GOALIE_SLUGS = ["goalies", "goalie", "goalie-development"]
 
-export default async function GoaliesPage(): Promise<JSX.Element> {
+export default async function GoaliesPage({ params }: { params: Promise<{ lang: string }> }): Promise<JSX.Element> {
+  const { lang: l } = await params
+  const lang = isLocale(l) ? l : DEFAULT_LOCALE
+  const c = await getCopy("goalies", lang)
   const entries = (await getCalendarEntries()).filter((e) => e.categories.some((c) => GOALIE_SLUGS.includes(c.slug)))
-  return <GoaliePage entries={entries} />
+  return <GoaliePage entries={entries} c={c} />
 }

@@ -1,0 +1,25 @@
+{
+ "page": "contact",
+ "entries": [
+  {
+   "key": "p001",
+   "en": "Home",
+   "section": 1
+  },
+  {
+   "key": "p002",
+   "en": "Contact",
+   "section": 1
+  },
+  {
+   "key": "p003",
+   "en": "Contact",
+   "section": 1
+  },
+  {
+   "key": "p004",
+   "en": "One address for every question. Pick a topic and your message goes straight to the right person.",
+   "section": 1
+  }
+ ]
+}

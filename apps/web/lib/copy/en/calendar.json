@@ -1,0 +1,40 @@
+{
+ "page": "calendar",
+ "entries": [
+  {
+   "key": "p001",
+   "en": "Home",
+   "section": 1
+  },
+  {
+   "key": "p002",
+   "en": "Calendar",
+   "section": 1
+  },
+  {
+   "key": "p003",
+   "en": "Calendar",
+   "section": 1
+  },
+  {
+   "key": "p004",
+   "en": "Every Talent Pool day, test day, camp and tournament of the season. Filter on what matters to you and add it to your own calendar.",
+   "section": 1
+  },
+  {
+   "key": "p005",
+   "en": "Next up",
+   "section": 1
+  },
+  {
+   "key": "p006",
+   "en": "Goalie practice",
+   "section": 1
+  },
+  {
+   "key": "p007",
+   "en": "Sun 29 November · [Rink, city]",
+   "section": 1
+  }
+ ]
+}

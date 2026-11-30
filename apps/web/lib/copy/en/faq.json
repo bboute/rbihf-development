@@ -1,0 +1,50 @@
+{
+ "page": "faq",
+ "entries": [
+  {
+   "key": "p001",
+   "en": "Home",
+   "section": 1
+  },
+  {
+   "key": "p002",
+   "en": "FAQ",
+   "section": 1
+  },
+  {
+   "key": "p003",
+   "en": "Questions",
+   "section": 1
+  },
+  {
+   "key": "p004",
+   "en": "The questions parents, players and club coaches ask us most. Can’t find yours? Use search, or ask us directly.",
+   "section": 1
+  },
+  {
+   "key": "p005",
+   "en": "Didn’t find it?",
+   "section": 1
+  },
+  {
+   "key": "p006",
+   "en": "Ask us a question",
+   "section": 1
+  },
+  {
+   "key": "p007",
+   "en": "Still have a question?",
+   "section": 2
+  },
+  {
+   "key": "p008",
+   "en": "We answer within [3] working days, in Dutch, French or English.",
+   "section": 2
+  },
+  {
+   "key": "p009",
+   "en": "Contact us",
+   "section": 2
+  }
+ ]
+}

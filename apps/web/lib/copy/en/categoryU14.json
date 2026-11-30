@@ -1,0 +1,640 @@
+{
+ "page": "categoryU14",
+ "entries": [
+  {
+   "key": "t001",
+   "en": "Home",
+   "section": 1
+  },
+  {
+   "key": "t002",
+   "en": "Talent Pool",
+   "section": 1
+  },
+  {
+   "key": "t003",
+   "en": "U14",
+   "section": 1
+  },
+  {
+   "key": "t004",
+   "en": "Talent Pool U14",
+   "section": 1
+  },
+  {
+   "key": "t005",
+   "en": "The first Talent Pool year: the basics of skating and puck skills, new teammates from all over Belgium, and learning to train like an athlete.",
+   "section": 1
+  },
+  {
+   "key": "t006",
+   "en": "Season 2026–27",
+   "section": 1
+  },
+  {
+   "key": "t007",
+   "en": "Born in [year]",
+   "section": 1
+  },
+  {
+   "key": "t008",
+   "en": "All birth years →",
+   "section": 1
+  },
+  {
+   "key": "t009",
+   "en": "Next U14 event",
+   "section": 2
+  },
+  {
+   "key": "t010",
+   "en": "All U14 dates",
+   "section": 2
+  },
+  {
+   "key": "t011",
+   "en": "Before every Talent Pool day",
+   "section": 2
+  },
+  {
+   "key": "t012",
+   "en": "Invitation by email, about two weeks before",
+   "section": 2
+  },
+  {
+   "key": "t013",
+   "en": "Full gear plus training clothes for off-ice",
+   "section": 2
+  },
+  {
+   "key": "t014",
+   "en": "Arrive 45 minutes before the start",
+   "section": 2
+  },
+  {
+   "key": "t015",
+   "en": "Practical information",
+   "section": 2
+  },
+  {
+   "key": "t016",
+   "en": "Contact person",
+   "section": 2
+  },
+  {
+   "key": "t017",
+   "en": "[Name]",
+   "section": 2
+  },
+  {
+   "key": "t018",
+   "en": "Ask a question →",
+   "section": 2
+  },
+  {
+   "key": "t019",
+   "en": "The U14 season",
+   "section": 3
+  },
+  {
+   "key": "t020",
+   "en": "U14 is the first step out of the club. Players meet the best of their age from all over Belgium, learn the federation way of training, and find out what it takes to keep growing.",
+   "section": 3
+  },
+  {
+   "key": "t021",
+   "en": "[Editor text: what a typical Talent Pool day looks like, how the camp fits in, and what players take back to their club.]",
+   "section": 3
+  },
+  {
+   "key": "t022",
+   "en": "Talent Pool days",
+   "section": 3
+  },
+  {
+   "key": "t023",
+   "en": "Saturdays, spread over the season",
+   "section": 3
+  },
+  {
+   "key": "t024",
+   "en": "U14 camp",
+   "section": 3
+  },
+  {
+   "key": "t025",
+   "en": "Two days, on and off the ice",
+   "section": 3
+  },
+  {
+   "key": "t026",
+   "en": "3v3",
+   "section": 3
+  },
+  {
+   "key": "t027",
+   "en": "Small-area games",
+   "section": 3
+  },
+  {
+   "key": "t028",
+   "en": "More puck touches, more decisions",
+   "section": 3
+  },
+  {
+   "key": "t029",
+   "en": "Testing moments",
+   "section": 3
+  },
+  {
+   "key": "t030",
+   "en": "Start and end of season",
+   "section": 3
+  },
+  {
+   "key": "t031",
+   "en": "What we look for",
+   "section": 4
+  },
+  {
+   "key": "t032",
+   "en": "Four things we watch at U14. Not a checklist to pass, but what players and their clubs can work on all season.",
+   "section": 4
+  },
+  {
+   "key": "t033",
+   "en": "At U14",
+   "section": 4
+  },
+  {
+   "key": "t034",
+   "en": "Work on it at your club",
+   "section": 4
+  },
+  {
+   "key": "t035",
+   "en": "Skating",
+   "section": 4
+  },
+  {
+   "key": "t036",
+   "en": "Balance, stride and edges: the base for everything else.",
+   "section": 4
+  },
+  {
+   "key": "t037",
+   "en": "Make skating part of every drill, not a separate block.",
+   "section": 4
+  },
+  {
+   "key": "t038",
+   "en": "Puck skills",
+   "section": 4
+  },
+  {
+   "key": "t039",
+   "en": "Handling the puck with the head up, passing and receiving on the move.",
+   "section": 4
+  },
+  {
+   "key": "t040",
+   "en": "Lots of touches: small games, one puck per player in warm-ups.",
+   "section": 4
+  },
+  {
+   "key": "t041",
+   "en": "Hockey sense",
+   "section": 4
+  },
+  {
+   "key": "t042",
+   "en": "Knowing where to go without the puck, supporting teammates.",
+   "section": 4
+  },
+  {
+   "key": "t043",
+   "en": "Freeze a drill and ask “where should you be now?”",
+   "section": 4
+  },
+  {
+   "key": "t044",
+   "en": "Attitude",
+   "section": 4
+  },
+  {
+   "key": "t045",
+   "en": "Coachable, curious, a good teammate on and off the ice.",
+   "section": 4
+  },
+  {
+   "key": "t046",
+   "en": "Praise effort and learning, not only goals.",
+   "section": 4
+  },
+  {
+   "key": "t047",
+   "en": "The road ahead for players born in [year]",
+   "section": 5
+  },
+  {
+   "key": "t048",
+   "en": "Season by season, from the Talent Pool to the national teams.",
+   "section": 5
+  },
+  {
+   "key": "t049",
+   "en": "U14",
+   "section": 5
+  },
+  {
+   "key": "t050",
+   "en": "You are here",
+   "section": 5
+  },
+  {
+   "key": "t051",
+   "en": "U15",
+   "section": 5
+  },
+  {
+   "key": "t052",
+   "en": "Talent Pool",
+   "section": 5
+  },
+  {
+   "key": "t053",
+   "en": "U16",
+   "section": 5
+  },
+  {
+   "key": "t054",
+   "en": "Talent Pool",
+   "section": 5
+  },
+  {
+   "key": "t055",
+   "en": "U18",
+   "section": 5
+  },
+  {
+   "key": "t056",
+   "en": "National team",
+   "section": 5
+  },
+  {
+   "key": "t057",
+   "en": "U20",
+   "section": 5
+  },
+  {
+   "key": "t058",
+   "en": "National team",
+   "section": 5
+  },
+  {
+   "key": "t059",
+   "en": "Next season",
+   "section": 5
+  },
+  {
+   "key": "t060",
+   "en": "U15: more detail, more responsibility",
+   "section": 5
+  },
+  {
+   "key": "t061",
+   "en": "[What changes at U15: smaller groups, more puck touches, and a first tournament abroad.]",
+   "section": 5
+  },
+  {
+   "key": "t062",
+   "en": "Not selected for U14 this year?",
+   "section": 5
+  },
+  {
+   "key": "t063",
+   "en": "You stay in the game",
+   "section": 5
+  },
+  {
+   "key": "t064",
+   "en": "Keep developing in your club. Every season starts with a new selection day.",
+   "section": 5
+  },
+  {
+   "key": "t065",
+   "en": "How selection works",
+   "section": 5
+  },
+  {
+   "key": "t066",
+   "en": "Season highlight",
+   "section": 6
+  },
+  {
+   "key": "t067",
+   "en": "Season finale in Poland",
+   "section": 6
+  },
+  {
+   "key": "t068",
+   "en": "Four days at the end of the season: the U14 group travels to Poland and plays its first games as Team Belgium.",
+   "section": 6
+  },
+  {
+   "key": "t069",
+   "en": "days",
+   "section": 6
+  },
+  {
+   "key": "t070",
+   "en": "to go",
+   "section": 6
+  },
+  {
+   "key": "t071",
+   "en": "Dates",
+   "section": 6
+  },
+  {
+   "key": "t072",
+   "en": "[DD – DD] May 2027",
+   "section": 6
+  },
+  {
+   "key": "t073",
+   "en": "Where",
+   "section": 6
+  },
+  {
+   "key": "t074",
+   "en": "[City], Poland",
+   "section": 6
+  },
+  {
+   "key": "t075",
+   "en": "Who goes",
+   "section": 6
+  },
+  {
+   "key": "t076",
+   "en": "The U14 Talent Pool group, about [22] players",
+   "section": 6
+  },
+  {
+   "key": "t077",
+   "en": "Selection",
+   "section": 6
+  },
+  {
+   "key": "t078",
+   "en": "Announced after the [March] Talent Pool day",
+   "section": 6
+  },
+  {
+   "key": "t079",
+   "en": "Opening game",
+   "section": 6
+  },
+  {
+   "key": "t080",
+   "en": "[DD] May",
+   "section": 6
+  },
+  {
+   "key": "t081",
+   "en": "BEL",
+   "section": 6
+  },
+  {
+   "key": "t082",
+   "en": "vs",
+   "section": 6
+  },
+  {
+   "key": "t083",
+   "en": "[XXX]",
+   "section": 6
+  },
+  {
+   "key": "t084",
+   "en": "[time]",
+   "section": 6
+  },
+  {
+   "key": "t085",
+   "en": "Game 2",
+   "section": 6
+  },
+  {
+   "key": "t086",
+   "en": "[DD] May",
+   "section": 6
+  },
+  {
+   "key": "t087",
+   "en": "BEL",
+   "section": 6
+  },
+  {
+   "key": "t088",
+   "en": "vs",
+   "section": 6
+  },
+  {
+   "key": "t089",
+   "en": "[XXX]",
+   "section": 6
+  },
+  {
+   "key": "t090",
+   "en": "[time]",
+   "section": 6
+  },
+  {
+   "key": "t091",
+   "en": "Game 3",
+   "section": 6
+  },
+  {
+   "key": "t092",
+   "en": "[DD] May",
+   "section": 6
+  },
+  {
+   "key": "t093",
+   "en": "BEL",
+   "section": 6
+  },
+  {
+   "key": "t094",
+   "en": "vs",
+   "section": 6
+  },
+  {
+   "key": "t095",
+   "en": "[XXX]",
+   "section": 6
+  },
+  {
+   "key": "t096",
+   "en": "[time]",
+   "section": 6
+  },
+  {
+   "key": "t097",
+   "en": "Game 4",
+   "section": 6
+  },
+  {
+   "key": "t098",
+   "en": "[DD] May",
+   "section": 6
+  },
+  {
+   "key": "t099",
+   "en": "BEL",
+   "section": 6
+  },
+  {
+   "key": "t100",
+   "en": "vs",
+   "section": 6
+  },
+  {
+   "key": "t101",
+   "en": "[XXX]",
+   "section": 6
+  },
+  {
+   "key": "t102",
+   "en": "[time]",
+   "section": 6
+  },
+  {
+   "key": "t103",
+   "en": "Travel and practical info",
+   "section": 6
+  },
+  {
+   "key": "t104",
+   "en": "Photos from last year",
+   "section": 6
+  },
+  {
+   "key": "t105",
+   "en": "Results appear here during the tournament.",
+   "section": 6
+  },
+  {
+   "key": "t106",
+   "en": "U14 staff",
+   "section": 7
+  },
+  {
+   "key": "t107",
+   "en": "The coaches who work with the U14 group, and who to contact with questions.",
+   "section": 7
+  },
+  {
+   "key": "t108",
+   "en": "[Name]",
+   "section": 7
+  },
+  {
+   "key": "t109",
+   "en": "Head coach U14",
+   "section": 7
+  },
+  {
+   "key": "t110",
+   "en": "U14",
+   "section": 7
+  },
+  {
+   "key": "t111",
+   "en": "[Name]",
+   "section": 7
+  },
+  {
+   "key": "t112",
+   "en": "Assistant coach U14",
+   "section": 7
+  },
+  {
+   "key": "t113",
+   "en": "U14",
+   "section": 7
+  },
+  {
+   "key": "t114",
+   "en": "[Name]",
+   "section": 7
+  },
+  {
+   "key": "t115",
+   "en": "Talent Pool Manager",
+   "section": 7
+  },
+  {
+   "key": "t116",
+   "en": "Contact person",
+   "section": 7
+  },
+  {
+   "key": "t117",
+   "en": "U14 questions",
+   "section": 8
+  },
+  {
+   "key": "t118",
+   "en": "Didn't find your answer?",
+   "section": 8
+  },
+  {
+   "key": "t119",
+   "en": "Ask the Talent Pool",
+   "section": 8
+  },
+  {
+   "key": "t120",
+   "en": "My child is new in the Talent Pool. What can we expect?",
+   "section": 8
+  },
+  {
+   "key": "t121",
+   "en": "[Answer: a first Talent Pool day, who is there, what parents can do.]",
+   "section": 8
+  },
+  {
+   "key": "t122",
+   "en": "Who goes on the trip to Poland?",
+   "section": 8
+  },
+  {
+   "key": "t123",
+   "en": "The U14 Talent Pool group. Travel, stay and any contribution are explained by email before you confirm.",
+   "section": 8
+  },
+  {
+   "key": "t124",
+   "en": "Does the Talent Pool replace club training?",
+   "section": 8
+  },
+  {
+   "key": "t125",
+   "en": "No. Players keep training and playing with their club; Talent Pool days and camps come on top.",
+   "section": 8
+  },
+  {
+   "key": "t126",
+   "en": "What happens after U14?",
+   "section": 8
+  },
+  {
+   "key": "t127",
+   "en": "Players move on to U15. Every season starts with a new selection day.",
+   "section": 8
+  }
+ ]
+}

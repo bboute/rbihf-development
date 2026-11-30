@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/dce/SiteHeader"
 import { SiteFooter } from "@/components/dce/SiteFooter"
 import { notFound } from "next/navigation"
 import { isLocale, LOCALES } from "@/lib/i18n"
+import { getCopy } from "@/lib/copy"
 
 const fontBody = Inter({
   subsets: ["latin"],
@@ -55,7 +56,7 @@ export default async function RootLayout({
         <Providers>
           <SiteHeader />
           {children}
-          <SiteFooter />
+          <SiteFooter c={await getCopy("site", lang)} />
         </Providers>
       </body>
     </html>

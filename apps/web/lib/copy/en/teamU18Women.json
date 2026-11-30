@@ -1,0 +1,505 @@
+{
+ "page": "teamU18Women",
+ "entries": [
+  {
+   "key": "t001",
+   "en": "Home",
+   "section": 1
+  },
+  {
+   "key": "t002",
+   "en": "National Teams",
+   "section": 1
+  },
+  {
+   "key": "t003",
+   "en": "U18 Women",
+   "section": 1
+  },
+  {
+   "key": "t004",
+   "en": "U18 Women",
+   "section": 1
+  },
+  {
+   "key": "t005",
+   "en": "The national team for girls after the Girls Talent Pool U14–16. Camps in autumn and the IIHF U18 Women’s World Championship in January.",
+   "section": 1
+  },
+  {
+   "key": "t006",
+   "en": "Season 2026–27",
+   "section": 1
+  },
+  {
+   "key": "t007",
+   "en": "Born 2009 – 2010",
+   "section": 1
+  },
+  {
+   "key": "t008",
+   "en": "IIHF Division [I B]",
+   "section": 1
+  },
+  {
+   "key": "t009",
+   "en": "All birth years →",
+   "section": 1
+  },
+  {
+   "key": "t010",
+   "en": "Next U18 Women event",
+   "section": 2
+  },
+  {
+   "key": "t011",
+   "en": "All U18 Women dates",
+   "section": 2
+  },
+  {
+   "key": "t012",
+   "en": "Before every camp",
+   "section": 2
+  },
+  {
+   "key": "t013",
+   "en": "Invitation by email, club in copy, about [three weeks] before",
+   "section": 2
+  },
+  {
+   "key": "t014",
+   "en": "Confirm attendance before [the deadline]",
+   "section": 2
+  },
+  {
+   "key": "t015",
+   "en": "Full gear, training clothes and an ID card",
+   "section": 2
+  },
+  {
+   "key": "t016",
+   "en": "What a call-up means",
+   "section": 2
+  },
+  {
+   "key": "t017",
+   "en": "Team manager",
+   "section": 2
+  },
+  {
+   "key": "t018",
+   "en": "[Name]",
+   "section": 2
+  },
+  {
+   "key": "t019",
+   "en": "Ask a question →",
+   "section": 2
+  },
+  {
+   "key": "t020",
+   "en": "The road here, and what comes next",
+   "section": 3
+  },
+  {
+   "key": "t021",
+   "en": "Most players come from the Girls Talent Pool. U18 Women is two seasons; after that, senior women’s hockey.",
+   "section": 3
+  },
+  {
+   "key": "t022",
+   "en": "U14 – U16",
+   "section": 3
+  },
+  {
+   "key": "t023",
+   "en": "Girls Talent Pool",
+   "section": 3
+  },
+  {
+   "key": "t024",
+   "en": "Where most come from",
+   "section": 3
+  },
+  {
+   "key": "t025",
+   "en": "Born 2009 – 10",
+   "section": 3
+  },
+  {
+   "key": "t026",
+   "en": "U18 Women",
+   "section": 3
+  },
+  {
+   "key": "t027",
+   "en": "This team",
+   "section": 3
+  },
+  {
+   "key": "t028",
+   "en": "After U18",
+   "section": 3
+  },
+  {
+   "key": "t029",
+   "en": "Senior",
+   "section": 3
+  },
+  {
+   "key": "t030",
+   "en": "Senior women’s team",
+   "section": 3
+  },
+  {
+   "key": "t031",
+   "en": "After U18 Women",
+   "section": 3
+  },
+  {
+   "key": "t032",
+   "en": "Senior women’s hockey",
+   "section": 3
+  },
+  {
+   "key": "t033",
+   "en": "There is no U20 Women team. After U18, players move on to senior women’s hockey: the senior women’s national team, and women’s or mixed senior leagues.",
+   "section": 3
+  },
+  {
+   "key": "t034",
+   "en": "Not called up this year?",
+   "section": 3
+  },
+  {
+   "key": "t035",
+   "en": "You stay in the game",
+   "section": 3
+  },
+  {
+   "key": "t036",
+   "en": "Keep developing in your club. Every season has two test days where clubs can send their best players.",
+   "section": 3
+  },
+  {
+   "key": "t037",
+   "en": "How players are called up",
+   "section": 3
+  },
+  {
+   "key": "t038",
+   "en": "Season highlight",
+   "section": 4
+  },
+  {
+   "key": "t039",
+   "en": "IIHF U18 Women’s World Championship",
+   "section": 4
+  },
+  {
+   "key": "t040",
+   "en": "Division [I B] in [City, country]. One week, five games against the best young women’s teams at Belgium’s level.",
+   "section": 4
+  },
+  {
+   "key": "t041",
+   "en": "days",
+   "section": 4
+  },
+  {
+   "key": "t042",
+   "en": "to go",
+   "section": 4
+  },
+  {
+   "key": "t043",
+   "en": "Dates",
+   "section": 4
+  },
+  {
+   "key": "t044",
+   "en": "[DD – DD] January 2027",
+   "section": 4
+  },
+  {
+   "key": "t045",
+   "en": "Host",
+   "section": 4
+  },
+  {
+   "key": "t046",
+   "en": "[City, country]",
+   "section": 4
+  },
+  {
+   "key": "t047",
+   "en": "Arena",
+   "section": 4
+  },
+  {
+   "key": "t048",
+   "en": "[Arena name]",
+   "section": 4
+  },
+  {
+   "key": "t049",
+   "en": "At stake",
+   "section": 4
+  },
+  {
+   "key": "t050",
+   "en": "Top team promoted",
+   "section": 4
+  },
+  {
+   "key": "t051",
+   "en": "Opening game",
+   "section": 4
+  },
+  {
+   "key": "t052",
+   "en": "[DD] Jan",
+   "section": 4
+  },
+  {
+   "key": "t053",
+   "en": "BEL",
+   "section": 4
+  },
+  {
+   "key": "t054",
+   "en": "vs",
+   "section": 4
+  },
+  {
+   "key": "t055",
+   "en": "[XXX]",
+   "section": 4
+  },
+  {
+   "key": "t056",
+   "en": "Game 2",
+   "section": 4
+  },
+  {
+   "key": "t057",
+   "en": "[DD] Jan",
+   "section": 4
+  },
+  {
+   "key": "t058",
+   "en": "BEL",
+   "section": 4
+  },
+  {
+   "key": "t059",
+   "en": "vs",
+   "section": 4
+  },
+  {
+   "key": "t060",
+   "en": "[XXX]",
+   "section": 4
+  },
+  {
+   "key": "t061",
+   "en": "Game 3",
+   "section": 4
+  },
+  {
+   "key": "t062",
+   "en": "[DD] Jan",
+   "section": 4
+  },
+  {
+   "key": "t063",
+   "en": "BEL",
+   "section": 4
+  },
+  {
+   "key": "t064",
+   "en": "vs",
+   "section": 4
+  },
+  {
+   "key": "t065",
+   "en": "[XXX]",
+   "section": 4
+  },
+  {
+   "key": "t066",
+   "en": "Game 4",
+   "section": 4
+  },
+  {
+   "key": "t067",
+   "en": "[DD] Jan",
+   "section": 4
+  },
+  {
+   "key": "t068",
+   "en": "BEL",
+   "section": 4
+  },
+  {
+   "key": "t069",
+   "en": "vs",
+   "section": 4
+  },
+  {
+   "key": "t070",
+   "en": "[XXX]",
+   "section": 4
+  },
+  {
+   "key": "t071",
+   "en": "Game 5",
+   "section": 4
+  },
+  {
+   "key": "t072",
+   "en": "[DD] Jan",
+   "section": 4
+  },
+  {
+   "key": "t073",
+   "en": "BEL",
+   "section": 4
+  },
+  {
+   "key": "t074",
+   "en": "vs",
+   "section": 4
+  },
+  {
+   "key": "t075",
+   "en": "[XXX]",
+   "section": 4
+  },
+  {
+   "key": "t076",
+   "en": "Watch live",
+   "section": 4
+  },
+  {
+   "key": "t077",
+   "en": "Schedule and standings on iihf.com ↗",
+   "section": 4
+  },
+  {
+   "key": "t078",
+   "en": "Results appear here during the tournament.",
+   "section": 4
+  },
+  {
+   "key": "t079",
+   "en": "U18 Women staff",
+   "section": 5
+  },
+  {
+   "key": "t080",
+   "en": "The coaches and staff of the U18 Women, and who to contact with questions.",
+   "section": 5
+  },
+  {
+   "key": "t081",
+   "en": "[Name]",
+   "section": 5
+  },
+  {
+   "key": "t082",
+   "en": "Head coach",
+   "section": 5
+  },
+  {
+   "key": "t083",
+   "en": "U18 Women",
+   "section": 5
+  },
+  {
+   "key": "t084",
+   "en": "[Name]",
+   "section": 5
+  },
+  {
+   "key": "t085",
+   "en": "Assistant coach",
+   "section": 5
+  },
+  {
+   "key": "t086",
+   "en": "U18 Women",
+   "section": 5
+  },
+  {
+   "key": "t087",
+   "en": "[Name]",
+   "section": 5
+  },
+  {
+   "key": "t088",
+   "en": "Team manager",
+   "section": 5
+  },
+  {
+   "key": "t089",
+   "en": "Contact person",
+   "section": 5
+  },
+  {
+   "key": "t090",
+   "en": "U18 Women questions",
+   "section": 6
+  },
+  {
+   "key": "t091",
+   "en": "Didn't find your answer?",
+   "section": 6
+  },
+  {
+   "key": "t092",
+   "en": "Ask the team manager",
+   "section": 6
+  },
+  {
+   "key": "t093",
+   "en": "When are the camps?",
+   "section": 6
+  },
+  {
+   "key": "t094",
+   "en": "See the calendar above. Exact dates and times are in the invitation email.",
+   "section": 6
+  },
+  {
+   "key": "t095",
+   "en": "Who pays for travel and the World Championship?",
+   "section": 6
+  },
+  {
+   "key": "t096",
+   "en": "Any contribution is explained in the invitation email, before you confirm.",
+   "section": 6
+  },
+  {
+   "key": "t097",
+   "en": "Can my child still play for their club?",
+   "section": 6
+  },
+  {
+   "key": "t098",
+   "en": "Yes. National team camps come on top of club hockey; we plan around the club season where we can.",
+   "section": 6
+  },
+  {
+   "key": "t099",
+   "en": "What happens after U18?",
+   "section": 6
+  },
+  {
+   "key": "t100",
+   "en": "There is no U20 Women team, so players move on to senior women’s hockey and the senior women’s national team.",
+   "section": 6
+  }
+ ]
+}

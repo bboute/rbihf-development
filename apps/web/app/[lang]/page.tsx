@@ -1,4 +1,6 @@
 import type { JSX } from "react"
+import { getCopy } from "@/lib/copy"
+import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import { HomeHero, type NextUp } from "@/components/dce/home/HomeHero"
 import { ProgramsPanel } from "@/components/dce/home/ProgramsPanel"
 import { PathwaySteps } from "@/components/dce/home/PathwaySteps"
@@ -22,19 +24,22 @@ function nextUpFrom(entries: CalendarEntry[]): NextUp | null {
   return { title: next.title, when: time === "00:00" ? day : `${day} · ${time}`, venue: next.venue || undefined }
 }
 
-export default async function Page(): Promise<JSX.Element> {
-  const [posts, entries, homePage] = await Promise.all([
+export default async function Page({ params }: { params: Promise<{ lang: string }> }): Promise<JSX.Element> {
+  const { lang: l } = await params
+  const lang = isLocale(l) ? l : DEFAULT_LOCALE
+  const [posts, entries, homePage, c] = await Promise.all([
     getAllPosts() as Promise<HomePost[]>,
     getCalendarEntries(),
     getHomePage(),
+    getCopy("home", lang),
   ])
 
   return (
     <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
-      <HomeHero videoUrl={homePage?.heroVideoUrl} nextUp={nextUpFrom(entries)} />
-      <ProgramsPanel />
+      <HomeHero videoUrl={homePage?.heroVideoUrl} nextUp={nextUpFrom(entries)} c={c} />
+      <ProgramsPanel c={c} />
       <PathwaySteps />
-      <Philosophy />
+      <Philosophy c={c} />
       <HomeCalendar entries={entries} />
       <HomeNews posts={posts} />
     </main>

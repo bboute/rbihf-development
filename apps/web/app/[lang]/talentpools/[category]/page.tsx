@@ -1,17 +1,21 @@
 import type { JSX } from "react"
+import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { filterCalendarEntries, type CalendarEntry } from "@/lib/calendar"
 import { getCalendarEntries } from "@/lib/sanityClient"
+import { getCopy, type Copy, type CopyPage } from "@/lib/copy"
 import { nextEventFrom, type NextEvent } from "@/components/dce/shared/nextEvent"
 import { CategoryU14 } from "@/components/dce/talentpool/CategoryU14"
 import { CategoryU15 } from "@/components/dce/talentpool/CategoryU15"
 import { CategoryU16 } from "@/components/dce/talentpool/CategoryU16"
 import { CategoryGirls } from "@/components/dce/talentpool/CategoryGirls"
 
+const COPY_PAGE: Record<string, CopyPage> = { u14: "categoryU14", u15: "categoryU15", u16: "categoryU16", girls: "categoryGirls" }
+
 export const revalidate = 300
 
-type Props = { entries: CalendarEntry[]; next: NextEvent | null }
+type Props = { entries: CalendarEntry[]; next: NextEvent | null; c: Copy }
 
 const CATEGORIES: Record<string, { title: string; description: string; Page: (p: Props) => JSX.Element }> = {
   u14: {
@@ -37,7 +41,7 @@ const CATEGORIES: Record<string, { title: string; description: string; Page: (p:
 }
 
 interface CategoryPageProps {
-  params: Promise<{ category: string }>
+  params: Promise<{ category: string; lang: string }>
 }
 
 export function generateStaticParams() {
@@ -52,11 +56,13 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps): Promise<JSX.Element> {
-  const { category } = await params
+  const { category, lang: l } = await params
+  const lang = isLocale(l) ? l : DEFAULT_LOCALE
   const slug = category.toLowerCase()
   const config = CATEGORIES[slug]
   if (!config) notFound()
   const entries = filterCalendarEntries(await getCalendarEntries(), slug)
   const { Page } = config
-  return <Page entries={entries} next={nextEventFrom(entries)} />
+  const c = await getCopy(COPY_PAGE[slug] ?? "site", lang)
+  return <Page entries={entries} next={nextEventFrom(entries)} c={c} />
 }

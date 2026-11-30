@@ -1,0 +1,515 @@
+{
+ "page": "goalies",
+ "entries": [
+  {
+   "key": "t001",
+   "en": "Home",
+   "section": 1
+  },
+  {
+   "key": "t002",
+   "en": "Goalie Development",
+   "section": 1
+  },
+  {
+   "key": "t003",
+   "en": "Goalie Development",
+   "section": 1
+  },
+  {
+   "key": "t004",
+   "en": "Extra training for every young goalie in Belgium. From any club, in the Talent Pool or not.",
+   "section": 1
+  },
+  {
+   "key": "t005",
+   "en": "Open to all goalies",
+   "section": 1
+  },
+  {
+   "key": "t006",
+   "en": "U10 – U20",
+   "section": 1
+  },
+  {
+   "key": "t007",
+   "en": "Born [2007 – 2017]",
+   "section": 1
+  },
+  {
+   "key": "t008",
+   "en": "Every month",
+   "section": 2
+  },
+  {
+   "key": "t009",
+   "en": "Goalie practices",
+   "section": 2
+  },
+  {
+   "key": "t010",
+   "en": "On-ice sessions only for goalies, in small groups by age, with federation goalie coaches.",
+   "section": 2
+  },
+  {
+   "key": "t011",
+   "en": "[Sunday mornings] · [Rink, city]",
+   "section": 2
+  },
+  {
+   "key": "t012",
+   "en": "Practice dates",
+   "section": 2
+  },
+  {
+   "key": "t013",
+   "en": "Summer and winter",
+   "section": 2
+  },
+  {
+   "key": "t014",
+   "en": "Goalie camps",
+   "section": 2
+  },
+  {
+   "key": "t015",
+   "en": "Two to three days of goalie training on and off the ice, with video and goalie-specific fitness.",
+   "section": 2
+  },
+  {
+   "key": "t016",
+   "en": "[July] and [February]",
+   "section": 2
+  },
+  {
+   "key": "t017",
+   "en": "Camp dates",
+   "section": 2
+  },
+  {
+   "key": "t018",
+   "en": "For club goalie coaches",
+   "section": 2
+  },
+  {
+   "key": "t019",
+   "en": "Coach with us",
+   "section": 2
+  },
+  {
+   "key": "t020",
+   "en": "Club goalie coaches are welcome on the ice during practices, to learn the same language and drills.",
+   "section": 2
+  },
+  {
+   "key": "t021",
+   "en": "Free for club coaches",
+   "section": 2
+  },
+  {
+   "key": "t022",
+   "en": "How it works",
+   "section": 2
+  },
+  {
+   "key": "t023",
+   "en": "Why goalies get their own program",
+   "section": 3
+  },
+  {
+   "key": "t024",
+   "en": "Most clubs don't have a dedicated goalie coach, so many young goalies learn the position on their own. Belgium needs more goalies who can play at the top level. Goalie Development gives every goalie the same expert coaching, wherever they play.",
+   "section": 3
+  },
+  {
+   "key": "t025",
+   "en": "Goalies in the Talent Pool or a national team train with their group like everyone else. Goalie Development comes on top.",
+   "section": 3
+  },
+  {
+   "key": "t026",
+   "en": "goalie on the ice for 60 minutes. The most decisive position in the game.",
+   "section": 3
+  },
+  {
+   "key": "t027",
+   "en": "young goalies in Belgium who never get goalie-specific coaching at their club.",
+   "section": 3
+  },
+  {
+   "key": "t028",
+   "en": "goalies needed on every national team roster, plus one in reserve.",
+   "section": 3
+  },
+  {
+   "key": "t029",
+   "en": "How to join",
+   "section": 4
+  },
+  {
+   "key": "t030",
+   "en": "No selection, no try-out. Every goalie in the age group is welcome. You sign up through the RBIHF shop.",
+   "section": 4
+  },
+  {
+   "key": "t031",
+   "en": "Sign up in the RBIHF shop ↗",
+   "section": 4
+  },
+  {
+   "key": "t032",
+   "en": "Sign up in the RBIHF shop",
+   "section": 4
+  },
+  {
+   "key": "t033",
+   "en": "Choose Goalie Development on rbihf.be, for practices or a camp. [Per season or per camp.]",
+   "section": 4
+  },
+  {
+   "key": "t034",
+   "en": "Get the practice dates",
+   "section": 4
+  },
+  {
+   "key": "t035",
+   "en": "By email after you sign up, per age group, with rink and times.",
+   "section": 4
+  },
+  {
+   "key": "t036",
+   "en": "Come to the ice",
+   "section": 4
+  },
+  {
+   "key": "t037",
+   "en": "Full goalie gear. Let us know if you can't make it.",
+   "section": 4
+  },
+  {
+   "key": "t038",
+   "en": "What we work on",
+   "section": 5
+  },
+  {
+   "key": "t039",
+   "en": "The focus by age, and what club coaches can do between our sessions.",
+   "section": 5
+  },
+  {
+   "key": "t040",
+   "en": "Our focus",
+   "section": 5
+  },
+  {
+   "key": "t041",
+   "en": "At your club",
+   "section": 5
+  },
+  {
+   "key": "t042",
+   "en": "U10 – U12",
+   "section": 5
+  },
+  {
+   "key": "t043",
+   "en": "Stance, skating, movement in the crease. Getting comfortable in the gear and having fun.",
+   "section": 5
+  },
+  {
+   "key": "t044",
+   "en": "Give goalies their own five minutes of skating and movement in every practice.",
+   "section": 5
+  },
+  {
+   "key": "t045",
+   "en": "U13 – U16",
+   "section": 5
+  },
+  {
+   "key": "t046",
+   "en": "Positioning, angles, rebound control, playing the puck, reading the play.",
+   "section": 5
+  },
+  {
+   "key": "t047",
+   "en": "Use shooters in drills to work the goalie too: a shot every drill, rebounds live.",
+   "section": 5
+  },
+  {
+   "key": "t048",
+   "en": "U18 – U20",
+   "section": 5
+  },
+  {
+   "key": "t049",
+   "en": "Game management, tracking under traffic, video analysis, the mental side of the position.",
+   "section": 5
+  },
+  {
+   "key": "t050",
+   "en": "Talk through the game with your goalie afterwards; share video if you film games.",
+   "section": 5
+  },
+  {
+   "key": "t051",
+   "en": "Season highlight",
+   "section": 6
+  },
+  {
+   "key": "t052",
+   "en": "Summer Goalie Camp",
+   "section": 6
+  },
+  {
+   "key": "t053",
+   "en": "Three days only for goalies: the biggest goalie event of the year, open to every young goalie in Belgium.",
+   "section": 6
+  },
+  {
+   "key": "t054",
+   "en": "days",
+   "section": 6
+  },
+  {
+   "key": "t055",
+   "en": "to go",
+   "section": 6
+  },
+  {
+   "key": "t056",
+   "en": "Dates",
+   "section": 6
+  },
+  {
+   "key": "t057",
+   "en": "[DD – DD] July 2027",
+   "section": 6
+  },
+  {
+   "key": "t058",
+   "en": "Where",
+   "section": 6
+  },
+  {
+   "key": "t059",
+   "en": "[Rink, city]",
+   "section": 6
+  },
+  {
+   "key": "t060",
+   "en": "Who",
+   "section": 6
+  },
+  {
+   "key": "t061",
+   "en": "Goalies born [2009 – 2016]",
+   "section": 6
+  },
+  {
+   "key": "t062",
+   "en": "Places",
+   "section": 6
+  },
+  {
+   "key": "t063",
+   "en": "[40], first come, first served",
+   "section": 6
+  },
+  {
+   "key": "t064",
+   "en": "A day at camp",
+   "section": 6
+  },
+  {
+   "key": "t065",
+   "en": "Arrival and gear check",
+   "section": 6
+  },
+  {
+   "key": "t066",
+   "en": "On ice: movement and edges",
+   "section": 6
+  },
+  {
+   "key": "t067",
+   "en": "Off ice: goalie fitness and reaction",
+   "section": 6
+  },
+  {
+   "key": "t068",
+   "en": "Lunch together",
+   "section": 6
+  },
+  {
+   "key": "t069",
+   "en": "Video: watching your own saves",
+   "section": 6
+  },
+  {
+   "key": "t070",
+   "en": "On ice: saves, rebounds, game situations",
+   "section": 6
+  },
+  {
+   "key": "t071",
+   "en": "Pick-up",
+   "section": 6
+  },
+  {
+   "key": "t072",
+   "en": "Included",
+   "section": 6
+  },
+  {
+   "key": "t073",
+   "en": "[4] hours on the ice every day",
+   "section": 6
+  },
+  {
+   "key": "t074",
+   "en": "Goalie coaches from the Talent Pool and national teams",
+   "section": 6
+  },
+  {
+   "key": "t075",
+   "en": "Video of your own saves to take home",
+   "section": 6
+  },
+  {
+   "key": "t076",
+   "en": "Lunch, drinks and a camp jersey",
+   "section": 6
+  },
+  {
+   "key": "t077",
+   "en": "Sign up in the RBIHF shop ↗",
+   "section": 6
+  },
+  {
+   "key": "t078",
+   "en": "Photos from last year",
+   "section": 6
+  },
+  {
+   "key": "t079",
+   "en": "The goalie coaches",
+   "section": 7
+  },
+  {
+   "key": "t080",
+   "en": "They also coach the goalies of the Talent Pool and the national teams, so every goalie learns the same language.",
+   "section": 7
+  },
+  {
+   "key": "t081",
+   "en": "[Name]",
+   "section": 7
+  },
+  {
+   "key": "t082",
+   "en": "Head of Goalie Development",
+   "section": 7
+  },
+  {
+   "key": "t083",
+   "en": "Contact person",
+   "section": 7
+  },
+  {
+   "key": "t084",
+   "en": "[Name]",
+   "section": 7
+  },
+  {
+   "key": "t085",
+   "en": "Goalie coach",
+   "section": 7
+  },
+  {
+   "key": "t086",
+   "en": "Talent Pool · U18",
+   "section": 7
+  },
+  {
+   "key": "t087",
+   "en": "[Name]",
+   "section": 7
+  },
+  {
+   "key": "t088",
+   "en": "Goalie coach",
+   "section": 7
+  },
+  {
+   "key": "t089",
+   "en": "U20 · camps",
+   "section": 7
+  },
+  {
+   "key": "t090",
+   "en": "Goalie questions",
+   "section": 8
+  },
+  {
+   "key": "t091",
+   "en": "Didn't find your answer?",
+   "section": 8
+  },
+  {
+   "key": "t092",
+   "en": "Ask the goalie coaches",
+   "section": 8
+  },
+  {
+   "key": "t093",
+   "en": "Does my child need to be in the Talent Pool?",
+   "section": 8
+  },
+  {
+   "key": "t094",
+   "en": "No. Goalie Development is open to every young goalie in Belgium, from any club.",
+   "section": 8
+  },
+  {
+   "key": "t095",
+   "en": "From what age can goalies join?",
+   "section": 8
+  },
+  {
+   "key": "t096",
+   "en": "[From U10.] Practices are grouped by age so every goalie trains at the right level.",
+   "section": 8
+  },
+  {
+   "key": "t097",
+   "en": "Does it replace goalie training at the club?",
+   "section": 8
+  },
+  {
+   "key": "t098",
+   "en": "No. It comes on top of club hockey. We share what we work on with club coaches.",
+   "section": 8
+  },
+  {
+   "key": "t099",
+   "en": "How do we sign up, and what does it cost?",
+   "section": 8
+  },
+  {
+   "key": "t100",
+   "en": "Through the RBIHF shop on rbihf.be. The price per season or per camp is shown there.",
+   "section": 8
+  },
+  {
+   "key": "t101",
+   "en": "My club has no goalie coach. Can someone help?",
+   "section": 8
+  },
+  {
+   "key": "t102",
+   "en": "Yes. Club coaches are welcome to join our practices on the ice and learn the drills.",
+   "section": 8
+  }
+ ]
+}

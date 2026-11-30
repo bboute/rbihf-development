@@ -1,0 +1,425 @@
+{
+ "page": "talentPool",
+ "entries": [
+  {
+   "key": "t001",
+   "en": "Home",
+   "section": 1
+  },
+  {
+   "key": "t002",
+   "en": "Talent Pool",
+   "section": 1
+  },
+  {
+   "key": "t003",
+   "en": "Talent Pool",
+   "section": 1
+  },
+  {
+   "key": "t004",
+   "en": "The first step beyond the club. The federation brings together the most promising U14, U15 and U16 players, and all girls U14–16, to train, learn and grow towards the national teams.",
+   "section": 1
+  },
+  {
+   "key": "t005",
+   "en": "Next Talent Pool day",
+   "section": 1
+  },
+  {
+   "key": "t006",
+   "en": "Sat 12 Dec · 09:00",
+   "section": 1
+  },
+  {
+   "key": "t007",
+   "en": "U14 · U15 · U16",
+   "section": 1
+  },
+  {
+   "key": "t008",
+   "en": "[Rink, city]",
+   "section": 1
+  },
+  {
+   "key": "t009",
+   "en": "Talent Pool calendar →",
+   "section": 1
+  },
+  {
+   "key": "t010",
+   "en": "U14",
+   "section": 2
+  },
+  {
+   "key": "t011",
+   "en": "Born in [year]",
+   "section": 2
+  },
+  {
+   "key": "t012",
+   "en": "The first Talent Pool year: learning how we work, on and off the ice.",
+   "section": 2
+  },
+  {
+   "key": "t013",
+   "en": "View U14",
+   "section": 2
+  },
+  {
+   "key": "t014",
+   "en": "U15",
+   "section": 2
+  },
+  {
+   "key": "t015",
+   "en": "Born in [year]",
+   "section": 2
+  },
+  {
+   "key": "t016",
+   "en": "More detail, more responsibility, a first look at national team hockey.",
+   "section": 2
+  },
+  {
+   "key": "t017",
+   "en": "View U15",
+   "section": 2
+  },
+  {
+   "key": "t018",
+   "en": "U16",
+   "section": 2
+  },
+  {
+   "key": "t019",
+   "en": "Born in [year]",
+   "section": 2
+  },
+  {
+   "key": "t020",
+   "en": "The last Talent Pool year, preparing for the U18 Men national team.",
+   "section": 2
+  },
+  {
+   "key": "t021",
+   "en": "View U16",
+   "section": 2
+  },
+  {
+   "key": "t022",
+   "en": "Girls U14–16",
+   "section": 2
+  },
+  {
+   "key": "t023",
+   "en": "Born in [years]",
+   "section": 2
+  },
+  {
+   "key": "t024",
+   "en": "One combined Talent Pool for girls, preparing for U18 Women.",
+   "section": 2
+  },
+  {
+   "key": "t025",
+   "en": "View Girls U14–16",
+   "section": 2
+  },
+  {
+   "key": "t026",
+   "en": "How players get in",
+   "section": 3
+  },
+  {
+   "key": "t027",
+   "en": "Every season starts with a selection day. Players come through their club or through federation scouting, in Belgium and abroad.",
+   "section": 3
+  },
+  {
+   "key": "t028",
+   "en": "Clubs send their best players",
+   "section": 3
+  },
+  {
+   "key": "t029",
+   "en": "Club coaches put forward the players they believe are ready for the next step.",
+   "section": 3
+  },
+  {
+   "key": "t030",
+   "en": "Federation scouting",
+   "section": 3
+  },
+  {
+   "key": "t031",
+   "en": "Our staff watch games in Belgium and abroad and call up players they see.",
+   "section": 3
+  },
+  {
+   "key": "t032",
+   "en": "Selection day",
+   "section": 3
+  },
+  {
+   "key": "t033",
+   "en": "On-ice 3 vs 3 games plus tests of physical strength and conditioning.",
+   "section": 3
+  },
+  {
+   "key": "t034",
+   "en": "Not selected this year? You stay in the game.",
+   "section": 3
+  },
+  {
+   "key": "t035",
+   "en": "Players grow at different speeds. Keep developing in your club — every season there is a new selection day, and many players join the Talent Pool a year later.",
+   "section": 3
+  },
+  {
+   "key": "t036",
+   "en": "Practical information",
+   "section": 4
+  },
+  {
+   "key": "t037",
+   "en": "Everything parents and players need to know before a Talent Pool day or camp.",
+   "section": 4
+  },
+  {
+   "key": "t038",
+   "en": "Invitations",
+   "section": 4
+  },
+  {
+   "key": "t039",
+   "en": "Selected players receive an invitation by email about two weeks before each Talent Pool day or camp, with times and location. Please confirm attendance.",
+   "section": 4
+  },
+  {
+   "key": "t040",
+   "en": "Where we train",
+   "section": 4
+  },
+  {
+   "key": "t041",
+   "en": "Talent Pool days take place at [main rink, city]. Camps may be elsewhere: the invitation always has the exact address.",
+   "section": 4
+  },
+  {
+   "key": "t042",
+   "en": "What to bring",
+   "section": 4
+  },
+  {
+   "key": "t043",
+   "en": "Full hockey gear, a water bottle, training clothes and shoes for off-ice, and a snack. Goalies bring their full goalie gear.",
+   "section": 4
+  },
+  {
+   "key": "t044",
+   "en": "Arrival and pick-up",
+   "section": 4
+  },
+  {
+   "key": "t045",
+   "en": "Arrive 45 minutes before the start. Parents are welcome to watch from the stands. [Pick-up time.]",
+   "section": 4
+  },
+  {
+   "key": "t046",
+   "en": "If your child can't come",
+   "section": 4
+  },
+  {
+   "key": "t047",
+   "en": "Let the Talent Pool Manager know as soon as possible by replying to the invitation. Missing a day is no problem when there is a reason.",
+   "section": 4
+  },
+  {
+   "key": "t048",
+   "en": "Health and insurance",
+   "section": 4
+  },
+  {
+   "key": "t049",
+   "en": "Players are insured through their RBIHF licence. Tell us about injuries or medical needs before the day.",
+   "section": 4
+  },
+  {
+   "key": "t050",
+   "en": "For club coaches",
+   "section": 5
+  },
+  {
+   "key": "t051",
+   "en": "Developing players, together with the clubs.",
+   "section": 5
+  },
+  {
+   "key": "t052",
+   "en": "The Talent Pool only works with the clubs behind it. Here is what we look for, how to put a player forward and when your players are with us.",
+   "section": 5
+  },
+  {
+   "key": "t053",
+   "en": "What we look for",
+   "section": 5
+  },
+  {
+   "key": "t054",
+   "en": "The qualities we look for at U14, U15 and U16, on and off the ice.",
+   "section": 5
+  },
+  {
+   "key": "t055",
+   "en": "Put a player forward",
+   "section": 5
+  },
+  {
+   "key": "t056",
+   "en": "How and when clubs send players to selection day. [Process and deadline]",
+   "section": 5
+  },
+  {
+   "key": "t057",
+   "en": "When your players are with us",
+   "section": 5
+  },
+  {
+   "key": "t058",
+   "en": "Subscribe to the Talent Pool calendar to plan around it.",
+   "section": 5
+  },
+  {
+   "key": "t059",
+   "en": "Coach education",
+   "section": 5
+  },
+  {
+   "key": "t060",
+   "en": "Upcoming courses and clinics for club coaches.",
+   "section": 5
+  },
+  {
+   "key": "t061",
+   "en": "The people behind it",
+   "section": 6
+  },
+  {
+   "key": "t062",
+   "en": "The Talent Pool staff work with players on the ice and with clubs, parents and coaches off it.",
+   "section": 6
+  },
+  {
+   "key": "t063",
+   "en": "[Name]",
+   "section": 6
+  },
+  {
+   "key": "t064",
+   "en": "Talent Pool Manager",
+   "section": 6
+  },
+  {
+   "key": "t065",
+   "en": "Contact person",
+   "section": 6
+  },
+  {
+   "key": "t066",
+   "en": "[Name]",
+   "section": 6
+  },
+  {
+   "key": "t067",
+   "en": "Head coach Talent Pool",
+   "section": 6
+  },
+  {
+   "key": "t068",
+   "en": "U14 · U15 · U16",
+   "section": 6
+  },
+  {
+   "key": "t069",
+   "en": "[Name]",
+   "section": 6
+  },
+  {
+   "key": "t070",
+   "en": "Girls Talent Pool lead",
+   "section": 6
+  },
+  {
+   "key": "t071",
+   "en": "Girls U14–16",
+   "section": 6
+  },
+  {
+   "key": "t072",
+   "en": "Questions from parents",
+   "section": 7
+  },
+  {
+   "key": "t073",
+   "en": "Didn't find your answer?",
+   "section": 7
+  },
+  {
+   "key": "t074",
+   "en": "Ask the Talent Pool",
+   "section": 7
+  },
+  {
+   "key": "t075",
+   "en": "Which category is my child in this season?",
+   "section": 7
+  },
+  {
+   "key": "t076",
+   "en": "Each category page shows the birth years for the current season. Choose the category above.",
+   "section": 7
+  },
+  {
+   "key": "t077",
+   "en": "Does the Talent Pool replace club training?",
+   "section": 7
+  },
+  {
+   "key": "t078",
+   "en": "No. Players keep training and playing with their club; Talent Pool days and camps come on top.",
+   "section": 7
+  },
+  {
+   "key": "t079",
+   "en": "My child plays abroad. Can they be selected?",
+   "section": 7
+  },
+  {
+   "key": "t080",
+   "en": "Yes. Federation staff also scout players abroad. [How to let us know]",
+   "section": 7
+  },
+  {
+   "key": "t081",
+   "en": "How are selected players informed?",
+   "section": 7
+  },
+  {
+   "key": "t082",
+   "en": "Selected players receive an invitation by email with all practical details.",
+   "section": 7
+  },
+  {
+   "key": "t083",
+   "en": "What if my child is not selected?",
+   "section": 7
+  },
+  {
+   "key": "t084",
+   "en": "They stay in the game. Every season there is a new selection day, and players grow at different speeds.",
+   "section": 7
+  }
+ ]
+}

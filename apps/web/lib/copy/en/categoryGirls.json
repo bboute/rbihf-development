@@ -1,0 +1,620 @@
+{
+ "page": "categoryGirls",
+ "entries": [
+  {
+   "key": "t001",
+   "en": "Home",
+   "section": 1
+  },
+  {
+   "key": "t002",
+   "en": "Talent Pool",
+   "section": 1
+  },
+  {
+   "key": "t003",
+   "en": "Girls U14–16",
+   "section": 1
+  },
+  {
+   "key": "t004",
+   "en": "Girls Talent Pool U14–16",
+   "section": 1
+  },
+  {
+   "key": "t005",
+   "en": "One combined Talent Pool for girls born in three years. Players train with the same group for three seasons, with their own days and camps, on the road to the U18 Women.",
+   "section": 1
+  },
+  {
+   "key": "t006",
+   "en": "Season 2026–27",
+   "section": 1
+  },
+  {
+   "key": "t007",
+   "en": "Born in [year] – [year]",
+   "section": 1
+  },
+  {
+   "key": "t008",
+   "en": "All birth years →",
+   "section": 1
+  },
+  {
+   "key": "t009",
+   "en": "Next Girls U14–16 event",
+   "section": 2
+  },
+  {
+   "key": "t010",
+   "en": "All Girls U14–16 dates",
+   "section": 2
+  },
+  {
+   "key": "t011",
+   "en": "Before every Talent Pool day",
+   "section": 2
+  },
+  {
+   "key": "t012",
+   "en": "Invitation by email, about two weeks before",
+   "section": 2
+  },
+  {
+   "key": "t013",
+   "en": "Full gear plus training clothes for off-ice",
+   "section": 2
+  },
+  {
+   "key": "t014",
+   "en": "Arrive 45 minutes before the start",
+   "section": 2
+  },
+  {
+   "key": "t015",
+   "en": "Practical information",
+   "section": 2
+  },
+  {
+   "key": "t016",
+   "en": "Contact person",
+   "section": 2
+  },
+  {
+   "key": "t017",
+   "en": "[Name]",
+   "section": 2
+  },
+  {
+   "key": "t018",
+   "en": "Ask a question →",
+   "section": 2
+  },
+  {
+   "key": "t019",
+   "en": "The Girls Talent Pool season",
+   "section": 3
+  },
+  {
+   "key": "t020",
+   "en": "Many girls play in mixed teams at their club. The Girls Talent Pool brings them together: training with and against other girls at their level, building a group that grows together towards the U18 Women.",
+   "section": 3
+  },
+  {
+   "key": "t021",
+   "en": "[Editor text: what a typical Talent Pool day looks like, how the camp fits in, and what players take back to their club.]",
+   "section": 3
+  },
+  {
+   "key": "t022",
+   "en": "Talent Pool days",
+   "section": 3
+  },
+  {
+   "key": "t023",
+   "en": "Saturdays, spread over the season",
+   "section": 3
+  },
+  {
+   "key": "t024",
+   "en": "Girls camp",
+   "section": 3
+  },
+  {
+   "key": "t025",
+   "en": "Two days, on and off the ice",
+   "section": 3
+  },
+  {
+   "key": "t026",
+   "en": "3v3",
+   "section": 3
+  },
+  {
+   "key": "t027",
+   "en": "Small-area games",
+   "section": 3
+  },
+  {
+   "key": "t028",
+   "en": "More puck touches, more decisions",
+   "section": 3
+  },
+  {
+   "key": "t029",
+   "en": "Testing moments",
+   "section": 3
+  },
+  {
+   "key": "t030",
+   "en": "Start and end of season",
+   "section": 3
+  },
+  {
+   "key": "t031",
+   "en": "What we look for",
+   "section": 4
+  },
+  {
+   "key": "t032",
+   "en": "Four things we watch in the Girls Talent Pool. Not a checklist to pass, but what players and their clubs can work on all season.",
+   "section": 4
+  },
+  {
+   "key": "t033",
+   "en": "At Girls U14–16",
+   "section": 4
+  },
+  {
+   "key": "t034",
+   "en": "Work on it at your club",
+   "section": 4
+  },
+  {
+   "key": "t035",
+   "en": "Skating",
+   "section": 4
+  },
+  {
+   "key": "t036",
+   "en": "Strong edges, starts and stops, and keeping speed through turns.",
+   "section": 4
+  },
+  {
+   "key": "t037",
+   "en": "Short edge-work blocks in every practice.",
+   "section": 4
+  },
+  {
+   "key": "t038",
+   "en": "Hockey sense",
+   "section": 4
+  },
+  {
+   "key": "t039",
+   "en": "Reading the play and making the simple right decision, also in mixed teams.",
+   "section": 4
+  },
+  {
+   "key": "t040",
+   "en": "Give girls key roles in practice games, not only on the side.",
+   "section": 4
+  },
+  {
+   "key": "t041",
+   "en": "Compete and confidence",
+   "section": 4
+  },
+  {
+   "key": "t042",
+   "en": "Going into battles, asking for the puck, leading on the ice.",
+   "section": 4
+  },
+  {
+   "key": "t043",
+   "en": "Praise initiative; let players lead parts of practice.",
+   "section": 4
+  },
+  {
+   "key": "t044",
+   "en": "Off-ice habits",
+   "section": 4
+  },
+  {
+   "key": "t045",
+   "en": "Sleep, food, school and recovery.",
+   "section": 4
+  },
+  {
+   "key": "t046",
+   "en": "A short off-ice warm-up before every practice.",
+   "section": 4
+  },
+  {
+   "key": "t047",
+   "en": "The road ahead for players born in [year]",
+   "section": 5
+  },
+  {
+   "key": "t048",
+   "en": "Season by season, from the Talent Pool to the national teams.",
+   "section": 5
+  },
+  {
+   "key": "t049",
+   "en": "Club",
+   "section": 5
+  },
+  {
+   "key": "t050",
+   "en": "Your club",
+   "section": 5
+  },
+  {
+   "key": "t051",
+   "en": "Start",
+   "section": 5
+  },
+  {
+   "key": "t052",
+   "en": "3 seasons",
+   "section": 5
+  },
+  {
+   "key": "t053",
+   "en": "Girls U14–16",
+   "section": 5
+  },
+  {
+   "key": "t054",
+   "en": "You are here",
+   "section": 5
+  },
+  {
+   "key": "t055",
+   "en": "After U16",
+   "section": 5
+  },
+  {
+   "key": "t056",
+   "en": "U18 Women",
+   "section": 5
+  },
+  {
+   "key": "t057",
+   "en": "National team",
+   "section": 5
+  },
+  {
+   "key": "t058",
+   "en": "After U18",
+   "section": 5
+  },
+  {
+   "key": "t059",
+   "en": "Senior",
+   "section": 5
+  },
+  {
+   "key": "t060",
+   "en": "Senior women",
+   "section": 5
+  },
+  {
+   "key": "t061",
+   "en": "Next season",
+   "section": 5
+  },
+  {
+   "key": "t062",
+   "en": "U18 Women: the national team for girls",
+   "section": 5
+  },
+  {
+   "key": "t063",
+   "en": "[What changes: national team camps and the IIHF U18 Women’s World Championship in January.]",
+   "section": 5
+  },
+  {
+   "key": "t064",
+   "en": "Not selected this year?",
+   "section": 5
+  },
+  {
+   "key": "t065",
+   "en": "You stay in the game",
+   "section": 5
+  },
+  {
+   "key": "t066",
+   "en": "Keep developing in your club. Every season starts with a new selection day.",
+   "section": 5
+  },
+  {
+   "key": "t067",
+   "en": "How selection works",
+   "section": 5
+  },
+  {
+   "key": "t068",
+   "en": "Season highlight",
+   "section": 6
+  },
+  {
+   "key": "t069",
+   "en": "Watersley Tournament",
+   "section": 6
+  },
+  {
+   "key": "t070",
+   "en": "The high point of the girls’ season: an international tournament in Sittard (NL), where the Girls Talent Pool plays as Team Belgium against other nations.",
+   "section": 6
+  },
+  {
+   "key": "t071",
+   "en": "days",
+   "section": 6
+  },
+  {
+   "key": "t072",
+   "en": "to go",
+   "section": 6
+  },
+  {
+   "key": "t073",
+   "en": "Dates",
+   "section": 6
+  },
+  {
+   "key": "t074",
+   "en": "[DD – DD] November",
+   "section": 6
+  },
+  {
+   "key": "t075",
+   "en": "Where",
+   "section": 6
+  },
+  {
+   "key": "t076",
+   "en": "Watersley, Sittard (NL)",
+   "section": 6
+  },
+  {
+   "key": "t077",
+   "en": "Who goes",
+   "section": 6
+  },
+  {
+   "key": "t078",
+   "en": "The Girls Talent Pool group",
+   "section": 6
+  },
+  {
+   "key": "t079",
+   "en": "Opponents",
+   "section": 6
+  },
+  {
+   "key": "t080",
+   "en": "Girls teams of [countries]",
+   "section": 6
+  },
+  {
+   "key": "t081",
+   "en": "Opening game",
+   "section": 6
+  },
+  {
+   "key": "t082",
+   "en": "[DD] Nov",
+   "section": 6
+  },
+  {
+   "key": "t083",
+   "en": "BEL",
+   "section": 6
+  },
+  {
+   "key": "t084",
+   "en": "vs",
+   "section": 6
+  },
+  {
+   "key": "t085",
+   "en": "[XXX]",
+   "section": 6
+  },
+  {
+   "key": "t086",
+   "en": "[time]",
+   "section": 6
+  },
+  {
+   "key": "t087",
+   "en": "Game 2",
+   "section": 6
+  },
+  {
+   "key": "t088",
+   "en": "[DD] Nov",
+   "section": 6
+  },
+  {
+   "key": "t089",
+   "en": "BEL",
+   "section": 6
+  },
+  {
+   "key": "t090",
+   "en": "vs",
+   "section": 6
+  },
+  {
+   "key": "t091",
+   "en": "[XXX]",
+   "section": 6
+  },
+  {
+   "key": "t092",
+   "en": "[time]",
+   "section": 6
+  },
+  {
+   "key": "t093",
+   "en": "Game 3",
+   "section": 6
+  },
+  {
+   "key": "t094",
+   "en": "[DD] Nov",
+   "section": 6
+  },
+  {
+   "key": "t095",
+   "en": "BEL",
+   "section": 6
+  },
+  {
+   "key": "t096",
+   "en": "vs",
+   "section": 6
+  },
+  {
+   "key": "t097",
+   "en": "[XXX]",
+   "section": 6
+  },
+  {
+   "key": "t098",
+   "en": "[time]",
+   "section": 6
+  },
+  {
+   "key": "t099",
+   "en": "Travel and practical info",
+   "section": 6
+  },
+  {
+   "key": "t100",
+   "en": "Photos from last year",
+   "section": 6
+  },
+  {
+   "key": "t101",
+   "en": "Results appear here during the tournament.",
+   "section": 6
+  },
+  {
+   "key": "t102",
+   "en": "Girls U14–16 staff",
+   "section": 7
+  },
+  {
+   "key": "t103",
+   "en": "The coaches who work with the Girls U14–16 group, and who to contact with questions.",
+   "section": 7
+  },
+  {
+   "key": "t104",
+   "en": "[Name]",
+   "section": 7
+  },
+  {
+   "key": "t105",
+   "en": "Head coach Girls Talent Pool",
+   "section": 7
+  },
+  {
+   "key": "t106",
+   "en": "Girls U14–16",
+   "section": 7
+  },
+  {
+   "key": "t107",
+   "en": "[Name]",
+   "section": 7
+  },
+  {
+   "key": "t108",
+   "en": "Assistant coach",
+   "section": 7
+  },
+  {
+   "key": "t109",
+   "en": "Girls U14–16",
+   "section": 7
+  },
+  {
+   "key": "t110",
+   "en": "[Name]",
+   "section": 7
+  },
+  {
+   "key": "t111",
+   "en": "Talent Pool Manager",
+   "section": 7
+  },
+  {
+   "key": "t112",
+   "en": "Contact person",
+   "section": 7
+  },
+  {
+   "key": "t113",
+   "en": "Girls U14–16 questions",
+   "section": 8
+  },
+  {
+   "key": "t114",
+   "en": "Didn't find your answer?",
+   "section": 8
+  },
+  {
+   "key": "t115",
+   "en": "Ask the Talent Pool",
+   "section": 8
+  },
+  {
+   "key": "t116",
+   "en": "My daughter plays in a mixed team. Can she join?",
+   "section": 8
+  },
+  {
+   "key": "t117",
+   "en": "Yes. Most girls play in mixed teams at their club. The Girls Talent Pool comes on top.",
+   "section": 8
+  },
+  {
+   "key": "t118",
+   "en": "Can a girl also be in the U14, U15 or U16 Talent Pool?",
+   "section": 8
+  },
+  {
+   "key": "t119",
+   "en": "[Answer: yes/no, and how that is decided.]",
+   "section": 8
+  },
+  {
+   "key": "t120",
+   "en": "Does the Talent Pool replace club training?",
+   "section": 8
+  },
+  {
+   "key": "t121",
+   "en": "No. Players keep training and playing with their club; Talent Pool days and camps come on top.",
+   "section": 8
+  },
+  {
+   "key": "t122",
+   "en": "What happens after the Girls Talent Pool?",
+   "section": 8
+  },
+  {
+   "key": "t123",
+   "en": "Players move on to the U18 Women national team. There is no U20 Women team; after U18 comes senior women’s hockey.",
+   "section": 8
+  }
+ ]
+}

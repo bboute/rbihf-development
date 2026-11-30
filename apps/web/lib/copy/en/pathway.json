@@ -1,0 +1,440 @@
+{
+ "page": "pathway",
+ "entries": [
+  {
+   "key": "t001",
+   "en": "Home",
+   "section": 1
+  },
+  {
+   "key": "t002",
+   "en": "The pathway",
+   "section": 1
+  },
+  {
+   "key": "t003",
+   "en": "The pathway",
+   "section": 1
+  },
+  {
+   "key": "t004",
+   "en": "From your club to the national team. Find your birth year and see where you play this season, and what comes after.",
+   "section": 1
+  },
+  {
+   "key": "t005",
+   "en": "Season 2026–27",
+   "section": 1
+  },
+  {
+   "key": "t006",
+   "en": "Born 2007 – 2013",
+   "section": 1
+  },
+  {
+   "key": "t007",
+   "en": "Talent Pool and national teams",
+   "section": 1
+  },
+  {
+   "key": "t008",
+   "en": "Every step, explained",
+   "section": 2
+  },
+  {
+   "key": "t009",
+   "en": "The boys’ pathway: from your club, through three Talent Pool years, to the U18 and U20 national teams.",
+   "section": 2
+  },
+  {
+   "key": "t010",
+   "en": "In your club",
+   "section": 2
+  },
+  {
+   "key": "t011",
+   "en": "Talent Pool",
+   "section": 2
+  },
+  {
+   "key": "t012",
+   "en": "National team",
+   "section": 2
+  },
+  {
+   "key": "t013",
+   "en": "In your club",
+   "section": 2
+  },
+  {
+   "key": "t014",
+   "en": "Your club",
+   "section": 2
+  },
+  {
+   "key": "t015",
+   "en": "U13 and younger",
+   "section": 2
+  },
+  {
+   "key": "t016",
+   "en": "Every player starts in a club. Play a lot, try every position, learn to love the game.",
+   "section": 2
+  },
+  {
+   "key": "t017",
+   "en": "What it looks like:",
+   "section": 2
+  },
+  {
+   "key": "t018",
+   "en": "club practices and games, all season",
+   "section": 2
+  },
+  {
+   "key": "t019",
+   "en": "Every year",
+   "section": 2
+  },
+  {
+   "key": "t020",
+   "en": "Selection day",
+   "section": 2
+  },
+  {
+   "key": "t021",
+   "en": "Born 2011–2013",
+   "section": 2
+  },
+  {
+   "key": "t022",
+   "en": "Clubs put players forward and federation scouts call players up, in Belgium and abroad. 3 vs 3 on the ice plus physical tests.",
+   "section": 2
+  },
+  {
+   "key": "t023",
+   "en": "What it looks like:",
+   "section": 2
+  },
+  {
+   "key": "t024",
+   "en": "one full day before the season",
+   "section": 2
+  },
+  {
+   "key": "t025",
+   "en": "How selection works",
+   "section": 2
+  },
+  {
+   "key": "t026",
+   "en": "Talent Pool",
+   "section": 2
+  },
+  {
+   "key": "t027",
+   "en": "U14",
+   "section": 2
+  },
+  {
+   "key": "t028",
+   "en": "Born 2013",
+   "section": 2
+  },
+  {
+   "key": "t029",
+   "en": "The first Talent Pool year: the basics of skating and puck skills, and learning to train like an athlete.",
+   "section": 2
+  },
+  {
+   "key": "t030",
+   "en": "What it looks like:",
+   "section": 2
+  },
+  {
+   "key": "t031",
+   "en": "[8] Talent Pool days, next to club hockey",
+   "section": 2
+  },
+  {
+   "key": "t032",
+   "en": "Go to U14",
+   "section": 2
+  },
+  {
+   "key": "t033",
+   "en": "Talent Pool",
+   "section": 2
+  },
+  {
+   "key": "t034",
+   "en": "U15",
+   "section": 2
+  },
+  {
+   "key": "t035",
+   "en": "Born 2012",
+   "section": 2
+  },
+  {
+   "key": "t036",
+   "en": "More detail on the ice and more responsibility off it. A first look at national team hockey.",
+   "section": 2
+  },
+  {
+   "key": "t037",
+   "en": "What it looks like:",
+   "section": 2
+  },
+  {
+   "key": "t038",
+   "en": "[8] Talent Pool days and a U15 camp",
+   "section": 2
+  },
+  {
+   "key": "t039",
+   "en": "Go to U15",
+   "section": 2
+  },
+  {
+   "key": "t040",
+   "en": "Talent Pool",
+   "section": 2
+  },
+  {
+   "key": "t041",
+   "en": "U16",
+   "section": 2
+  },
+  {
+   "key": "t042",
+   "en": "Born 2011",
+   "section": 2
+  },
+  {
+   "key": "t043",
+   "en": "The last Talent Pool year: preparing players for the step to the U18 national team.",
+   "section": 2
+  },
+  {
+   "key": "t044",
+   "en": "What it looks like:",
+   "section": 2
+  },
+  {
+   "key": "t045",
+   "en": "Talent Pool days, camps and [international games]",
+   "section": 2
+  },
+  {
+   "key": "t046",
+   "en": "Go to U16",
+   "section": 2
+  },
+  {
+   "key": "t047",
+   "en": "National team",
+   "section": 2
+  },
+  {
+   "key": "t048",
+   "en": "U18 Men",
+   "section": 2
+  },
+  {
+   "key": "t049",
+   "en": "Born 2009–2010",
+   "section": 2
+  },
+  {
+   "key": "t050",
+   "en": "The first national team. Training camps and the IIHF U18 World Championship.",
+   "section": 2
+  },
+  {
+   "key": "t051",
+   "en": "What it looks like:",
+   "section": 2
+  },
+  {
+   "key": "t052",
+   "en": "camps through the season, a World Championship in spring",
+   "section": 2
+  },
+  {
+   "key": "t053",
+   "en": "Go to U18 Men",
+   "section": 2
+  },
+  {
+   "key": "t054",
+   "en": "National team",
+   "section": 2
+  },
+  {
+   "key": "t055",
+   "en": "U20 Men",
+   "section": 2
+  },
+  {
+   "key": "t056",
+   "en": "Born 2007–2008",
+   "section": 2
+  },
+  {
+   "key": "t057",
+   "en": "The last youth step and the bridge to senior hockey: the IIHF U20 World Championship.",
+   "section": 2
+  },
+  {
+   "key": "t058",
+   "en": "What it looks like:",
+   "section": 2
+  },
+  {
+   "key": "t059",
+   "en": "camps and a World Championship in winter",
+   "section": 2
+  },
+  {
+   "key": "t060",
+   "en": "Go to U20 Men",
+   "section": 2
+  },
+  {
+   "key": "t061",
+   "en": "Birth years 2026–27",
+   "section": 3
+  },
+  {
+   "key": "t062",
+   "en": "Who plays in which category this season. Categories move up one birth year every season, on [1 July].",
+   "section": 3
+  },
+  {
+   "key": "t063",
+   "en": "Download for your club (PDF)",
+   "section": 3
+  },
+  {
+   "key": "t064",
+   "en": "Category",
+   "section": 3
+  },
+  {
+   "key": "t065",
+   "en": "Born in",
+   "section": 3
+  },
+  {
+   "key": "t066",
+   "en": "Program",
+   "section": 3
+  },
+  {
+   "key": "t067",
+   "en": "Link",
+   "section": 3
+  },
+  {
+   "key": "t068",
+   "en": "U14",
+   "section": 3
+  },
+  {
+   "key": "t069",
+   "en": "Talent Pool",
+   "section": 3
+  },
+  {
+   "key": "t070",
+   "en": "U15",
+   "section": 3
+  },
+  {
+   "key": "t071",
+   "en": "Talent Pool",
+   "section": 3
+  },
+  {
+   "key": "t072",
+   "en": "U16",
+   "section": 3
+  },
+  {
+   "key": "t073",
+   "en": "Talent Pool",
+   "section": 3
+  },
+  {
+   "key": "t074",
+   "en": "Girls U14–16",
+   "section": 3
+  },
+  {
+   "key": "t075",
+   "en": "Talent Pool",
+   "section": 3
+  },
+  {
+   "key": "t076",
+   "en": "U18 Men",
+   "section": 3
+  },
+  {
+   "key": "t077",
+   "en": "National team",
+   "section": 3
+  },
+  {
+   "key": "t078",
+   "en": "U18 Women",
+   "section": 3
+  },
+  {
+   "key": "t079",
+   "en": "National team",
+   "section": 3
+  },
+  {
+   "key": "t080",
+   "en": "U20 Men",
+   "section": 3
+  },
+  {
+   "key": "t081",
+   "en": "National team",
+   "section": 3
+  },
+  {
+   "key": "t082",
+   "en": "Not on the pathway yet? You stay in the game.",
+   "section": 4
+  },
+  {
+   "key": "t083",
+   "en": "Players grow at different speeds. Every season there is a new selection day, and many players join the Talent Pool a year later. Keep developing in your club.",
+   "section": 4
+  },
+  {
+   "key": "t084",
+   "en": "How players get in",
+   "section": 4
+  },
+  {
+   "key": "t085",
+   "en": "Goalies: extra training at every step.",
+   "section": 4
+  },
+  {
+   "key": "t086",
+   "en": "Goalie Development runs alongside the whole pathway and is open to every young goalie, in the Talent Pool or not.",
+   "section": 4
+  },
+  {
+   "key": "t087",
+   "en": "Goalie Development",
+   "section": 4
+  }
+ ]
+}

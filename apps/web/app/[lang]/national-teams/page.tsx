@@ -1,4 +1,6 @@
 import type { JSX } from "react"
+import { getCopy } from "@/lib/copy"
+import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import type { Metadata } from "next"
 import { scopeCalendarEntries } from "@/lib/calendar"
 import { getCalendarEntries } from "@/lib/sanityClient"
@@ -11,7 +13,10 @@ export const metadata: Metadata = {
   description: "The U18 Men, U18 Women and U20 Men national teams: how players are called up, the calendar and what parents need to know.",
 }
 
-export default async function NationalTeamsPage(): Promise<JSX.Element> {
+export default async function NationalTeamsPage({ params }: { params: Promise<{ lang: string }> }): Promise<JSX.Element> {
+  const { lang: l } = await params
+  const lang = isLocale(l) ? l : DEFAULT_LOCALE
+  const c = await getCopy("nationalTeams", lang)
   const entries = scopeCalendarEntries(await getCalendarEntries(), "national-teams")
-  return <NationalTeamsHub entries={entries} />
+  return <NationalTeamsHub entries={entries} c={c} />
 }

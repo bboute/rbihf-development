@@ -1,4 +1,6 @@
 import type { JSX } from "react"
+import { getCopy } from "@/lib/copy"
+import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import type { Metadata } from "next"
 import { scopeCalendarEntries } from "@/lib/calendar"
 import { getCalendarEntries } from "@/lib/sanityClient"
@@ -11,7 +13,10 @@ export const metadata: Metadata = {
   description: "The first step beyond the club: how the Talent Pool works, how players get in, and what parents need to know.",
 }
 
-export default async function TalentPoolPage(): Promise<JSX.Element> {
+export default async function TalentPoolPage({ params }: { params: Promise<{ lang: string }> }): Promise<JSX.Element> {
+  const { lang: l } = await params
+  const lang = isLocale(l) ? l : DEFAULT_LOCALE
+  const c = await getCopy("talentPool", lang)
   const entries = scopeCalendarEntries(await getCalendarEntries(), "talent-pool")
-  return <TalentPoolHub entries={entries} />
+  return <TalentPoolHub entries={entries} c={c} />
 }
