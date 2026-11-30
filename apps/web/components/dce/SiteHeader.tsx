@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useEffect } from "react"
+import { MobileHeader } from "./MobileHeader"
 
 const NAV = [
   { label: "Talent Pool", href: "/talent-pool" },
@@ -31,6 +32,8 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", onKey)
   }, [router])
   return (
+    <>
+    <MobileHeader />
     <div className="dce dce-site-header">
 <div style={{ background: "#16181C" }}>
 <div style={{ maxWidth: "1360px", margin: "0 auto", padding: "0 40px", height: "40px", display: "flex", alignItems: "center", gap: "24px", fontSize: "12px", color: "#B4B9C1" }}>
@@ -55,5 +58,6 @@ export function SiteHeader() {
 
 
     </div>
+    </>
   )
 }
