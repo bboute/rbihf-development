@@ -17,12 +17,21 @@ function currentSeason(now = new Date()): number {
   return now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1
 }
 
+/* Age = the age a player turns during the season's first calendar year.
+   Boys: U14 = 13–14, U16 = 15–16, and U15 is the overlap (second-year U14 and
+   first-year U16). Girls: one Talent Pool for 14–16. */
 function category(age: number, girls: boolean, c: Copy): Cat {
-  if (age <= 13) return { name: c.bf_club ?? "", kind: c.bf_kindClub ?? "", look: "club", href: "/talent-pool#selection" }
-  if (age <= 16)
-    return girls
-      ? { name: c.bf_girlsTp ?? "", kind: c.bf_kindTp ?? "", look: "tp", href: "/talentpools/girls" }
-      : { name: `U${age}`, kind: c.bf_kindTp ?? "", look: "tp", href: `/talentpools/u${age}` }
+  const tp = (name: string, slug: string): Cat => ({ name, kind: c.bf_kindTp ?? "", look: "tp", href: `/talentpools/${slug}` })
+  if (girls) {
+    if (age <= 13) return { name: c.bf_club ?? "", kind: c.bf_kindClub ?? "", look: "club", href: "/talent-pool#selection" }
+    if (age <= 16) return tp(c.bf_girlsTp ?? "", "girls")
+  } else {
+    if (age <= 12) return { name: c.bf_club ?? "", kind: c.bf_kindClub ?? "", look: "club", href: "/talent-pool#selection" }
+    if (age === 13) return tp("U14", "u14")
+    if (age === 14) return tp("U14 · U15", "u14")
+    if (age === 15) return tp("U15 · U16", "u16")
+    if (age === 16) return tp("U16", "u16")
+  }
   if (age <= 18)
     return {
       name: (girls ? c.bf_u18w : c.bf_u18m) ?? "",

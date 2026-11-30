@@ -187,21 +187,21 @@ export function PathwayPage({ c, x = NO_EXTRAS }: { c: Copy; x?: PageExtras }): 
 
 <tr style={{ borderBottom: "1px solid #D8DADE" }}>
 <th scope="row" style={{ padding: "22px 0", textAlign: "left", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "22px", letterSpacing: "-0.015em" }}>{c.t068}</th>
-<td style={{ padding: "22px 0", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 500, fontSize: "22px", letterSpacing: "-0.015em" }}>2013</td>
+<td style={{ padding: "22px 0", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 500, fontSize: "22px", letterSpacing: "-0.015em" }}>2013 – 2014</td>
 <td style={{ padding: "22px 0", color: "#5A606B" }}><span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}><span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#C8102E" }}></span>{c.t069}</span></td>
 <td style={{ padding: "22px 0", textAlign: "right" }}><Link href="/talentpools/u14" aria-label="U14" style={{ display: "inline-flex", textDecoration: "none" }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" className="dce-arr"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="#C8102E" strokeWidth="1.6" /></svg></Link></td>
 </tr>
 
 <tr style={{ borderBottom: "1px solid #D8DADE" }}>
 <th scope="row" style={{ padding: "22px 0", textAlign: "left", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "22px", letterSpacing: "-0.015em" }}>{c.t070}</th>
-<td style={{ padding: "22px 0", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 500, fontSize: "22px", letterSpacing: "-0.015em" }}>2012</td>
+<td style={{ padding: "22px 0", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 500, fontSize: "22px", letterSpacing: "-0.015em" }}>2012 – 2013</td>
 <td style={{ padding: "22px 0", color: "#5A606B" }}><span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}><span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#C8102E" }}></span>{c.t071}</span></td>
 <td style={{ padding: "22px 0", textAlign: "right" }}><Link href="/talentpools/u15" aria-label="U15" style={{ display: "inline-flex", textDecoration: "none" }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" className="dce-arr"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="#C8102E" strokeWidth="1.6" /></svg></Link></td>
 </tr>
 
 <tr style={{ borderBottom: "1px solid #D8DADE" }}>
 <th scope="row" style={{ padding: "22px 0", textAlign: "left", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "22px", letterSpacing: "-0.015em" }}>{c.t072}</th>
-<td style={{ padding: "22px 0", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 500, fontSize: "22px", letterSpacing: "-0.015em" }}>2011</td>
+<td style={{ padding: "22px 0", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 500, fontSize: "22px", letterSpacing: "-0.015em" }}>2011 – 2012</td>
 <td style={{ padding: "22px 0", color: "#5A606B" }}><span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}><span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#C8102E" }}></span>{c.t073}</span></td>
 <td style={{ padding: "22px 0", textAlign: "right" }}><Link href="/talentpools/u16" aria-label="U16" style={{ display: "inline-flex", textDecoration: "none" }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" className="dce-arr"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="#C8102E" strokeWidth="1.6" /></svg></Link></td>
 </tr>
