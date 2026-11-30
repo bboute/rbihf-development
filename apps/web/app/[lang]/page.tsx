@@ -28,8 +28,8 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
   const { lang: l } = await params
   const lang = isLocale(l) ? l : DEFAULT_LOCALE
   const [posts, entries, homePage, c, ui] = await Promise.all([
-    getAllPosts() as Promise<HomePost[]>,
-    getCalendarEntries(),
+    getAllPosts(lang) as Promise<HomePost[]>,
+    getCalendarEntries(lang),
     getHomePage(),
     getCopy("home", lang),
     getCopy("ui", lang),

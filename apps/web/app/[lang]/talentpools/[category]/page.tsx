@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { filterCalendarEntries, type CalendarEntry } from "@/lib/calendar"
 import { getCalendarEntries } from "@/lib/sanityClient"
+import { getPageExtras, type PageExtras } from "@/lib/cms/extras"
 import { getCopy, type Copy, type CopyPage } from "@/lib/copy"
 import { nextEventFrom, type NextEvent } from "@/components/dce/shared/nextEvent"
 import { CategoryU14 } from "@/components/dce/talentpool/CategoryU14"
@@ -15,7 +16,7 @@ const COPY_PAGE: Record<string, CopyPage> = { u14: "categoryU14", u15: "category
 
 export const revalidate = 300
 
-type Props = { entries: CalendarEntry[]; next: NextEvent | null; c: Copy }
+type Props = { entries: CalendarEntry[]; next: NextEvent | null; c: Copy; x?: PageExtras }
 
 const CATEGORIES: Record<string, { title: string; description: string; Page: (p: Props) => JSX.Element }> = {
   u14: {
@@ -61,8 +62,8 @@ export default async function CategoryPage({ params }: CategoryPageProps): Promi
   const slug = category.toLowerCase()
   const config = CATEGORIES[slug]
   if (!config) notFound()
-  const entries = filterCalendarEntries(await getCalendarEntries(), slug)
+  const entries = filterCalendarEntries(await getCalendarEntries(lang), slug)
   const { Page } = config
   const c = await getCopy(COPY_PAGE[slug] ?? "site", lang)
-  return <Page entries={entries} next={nextEventFrom(entries, DATE_LOCALE[lang])} c={c} />
+  return <Page entries={entries} next={nextEventFrom(entries, DATE_LOCALE[lang])} c={c} x={await getPageExtras(COPY_PAGE[slug] ?? "site", lang)} />
 }

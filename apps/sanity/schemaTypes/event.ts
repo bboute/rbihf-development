@@ -4,10 +4,15 @@ export const event = defineType({
   name: 'event',
   title: 'Event',
   type: 'document',
+  fieldsets: [
+    {name: 'nl', title: 'Nederlands', description: 'Leave empty to show the main text.', options: {collapsible: true, collapsed: true}},
+    {name: 'fr', title: 'Français', description: 'Leave empty to show the main text.', options: {collapsible: true, collapsed: true}},
+  ],
   fields: [
     defineField({
       name: 'title',
       title: 'Title',
+      description: 'Main text (English). Dutch and French versions are at the bottom.',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
@@ -84,6 +89,10 @@ export const event = defineType({
       validation: (Rule) => Rule.required().min(1),
       description: 'Associate this event with talent pool categories',
     }),
+    defineField({name: 'title_nl', title: 'Title', type: 'string', fieldset: 'nl'}),
+    defineField({name: 'description_nl', title: 'Description', type: 'text', fieldset: 'nl'}),
+    defineField({name: 'title_fr', title: 'Title', type: 'string', fieldset: 'fr'}),
+    defineField({name: 'description_fr', title: 'Description', type: 'text', fieldset: 'fr'}),
   ],
   preview: {
     select: {

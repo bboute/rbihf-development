@@ -17,7 +17,7 @@ export default async function CalendarPage({ params }: { params: Promise<{ lang:
   const { lang: l } = await params
   const lang = isLocale(l) ? l : DEFAULT_LOCALE
   const c = await getCopy("calendar", lang)
-  const entries = await getCalendarEntries()
+  const entries = await getCalendarEntries(lang)
   return (
     <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
 <section style={{ position: "relative", background: "#16181C", color: "#FFFFFF", overflow: "hidden" }}>

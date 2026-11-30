@@ -1,5 +1,6 @@
 import type { JSX } from "react"
 import { getCopy } from "@/lib/copy"
+import { getFaqItems } from "@/lib/cms/extras"
 import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import type { Metadata } from "next"
 import Link from "@/components/dce/LocaleLink"
@@ -40,7 +41,7 @@ export default async function FaqPage({ params }: { params: Promise<{ lang: stri
 </div>
 </section>
 
-<FaqTopics c={c} />
+<FaqTopics c={c} items={await getFaqItems(lang)} />
 <section style={{ background: "#F6F4F3", padding: "0 40px" }}>
 <div className="dce-reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "72px 36px", boxSizing: "border-box", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "24px 48px" }}>
 <div style={{ flex: "1 1 480px", display: "flex", flexDirection: "column", gap: "8px" }}><span style={{ fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "32px", letterSpacing: "-0.025em" }}>{c.p007}</span><span style={{ fontSize: "16px", color: "#3E434B" }}>{c.p008}</span></div>

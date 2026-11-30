@@ -1,6 +1,7 @@
 import type { JSX } from "react"
 import type { Metadata } from "next"
 import { getAllPosts } from "@/lib/sanityClient"
+import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import { NewsList } from "@/components/dce/news/NewsList"
 import type { NewsPost } from "@/components/dce/news/newsUtils"
 
@@ -11,8 +12,10 @@ export const metadata: Metadata = {
   description: "Updates from the Talent Pool, the youth national teams and Goalie Development.",
 }
 
-export default async function NewsPage(): Promise<JSX.Element> {
-  const posts = (await getAllPosts()) as NewsPost[]
+export default async function NewsPage({ params }: { params: Promise<{ lang: string }> }): Promise<JSX.Element> {
+  const { lang: l } = await params
+  const lang = isLocale(l) ? l : DEFAULT_LOCALE
+  const posts = (await getAllPosts(lang)) as NewsPost[]
   return (
     <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
       <NewsList posts={posts} />

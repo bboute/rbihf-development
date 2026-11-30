@@ -37,7 +37,7 @@ export default async function NewsArticlePage({ params }: PageProps): Promise<JS
   const { slug, lang: l } = await params
   const lang = isLocale(l) ? l : DEFAULT_LOCALE
   const loc = DATE_LOCALE[lang]
-  const [post, all, ui] = await Promise.all([getPostBySlug(slug) as Promise<Post | null>, getAllPosts() as Promise<NewsPost[]>, getCopy("ui", lang)])
+  const [post, all, ui] = await Promise.all([getPostBySlug(slug, lang) as Promise<Post | null>, getAllPosts(lang) as Promise<NewsPost[]>, getCopy("ui", lang)])
   if (!post) notFound()
 
   const more = all.filter((p) => p._id !== post._id).slice(0, 3)

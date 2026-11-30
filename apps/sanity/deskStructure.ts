@@ -1,16 +1,23 @@
-import {StructureResolver} from 'sanity/structure'
+import type {StructureBuilder, StructureResolver} from 'sanity/structure'
 import {pathwayPages} from '../../content/pathwayPages'
 import {pageCopyPages} from './schemaTypes/pageCopy'
+import {FAQ_TOPICS} from './schemaTypes/siteContent'
 
+const list = (S: StructureBuilder, type: string, title: string) =>
+  S.listItem().title(title).schemaType(type).child(S.documentTypeList(type).title(title))
+
+/* The website's content first, in the order editors need it. Types the new
+   public website no longer uses are kept (nothing is deleted) under
+   "Not on the website". */
 export const deskStructure: StructureResolver = (S) =>
   S.list()
     .title('Content')
     .items([
       S.listItem()
-        .title('Page texts (NL · FR · EN)')
+        .title('Page texts & photos (NL · FR · EN)')
         .child(
           S.list()
-            .title('Page texts')
+            .title('Page texts & photos')
             .items(
               pageCopyPages.map((page) =>
                 S.listItem()
@@ -19,68 +26,87 @@ export const deskStructure: StructureResolver = (S) =>
               ),
             ),
         ),
-      S.divider(),
+      list(S, 'post', 'News'),
       S.listItem()
-        .title('Home Page')
-        .child(S.document().schemaType('homePage').documentId('home-page')),
-      S.listItem()
-        .title('Talent Pool Page')
-        .child(S.document().schemaType('talentPoolPage').documentId('talent-pool-page')),
-      S.listItem()
-        .title('National Teams Page')
-        .child(S.document().schemaType('nationalTeamsPage').documentId('national-teams-page')),
-      ...(['talent-pool', 'national-teams'] as const).map((kind) =>
-        S.listItem()
-          .title(kind === 'talent-pool' ? 'Talent Pool Stage Pages' : 'National Team Detail Pages')
-          .child(
-            S.list()
-              .title(kind === 'talent-pool' ? 'Talent Pool Stages' : 'National Teams')
-              .items(
-                pathwayPages
-                  .filter((page) => page.kind === kind)
-                  .map((page) =>
-                    S.listItem()
-                      .title(page.label)
-                      .child(S.document().schemaType('pathwayPage').documentId(page.id)),
-                  ),
-              ),
-          ),
-      ),
-      S.listItem()
-        .title('Site Settings')
+        .title('Calendar')
         .child(
           S.list()
-            .title('Site Settings')
-            .items([
-              S.listItem()
-                .title('Event Labels')
-                .child(S.document().schemaType('eventLabels').documentId('event-labels')),
-            ]),
+            .title('Calendar')
+            .items([list(S, 'event', 'Events'), list(S, 'exhibitionGame', 'Games')]),
         ),
       S.listItem()
-        .title('Announcements')
-        .child(S.documentTypeList('announcement').title('Announcements')),
-      S.listItem()
-        .title('Talent Pool Categories')
-        .child(S.documentTypeList('talentPoolCategory').title('Talent Pool Categories')),
-      S.listItem()
-        .title('Fundamental Categories')
+        .title('Staff')
+        .schemaType('staffMember')
         .child(
-          S.documentTypeList('fundamentalCategory')
-            .title('Fundamental Categories')
+          S.documentTypeList('staffMember')
+            .title('Staff')
             .defaultOrdering([{field: 'order', direction: 'asc'}]),
         ),
       S.listItem()
-        .title('Skill Categories')
-        .child(S.documentTypeList('skillCategory').title('Skill Categories')),
-      S.listItem().title('Events').child(S.documentTypeList('event').title('Events')),
+        .title('Questions (FAQ)')
+        .schemaType('faqItem')
+        .child(
+          S.list()
+            .title('Questions by topic')
+            .items([
+              S.listItem()
+                .title('All questions')
+                .child(S.documentTypeList('faqItem').title('All questions')),
+              S.divider(),
+              ...FAQ_TOPICS.map((t) =>
+                S.listItem()
+                  .title(t.title)
+                  .child(
+                    S.documentTypeList('faqItem')
+                      .title(t.title)
+                      .filter('_type == "faqItem" && topic == $topic')
+                      .params({topic: t.value})
+                      .defaultOrdering([{field: 'order', direction: 'asc'}])
+                      .initialValueTemplates([S.initialValueTemplateItem('faqItem-topic', {topic: t.value})]),
+                  ),
+              ),
+            ]),
+        ),
+      S.divider(),
       S.listItem()
-        .title('Talent Pool Documents')
-        .child(S.documentTypeList('talentPoolDocument').title('Talent Pool Documents')),
+        .title('Home page video')
+        .child(S.document().schemaType('homePage').documentId('home-page')),
+      list(S, 'talentPoolCategory', 'Programmes (used to tag events)'),
+      S.divider(),
       S.listItem()
-        .title('Exhibition Games')
-        .child(S.documentTypeList('exhibitionGame').title('Exhibition Games')),
-      S.listItem().title('News Posts').child(S.documentTypeList('post').title('News Posts')),
-      S.listItem().title('Guides').child(S.documentTypeList('guide').title('Guides')),
-      S.listItem().title('Static Pages').child(S.documentTypeList('page').title('Static Pages')),
+        .title('Not on the website')
+        .child(
+          S.list()
+            .title('Not on the website')
+            .items([
+              S.listItem()
+                .title('Old hub pages')
+                .child(
+                  S.list()
+                    .title('Old hub pages')
+                    .items([
+                      S.listItem()
+                        .title('Talent Pool Page')
+                        .child(S.document().schemaType('talentPoolPage').documentId('talent-pool-page')),
+                      S.listItem()
+                        .title('National Teams Page')
+                        .child(S.document().schemaType('nationalTeamsPage').documentId('national-teams-page')),
+                      ...pathwayPages.map((page) =>
+                        S.listItem()
+                          .title(`${page.kind === 'talent-pool' ? 'Talent Pool' : 'National team'} · ${page.label}`)
+                          .child(S.document().schemaType('pathwayPage').documentId(page.id)),
+                      ),
+                    ]),
+                ),
+              S.listItem()
+                .title('Event labels')
+                .child(S.document().schemaType('eventLabels').documentId('event-labels')),
+              list(S, 'announcement', 'Announcements (coach portal)'),
+              list(S, 'guide', 'Guides (coach portal)'),
+              list(S, 'fundamentalCategory', 'Fundamental categories (coach portal)'),
+              list(S, 'skillCategory', 'Skill categories (coach portal)'),
+              list(S, 'talentPoolDocument', 'Talent Pool documents'),
+              list(S, 'page', 'Static pages'),
+            ]),
+        ),
     ])

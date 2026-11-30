@@ -1,5 +1,7 @@
 import type { JSX } from "react"
 import type { Copy } from "@/lib/copy"
+import { NO_EXTRAS, type PageExtras } from "@/lib/cms/extras"
+import { PhotoSlot } from "@/components/dce/shared/PhotoSlot"
 import Link from "@/components/dce/LocaleLink"
 import type { CalendarEntry } from "@/lib/calendar"
 import { CalendarSection } from "@/components/dce/shared/CalendarSection"
@@ -9,14 +11,16 @@ import { CalendarSection } from "@/components/dce/shared/CalendarSection"
 export function NationalTeamsHub({
   entries,
   c,
+  x = NO_EXTRAS,
 }: {
   entries: CalendarEntry[]
   c: Copy
+  x?: PageExtras
 }): JSX.Element {
   return (
     <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
 <section style={{ position: "relative", background: "#16181C", color: "#FFFFFF", overflow: "hidden" }}>
-<div style={{ position: "absolute", inset: "0", background: "#2A2E34" }}></div>
+<PhotoSlot photo={x.photos.hero} style={{ position: "absolute", inset: "0", background: "#2A2E34" }} />
 
 <div style={{ position: "absolute", inset: "0", background: "linear-gradient(to top, rgba(18,19,22,0.94) 0%, rgba(18,19,22,0.55) 60%, rgba(18,19,22,0.35) 100%)" }}></div>
 <svg aria-hidden="true" width="100%" height="100%" style={{ position: "absolute", inset: "0" }}>

@@ -1,4 +1,5 @@
 import type { JSX } from "react"
+import { getPageExtras } from "@/lib/cms/extras"
 import { getCopy } from "@/lib/copy"
 import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import type { Metadata } from "next"
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 export default async function Page({ params }: { params: Promise<{ lang: string }> }): Promise<JSX.Element> {
   const { lang: l } = await params
   const lang = isLocale(l) ? l : DEFAULT_LOCALE
-  return <PathwayPage c={await getCopy("pathway", lang)} />
+  return <PathwayPage c={await getCopy("pathway", lang)} x={await getPageExtras("pathway", lang)} />
 }

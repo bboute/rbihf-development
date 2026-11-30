@@ -1,5 +1,8 @@
 import type { JSX } from "react"
 import type { Copy } from "@/lib/copy"
+import { NO_EXTRAS, type PageExtras } from "@/lib/cms/extras"
+import { StaffGrid } from "@/components/dce/shared/StaffGrid"
+import { PhotoSlot } from "@/components/dce/shared/PhotoSlot"
 import Link from "@/components/dce/LocaleLink"
 import type { CalendarEntry } from "@/lib/calendar"
 import { CalendarSection } from "@/components/dce/shared/CalendarSection"
@@ -9,14 +12,16 @@ import { CalendarSection } from "@/components/dce/shared/CalendarSection"
 export function TalentPoolHub({
   entries,
   c,
+  x = NO_EXTRAS,
 }: {
   entries: CalendarEntry[]
   c: Copy
+  x?: PageExtras
 }): JSX.Element {
   return (
     <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
 <section style={{ position: "relative", background: "#16181C", color: "#FFFFFF", overflow: "hidden" }}>
-<div style={{ position: "absolute", inset: "0", background: "#3A3F47" }}></div>
+<PhotoSlot photo={x.photos.hero} style={{ position: "absolute", inset: "0", background: "#3A3F47" }} />
 
 <div style={{ position: "absolute", inset: "0", background: "linear-gradient(to top, rgba(18,19,22,0.94) 0%, rgba(18,19,22,0.55) 60%, rgba(18,19,22,0.35) 100%)" }}></div>
 <svg aria-hidden="true" width="100%" height="100%" style={{ position: "absolute", inset: "0" }}>
@@ -187,30 +192,7 @@ export function TalentPoolHub({
 <h2 className="dce-h2" style={{ margin: "0 auto 0 0", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "56px", letterSpacing: "-0.035em", lineHeight: "1" }}>{c.t061}</h2>
 <p style={{ margin: "0", flex: "0 1 420px", fontSize: "16px", lineHeight: "1.6", color: "#3E434B" }}>{c.t062}</p>
 </div>
-<div style={{ display: "flex", flexWrap: "wrap", rowGap: "48px" }}>
-
-<div style={{ flex: "1 1 300px", padding: "0 36px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
-<div style={{ aspectRatio: "4 / 5", background: "#E5E6E9", position: "relative" }}></div>
-<span style={{ marginTop: "22px", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "24px", letterSpacing: "-0.02em" }}>{c.t063}</span>
-<span style={{ marginTop: "6px", fontSize: "15px", color: "#5A606B" }}>{c.t064}</span>
-<span style={{ marginTop: "10px", fontSize: "12px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#C8102E" }}>{c.t065}</span>
-</div>
-
-<div style={{ flex: "1 1 300px", padding: "0 36px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
-<div style={{ aspectRatio: "4 / 5", background: "#E5E6E9", position: "relative" }}></div>
-<span style={{ marginTop: "22px", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "24px", letterSpacing: "-0.02em" }}>{c.t066}</span>
-<span style={{ marginTop: "6px", fontSize: "15px", color: "#5A606B" }}>{c.t067}</span>
-<span style={{ marginTop: "10px", fontSize: "12px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#C8102E" }}>{c.t068}</span>
-</div>
-
-<div style={{ flex: "1 1 300px", padding: "0 36px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
-<div style={{ aspectRatio: "4 / 5", background: "#E5E6E9", position: "relative" }}></div>
-<span style={{ marginTop: "22px", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "24px", letterSpacing: "-0.02em" }}>{c.t069}</span>
-<span style={{ marginTop: "6px", fontSize: "15px", color: "#5A606B" }}>{c.t070}</span>
-<span style={{ marginTop: "10px", fontSize: "12px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#C8102E" }}>{c.t071}</span>
-</div>
-
-</div>
+<StaffGrid staff={x.staff} fallback={[[c.t063, c.t064, c.t065], [c.t066, c.t067, c.t068], [c.t069, c.t070, c.t071]]} />
 </div>
 </section>
 

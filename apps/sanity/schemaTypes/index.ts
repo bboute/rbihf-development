@@ -14,6 +14,7 @@ import {eventLabels} from './eventLabels'
 import {pathwayPage} from './pathwayPage'
 import {contentSectionTypes} from './contentSections'
 import {localeText, pageCopyTypes} from './pageCopy'
+import {localeString, staffMember, faqItem} from './siteContent'
 
 export const schemaTypes = [
   ...contentSectionTypes,
@@ -33,5 +34,8 @@ export const schemaTypes = [
   eventLabels,
   pathwayPage,
   localeText,
+  localeString,
+  staffMember,
+  faqItem,
   ...pageCopyTypes,
 ]

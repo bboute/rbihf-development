@@ -175,12 +175,13 @@ export function getNationalTeamsPageContent() {
 }
 
 // GROQ query to get all posts
-export async function getAllPosts() {
+/** Posts in the visitor's language: Dutch/French versions when written, else the main (English) text. */
+export async function getAllPosts(lang: string = "en") {
   const query = `*[_type == "post"] | order(publishedAt desc) {
     _id,
-    title,
+    "title": coalesce(select($lang == "nl" => title_nl, $lang == "fr" => title_fr), title),
     slug,
-    excerpt,
+    "excerpt": coalesce(select($lang == "nl" => excerpt_nl, $lang == "fr" => excerpt_fr), excerpt),
     publishedAt,
     categories[]->{
       _id,
@@ -190,7 +191,7 @@ export async function getAllPosts() {
     "imageUrl": mainImage.asset->url
   }`
 
-  return await sanityClient.fetch(query)
+  return await sanityClient.fetch(query, { lang })
 }
 
 // GROQ query to get a page by slug
@@ -217,19 +218,19 @@ export async function getAllPages() {
 }
 
 // GROQ query to get a single post by slug
-export async function getPostBySlug(slug: string) {
+export async function getPostBySlug(slug: string, lang: string = "en") {
   const query = `*[_type == "post" && slug.current == $slug][0] {
     _id,
-    title,
+    "title": coalesce(select($lang == "nl" => title_nl, $lang == "fr" => title_fr), title),
     slug,
-    excerpt,
+    "excerpt": coalesce(select($lang == "nl" => excerpt_nl, $lang == "fr" => excerpt_fr), excerpt),
     publishedAt,
-    "body": coalesce(content, body),
+    "body": coalesce(select($lang == "nl" => content_nl, $lang == "fr" => content_fr), content, body),
     categories[]->{ _id, title, slug },
     "imageUrl": mainImage.asset->url
   }`
 
-  return await sanityClient.fetch(query, { slug })
+  return await sanityClient.fetch(query, { slug, lang })
 }
 
 // GROQ query to get guides filtered by user role
@@ -425,12 +426,12 @@ export async function getAllTalentPoolCategories() {
   return await sanityClient.fetch(query, { slugs: ["u14", "u15", "u16"] })
 }
 
-export async function getCalendarEntries(): Promise<CalendarEntry[]> {
+export async function getCalendarEntries(lang: string = "en"): Promise<CalendarEntry[]> {
   return await sanityClient
     .withConfig({ useCdn: false })
     .fetch<
       CalendarEntry[]
-    >(calendarEntriesQuery, {}, { perspective: "published", cache: "no-store" })
+    >(calendarEntriesQuery, { lang }, { perspective: "published", cache: "no-store" })
 }
 
 export async function getTalentPoolEvents(): Promise<TalentPoolEvent[]> {

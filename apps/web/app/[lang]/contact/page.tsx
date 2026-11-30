@@ -1,5 +1,6 @@
 import type { JSX } from "react"
 import { getCopy } from "@/lib/copy"
+import { getPageExtras } from "@/lib/cms/extras"
 import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import type { Metadata } from "next"
 import Link from "@/components/dce/LocaleLink"
@@ -14,6 +15,9 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
   const { lang: l } = await params
   const lang = isLocale(l) ? l : DEFAULT_LOCALE
   const c = await getCopy("contact", lang)
+  const [tp, nt, gk] = await Promise.all(
+    (["talentPool", "nationalTeams", "goalies"] as const).map((p) => getPageExtras(p, lang).then((x) => x.lead ?? undefined)),
+  )
   return (
     <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
 <section style={{ position: "relative", background: "#16181C", color: "#FFFFFF", overflow: "hidden" }}>
@@ -37,7 +41,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
 </div>
 </section>
 
-<ContactForm c={c} />
+<ContactForm c={c} people={{ tp, nt, gk }} />
 <div style={{ height: 120 }} />
     </main>
   )

@@ -7,6 +7,7 @@ import {deskStructure} from './deskStructure'
 import {pageCopyPages} from './schemaTypes/pageCopy'
 
 const hubPageTypes = new Set([
+  'homePage',
   'talentPoolPage',
   'nationalTeamsPage',
   'eventLabels',
@@ -30,8 +31,16 @@ export default defineConfig({
 
   schema: {
     types: schemaTypes,
-    templates: (templates) =>
-      templates.filter((template) => !hubPageTypes.has(template.schemaType)),
+    templates: (templates) => [
+      ...templates.filter((template) => !hubPageTypes.has(template.schemaType)),
+      {
+        id: 'faqItem-topic',
+        title: 'Question in topic',
+        schemaType: 'faqItem',
+        parameters: [{name: 'topic', type: 'string'}],
+        value: (params: {topic: string}) => ({topic: params.topic}),
+      },
+    ],
   },
   document: {
     actions: (actions, context) =>

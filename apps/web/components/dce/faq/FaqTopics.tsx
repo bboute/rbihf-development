@@ -26,13 +26,17 @@ const STRUCTURE: Array<{ id: string; href: string; count: number }> = [
   { id: "cl", href: "/talent-pool#club-coaches", count: 2 },
 ]
 
-export function faqTopicsFrom(c: Copy): FaqTopic[] {
+/** Topics with their questions. Questions come from Sanity (faqItem) when
+    editors have added any; otherwise from the page texts. */
+export function faqTopicsFrom(c: Copy, cms: Array<{ topic: string; q: string; a: string }> = []): FaqTopic[] {
   return STRUCTURE.map(({ id, href, count }) => ({
     id,
     href,
     title: c[`${id}_title`] ?? "",
     link: c[`${id}_link`] ?? "",
-    items: Array.from({ length: count }, (_, i) => ({ q: c[`${id}_q${i + 1}`] ?? "", a: c[`${id}_a${i + 1}`] ?? "" })).filter((x) => x.q),
+    items: cms.length
+      ? cms.filter((x) => x.topic === id).map(({ q, a }) => ({ q, a }))
+      : Array.from({ length: count }, (_, i) => ({ q: c[`${id}_q${i + 1}`] ?? "", a: c[`${id}_a${i + 1}`] ?? "" })).filter((x) => x.q),
   }))
 }
 
@@ -45,8 +49,8 @@ const linkBtn: CSSProperties = {
   font: "inherit", fontSize: 15, fontWeight: 600, color: "#16181C", cursor: "pointer",
 }
 
-export function FaqTopics({ c }: { c: Copy }): JSX.Element {
-  const topics = faqTopicsFrom(c)
+export function FaqTopics({ c, items = [] }: { c: Copy; items?: Array<{ topic: string; q: string; a: string }> }): JSX.Element {
+  const topics = faqTopicsFrom(c, items)
   const [topic, setTopic] = useState<string | null>(null)
   const [open, setOpen] = useState<number | null>(null)
   const pick = (id: string | null, i: number | null = null) => {

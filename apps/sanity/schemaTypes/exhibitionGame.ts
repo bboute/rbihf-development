@@ -4,10 +4,15 @@ export const exhibitionGame = defineType({
   name: 'exhibitionGame',
   title: 'Exhibition Game',
   type: 'document',
+  fieldsets: [
+    {name: 'nl', title: 'Nederlands', description: 'Leave empty to show the main text.', options: {collapsible: true, collapsed: true}},
+    {name: 'fr', title: 'Français', description: 'Leave empty to show the main text.', options: {collapsible: true, collapsed: true}},
+  ],
   fields: [
     defineField({
       name: 'title',
       title: 'Title',
+      description: 'Main text (English). Dutch and French versions are at the bottom.',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
@@ -71,6 +76,8 @@ export const exhibitionGame = defineType({
       type: 'url',
       description: 'URL for ticket purchase or registration',
     }),
+    defineField({name: 'title_nl', title: 'Title', type: 'string', fieldset: 'nl'}),
+    defineField({name: 'title_fr', title: 'Title', type: 'string', fieldset: 'fr'}),
   ],
   preview: {
     select: {

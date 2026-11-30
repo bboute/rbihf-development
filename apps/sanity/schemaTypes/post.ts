@@ -4,10 +4,15 @@ export const post = defineType({
   name: 'post',
   title: 'Post',
   type: 'document',
+  fieldsets: [
+    {name: 'nl', title: 'Nederlands', description: 'Leave empty to show the main text.', options: {collapsible: true, collapsed: true}},
+    {name: 'fr', title: 'Français', description: 'Leave empty to show the main text.', options: {collapsible: true, collapsed: true}},
+  ],
   fields: [
     defineField({
       name: 'title',
       title: 'Title',
+      description: 'Main text (English). Dutch and French versions are at the bottom.',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
@@ -69,6 +74,12 @@ export const post = defineType({
       of: [{type: 'reference', to: {type: 'fundamentalCategory'}}],
       description: 'Associate this post with fundamental categories',
     }),
+    defineField({name: 'title_nl', title: 'Title', type: 'string', fieldset: 'nl'}),
+    defineField({name: 'excerpt_nl', title: 'Excerpt', type: 'text', rows: 3, fieldset: 'nl', validation: (Rule) => Rule.max(200)}),
+    defineField({name: 'content_nl', title: 'Content', type: 'array', of: [{type: 'block'}], fieldset: 'nl'}),
+    defineField({name: 'title_fr', title: 'Title', type: 'string', fieldset: 'fr'}),
+    defineField({name: 'excerpt_fr', title: 'Excerpt', type: 'text', rows: 3, fieldset: 'fr', validation: (Rule) => Rule.max(200)}),
+    defineField({name: 'content_fr', title: 'Content', type: 'array', of: [{type: 'block'}], fieldset: 'fr'}),
   ],
   preview: {
     select: {

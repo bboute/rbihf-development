@@ -1,5 +1,8 @@
 import type { JSX } from "react"
 import type { Copy } from "@/lib/copy"
+import { NO_EXTRAS, type PageExtras } from "@/lib/cms/extras"
+import { StaffGrid } from "@/components/dce/shared/StaffGrid"
+import { PhotoSlot } from "@/components/dce/shared/PhotoSlot"
 import Link from "@/components/dce/LocaleLink"
 import type { CalendarEntry } from "@/lib/calendar"
 import { CalendarSection } from "@/components/dce/shared/CalendarSection"
@@ -12,15 +15,17 @@ export function TeamU18Men({
   entries,
   next,
   c,
+  x = NO_EXTRAS,
 }: {
   entries: CalendarEntry[]
   next: NextEvent | null
   c: Copy
+  x?: PageExtras
 }): JSX.Element {
   return (
     <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
 <section style={{ position: "relative", background: "#16181C", color: "#FFFFFF", overflow: "hidden" }}>
-<div style={{ position: "absolute", inset: "0", background: "#3A3F47" }}></div>
+<PhotoSlot photo={x.photos.hero} style={{ position: "absolute", inset: "0", background: "#3A3F47" }} />
 
 <div style={{ position: "absolute", inset: "0", background: "linear-gradient(to top, rgba(18,19,22,0.94) 0%, rgba(18,19,22,0.55) 60%, rgba(18,19,22,0.35) 100%)" }}></div>
 <svg aria-hidden="true" width="100%" height="100%" style={{ position: "absolute", inset: "0" }}>
@@ -65,7 +70,7 @@ export function TeamU18Men({
 </div>
 <div style={{ flex: "1 1 300px", padding: "32px 36px", display: "flex", alignItems: "center", gap: "18px", boxSizing: "border-box" }}>
 <span aria-hidden="true" style={{ width: "64px", height: "64px", borderRadius: "50%", background: "#E5E6E9", flexShrink: 0 }}></span>
-<span style={{ display: "flex", flexDirection: "column", gap: "4px" }}><span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#5A606B" }}>{c.t017}</span><span style={{ fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "20px" }}>{c.t018}</span><Link href="/contact" style={{ fontSize: "14px", fontWeight: 600, color: "#C8102E", textDecoration: "none" }}>{c.t019}</Link></span>
+<span style={{ display: "flex", flexDirection: "column", gap: "4px" }}><span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#5A606B" }}>{c.t017}</span><span style={{ fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "20px" }}>{x.lead?.name || c.t018}</span><Link href="/contact" style={{ fontSize: "14px", fontWeight: 600, color: "#C8102E", textDecoration: "none" }}>{c.t019}</Link></span>
 </div>
 </div>
 </section>
@@ -123,7 +128,7 @@ export function TeamU18Men({
 
 
 <section aria-labelledby="wc" style={{ marginTop: "128px", position: "relative", overflow: "hidden", background: "#16181C", color: "#FFFFFF", padding: "0 40px" }}>
-<div aria-hidden="true" style={{ position: "absolute", top: "0", right: "0", bottom: "0", width: "46%", background: "#2A2E34" }}></div>
+<PhotoSlot photo={x.photos.feature} style={{ position: "absolute", top: "0", right: "0", bottom: "0", width: "46%", background: "#2A2E34" }} />
 <div aria-hidden="true" style={{ position: "absolute", top: "0", right: "0", bottom: "0", width: "46%", background: "linear-gradient(to right, #16181C 0%, rgba(22,24,28,0.6) 40%, rgba(22,24,28,0.2) 100%)" }}></div>
 <svg aria-hidden="true" width="100%" height="100%" style={{ position: "absolute", inset: "0" }}>
 <defs>
@@ -179,30 +184,7 @@ export function TeamU18Men({
 <h2 className="dce-h2" style={{ margin: "0 auto 0 0", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "56px", letterSpacing: "-0.035em", lineHeight: "1" }}>{c.t082}</h2>
 <p style={{ margin: "0", flex: "0 1 420px", fontSize: "16px", lineHeight: "1.6", color: "#3E434B" }}>{c.t083}</p>
 </div>
-<div style={{ display: "flex", flexWrap: "wrap", rowGap: "48px" }}>
-
-<div style={{ flex: "1 1 300px", padding: "0 36px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
-<div style={{ aspectRatio: "4 / 5", background: "#E5E6E9", position: "relative" }}></div>
-<span style={{ marginTop: "22px", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "24px", letterSpacing: "-0.02em" }}>{c.t084}</span>
-<span style={{ marginTop: "6px", fontSize: "15px", color: "#5A606B" }}>{c.t085}</span>
-<span style={{ marginTop: "10px", fontSize: "12px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#C8102E" }}>{c.t086}</span>
-</div>
-
-<div style={{ flex: "1 1 300px", padding: "0 36px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
-<div style={{ aspectRatio: "4 / 5", background: "#E5E6E9", position: "relative" }}></div>
-<span style={{ marginTop: "22px", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "24px", letterSpacing: "-0.02em" }}>{c.t087}</span>
-<span style={{ marginTop: "6px", fontSize: "15px", color: "#5A606B" }}>{c.t088}</span>
-<span style={{ marginTop: "10px", fontSize: "12px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#C8102E" }}>{c.t089}</span>
-</div>
-
-<div style={{ flex: "1 1 300px", padding: "0 36px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
-<div style={{ aspectRatio: "4 / 5", background: "#E5E6E9", position: "relative" }}></div>
-<span style={{ marginTop: "22px", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "24px", letterSpacing: "-0.02em" }}>{c.t090}</span>
-<span style={{ marginTop: "6px", fontSize: "15px", color: "#5A606B" }}>{c.t091}</span>
-<span style={{ marginTop: "10px", fontSize: "12px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#C8102E" }}>{c.t092}</span>
-</div>
-
-</div>
+<StaffGrid staff={x.staff} fallback={[[c.t084, c.t085, c.t086], [c.t087, c.t088, c.t089], [c.t090, c.t091, c.t092]]} />
 </div>
 </section>
 

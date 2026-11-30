@@ -1,5 +1,8 @@
 import type { JSX } from "react"
 import type { Copy } from "@/lib/copy"
+import { NO_EXTRAS, type PageExtras } from "@/lib/cms/extras"
+import { StaffGrid } from "@/components/dce/shared/StaffGrid"
+import { PhotoSlot } from "@/components/dce/shared/PhotoSlot"
 import Link from "@/components/dce/LocaleLink"
 import type { CalendarEntry } from "@/lib/calendar"
 import { CalendarSection } from "@/components/dce/shared/CalendarSection"
@@ -12,15 +15,17 @@ export function CategoryU15({
   entries,
   next,
   c,
+  x = NO_EXTRAS,
 }: {
   entries: CalendarEntry[]
   next: NextEvent | null
   c: Copy
+  x?: PageExtras
 }): JSX.Element {
   return (
     <main data-pagefind-body className="dce-page" style={{ background: "#FFFFFF" }}>
 <section style={{ position: "relative", background: "#16181C", color: "#FFFFFF", overflow: "hidden" }}>
-<div style={{ position: "absolute", inset: "0", background: "#3A3F47" }}></div>
+<PhotoSlot photo={x.photos.hero} style={{ position: "absolute", inset: "0", background: "#3A3F47" }} />
 
 <div style={{ position: "absolute", inset: "0", background: "linear-gradient(to top, rgba(18,19,22,0.94) 0%, rgba(18,19,22,0.55) 60%, rgba(18,19,22,0.35) 100%)" }}></div>
 <svg aria-hidden="true" width="100%" height="100%" style={{ position: "absolute", inset: "0" }}>
@@ -64,7 +69,7 @@ export function CategoryU15({
 </div>
 <div style={{ flex: "1 1 300px", padding: "32px 36px", display: "flex", alignItems: "center", gap: "18px", boxSizing: "border-box" }}>
 <span aria-hidden="true" style={{ width: "64px", height: "64px", borderRadius: "50%", background: "#E5E6E9", flexShrink: 0 }}></span>
-<span style={{ display: "flex", flexDirection: "column", gap: "4px" }}><span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#5A606B" }}>{c.t016}</span><span style={{ fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "20px" }}>{c.t017}</span><Link href="/contact" style={{ fontSize: "14px", fontWeight: 600, color: "#C8102E", textDecoration: "none" }}>{c.t018}</Link></span>
+<span style={{ display: "flex", flexDirection: "column", gap: "4px" }}><span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#5A606B" }}>{c.t016}</span><span style={{ fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "20px" }}>{x.lead?.name || c.t017}</span><Link href="/contact" style={{ fontSize: "14px", fontWeight: 600, color: "#C8102E", textDecoration: "none" }}>{c.t018}</Link></span>
 </div>
 </div>
 </section>
@@ -72,9 +77,7 @@ export function CategoryU15({
 
 <section aria-labelledby="u15-season" style={{ padding: "0 40px" }}>
 <div className="dce-reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "128px 0 0", boxSizing: "border-box" }}>
-<div style={{ position: "relative", aspectRatio: "1280 / 520", background: "#3A3F47", overflow: "hidden" }}>
-
-</div>
+<PhotoSlot photo={x.photos.band} style={{ position: "relative", aspectRatio: "1280 / 520", background: "#3A3F47" }} />
 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "0 64px", padding: "0 36px" }}>
 <div style={{ position: "relative", flex: "1 1 560px", maxWidth: "680px", marginTop: "-168px", background: "#FFFFFF", padding: "48px 48px 44px", boxSizing: "border-box", boxShadow: "0 24px 48px rgba(18,19,22,0.10)", display: "flex", flexDirection: "column", gap: "20px" }}>
 <h2 className="dce-h2" id="u15-season" style={{ margin: "0", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "56px", letterSpacing: "-0.035em", lineHeight: "1.02" }}>{c.t019}</h2>
@@ -183,7 +186,7 @@ export function CategoryU15({
 
 
 <section aria-labelledby="u15-hl" style={{ marginTop: "128px", position: "relative", overflow: "hidden", background: "#16181C", color: "#FFFFFF", padding: "0 40px" }}>
-<div aria-hidden="true" style={{ position: "absolute", top: "0", right: "0", bottom: "0", width: "46%", background: "#2A2E34" }}></div>
+<PhotoSlot photo={x.photos.feature} style={{ position: "absolute", top: "0", right: "0", bottom: "0", width: "46%", background: "#2A2E34" }} />
 <div aria-hidden="true" style={{ position: "absolute", top: "0", right: "0", bottom: "0", width: "46%", background: "linear-gradient(to right, #16181C 0%, rgba(22,24,28,0.6) 40%, rgba(22,24,28,0.2) 100%)" }}></div>
 <svg aria-hidden="true" width="100%" height="100%" style={{ position: "absolute", inset: "0" }}>
 <defs>
@@ -231,30 +234,7 @@ export function CategoryU15({
 <h2 className="dce-h2" style={{ margin: "0 auto 0 0", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "56px", letterSpacing: "-0.035em", lineHeight: "1" }}>{c.t097}</h2>
 <p style={{ margin: "0", flex: "0 1 420px", fontSize: "16px", lineHeight: "1.6", color: "#3E434B" }}>{c.t098}</p>
 </div>
-<div style={{ display: "flex", flexWrap: "wrap", rowGap: "48px" }}>
-
-<div style={{ flex: "1 1 300px", padding: "0 36px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
-<div style={{ aspectRatio: "4 / 5", background: "#E5E6E9", position: "relative" }}></div>
-<span style={{ marginTop: "22px", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "24px", letterSpacing: "-0.02em" }}>{c.t099}</span>
-<span style={{ marginTop: "6px", fontSize: "15px", color: "#5A606B" }}>{c.t100}</span>
-<span style={{ marginTop: "10px", fontSize: "12px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#C8102E" }}>{c.t101}</span>
-</div>
-
-<div style={{ flex: "1 1 300px", padding: "0 36px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
-<div style={{ aspectRatio: "4 / 5", background: "#E5E6E9", position: "relative" }}></div>
-<span style={{ marginTop: "22px", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "24px", letterSpacing: "-0.02em" }}>{c.t102}</span>
-<span style={{ marginTop: "6px", fontSize: "15px", color: "#5A606B" }}>{c.t103}</span>
-<span style={{ marginTop: "10px", fontSize: "12px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#C8102E" }}>{c.t104}</span>
-</div>
-
-<div style={{ flex: "1 1 300px", padding: "0 36px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
-<div style={{ aspectRatio: "4 / 5", background: "#E5E6E9", position: "relative" }}></div>
-<span style={{ marginTop: "22px", fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "24px", letterSpacing: "-0.02em" }}>{c.t105}</span>
-<span style={{ marginTop: "6px", fontSize: "15px", color: "#5A606B" }}>{c.t106}</span>
-<span style={{ marginTop: "10px", fontSize: "12px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#C8102E" }}>{c.t107}</span>
-</div>
-
-</div>
+<StaffGrid staff={x.staff} fallback={[[c.t099, c.t100, c.t101], [c.t102, c.t103, c.t104], [c.t105, c.t106, c.t107]]} />
 </div>
 </section>
 

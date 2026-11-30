@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { filterCalendarEntries, type CalendarEntry } from "@/lib/calendar"
 import { getCalendarEntries } from "@/lib/sanityClient"
+import { getPageExtras, type PageExtras } from "@/lib/cms/extras"
 import { getCopy, type Copy, type CopyPage } from "@/lib/copy"
 import { nextEventFrom, type NextEvent } from "@/components/dce/shared/nextEvent"
 import { TeamU18Men } from "@/components/dce/nationalteams/TeamU18Men"
@@ -14,7 +15,7 @@ const COPY_PAGE: Record<string, CopyPage> = { u18m: "teamU18Men", u18w: "teamU18
 
 export const revalidate = 300
 
-type Props = { entries: CalendarEntry[]; next: NextEvent | null; c: Copy }
+type Props = { entries: CalendarEntry[]; next: NextEvent | null; c: Copy; x?: PageExtras }
 
 const TEAMS: Record<string, { title: string; description: string; Page: (p: Props) => JSX.Element }> = {
   u18m: { title: "U18 Men", description: "The first national team: training camps and the IIHF U18 World Championship.", Page: TeamU18Men },
@@ -43,8 +44,8 @@ export default async function NationalTeamPage({ params }: TeamPageProps): Promi
   const slug = team.toLowerCase()
   const config = TEAMS[slug]
   if (!config) notFound()
-  const entries = filterCalendarEntries(await getCalendarEntries(), slug)
+  const entries = filterCalendarEntries(await getCalendarEntries(lang), slug)
   const { Page } = config
   const c = await getCopy(COPY_PAGE[slug] ?? "site", lang)
-  return <Page entries={entries} next={nextEventFrom(entries, DATE_LOCALE[lang])} c={c} />
+  return <Page entries={entries} next={nextEventFrom(entries, DATE_LOCALE[lang])} c={c} x={await getPageExtras(COPY_PAGE[slug] ?? "site", lang)} />
 }

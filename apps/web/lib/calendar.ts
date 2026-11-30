@@ -40,7 +40,7 @@ export function scopeCalendarEntries(
 export const calendarEntriesQuery = `*[_type in ["event", "exhibitionGame"]] {
   _id,
   "kind": _type,
-  title,
+  "title": coalesce(select($lang == "nl" => title_nl, $lang == "fr" => title_fr), title),
   "eventDate": select(_type == "exhibitionGame" => date, coalesce(startDate, eventDate)),
   endDate,
   "venue": select(_type == "exhibitionGame" => location, venue),

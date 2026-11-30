@@ -1,4 +1,5 @@
 import type { JSX } from "react"
+import { getPageExtras } from "@/lib/cms/extras"
 import { getCopy } from "@/lib/copy"
 import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import type { Metadata } from "next"
@@ -17,6 +18,6 @@ export default async function NationalTeamsPage({ params }: { params: Promise<{ 
   const { lang: l } = await params
   const lang = isLocale(l) ? l : DEFAULT_LOCALE
   const c = await getCopy("nationalTeams", lang)
-  const entries = scopeCalendarEntries(await getCalendarEntries(), "national-teams")
-  return <NationalTeamsHub entries={entries} c={c} />
+  const entries = scopeCalendarEntries(await getCalendarEntries(lang), "national-teams")
+  return <NationalTeamsHub entries={entries} c={c} x={await getPageExtras("nationalTeams", lang)} />
 }
