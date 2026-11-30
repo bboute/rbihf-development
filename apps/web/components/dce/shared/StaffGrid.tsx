@@ -3,16 +3,16 @@ import type { StaffCard } from "@/lib/cms/extras"
 
 const HEAD = "var(--font-heading), 'Inter Tight', sans-serif"
 
-/** Staff cards. Uses the staff linked to this page in Sanity; until there are
+/** Staff cards in an even grid (4 / 3 / 2 columns by screen width). Uses the staff linked to this page in Sanity; until there are
     any, shows the cards from the page texts. */
 export function StaffGrid({ staff, fallback }: { staff: StaffCard[]; fallback: Array<[string?, string?, string?]> }): JSX.Element {
   const cards = staff.length
     ? staff.map((s) => ({ name: s.name, role: s.role, label: s.label, photo: s.photo }))
     : fallback.map(([name, role, label]) => ({ name: name ?? "", role: role ?? "", label: label ?? "", photo: undefined }))
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", rowGap: "48px" }}>
+    <div className="dce-staff-grid">
       {cards.map((s, i) => (
-        <div key={i} style={{ flex: "1 1 300px", padding: "0 36px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
+        <div key={i} style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
           <div style={{ aspectRatio: "4 / 5", background: "#E5E6E9", position: "relative", overflow: "hidden" }}>
             {s.photo ? (
               // eslint-disable-next-line @next/next/no-img-element
