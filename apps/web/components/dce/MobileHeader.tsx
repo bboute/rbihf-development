@@ -51,7 +51,7 @@ export function MobileHeader(): JSX.Element {
     <div className="dce dce-mobile-header">
       <div style={{ height: 64, display: "flex", alignItems: "center", padding: "0 8px 0 20px", background: "#FFFFFF", borderBottom: "1px solid #E5E6E9" }}>
         <Link href="/" aria-label="Development Center of Excellence, home" style={{ marginRight: "auto", display: "flex" }}>
-          <DceLogo />
+          <DceLogo line1={ui.brand_line1 ?? ""} line2={ui.brand_line2 ?? ""} />
         </Link>
         <Link href="/search" aria-label={ui.nav_searchSite} style={{ width: 48, height: 48, display: "flex", alignItems: "center", justifyContent: "center", color: "#16181C" }}>
           {searchIcon}
@@ -64,8 +64,8 @@ export function MobileHeader(): JSX.Element {
       {open ? (
         <div role="dialog" aria-modal="true" aria-label="Menu" style={{ position: "fixed", inset: 0, zIndex: 100, overflowY: "auto", background: "#16181C", color: "#FFFFFF", display: "flex", flexDirection: "column" }}>
           <div style={{ height: 64, flex: "none", display: "flex", alignItems: "center", padding: "0 8px 0 20px", borderBottom: "1px solid #2E3137" }}>
-            <span style={{ marginRight: "auto", display: "flex", filter: "invert(1) hue-rotate(180deg)" }}>
-              <DceLogo />
+            <span style={{ marginRight: "auto", display: "flex" }}>
+              <DceLogo line1={ui.brand_line1 ?? ""} line2={ui.brand_line2 ?? ""} tone="dark" />
             </span>
             <button type="button" aria-label={ui.nav_closeMenu} onClick={() => setOpen(false)} style={{ width: 48, height: 48, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: 0, cursor: "pointer", color: "#FFFFFF" }}>
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" strokeWidth="2" /></svg>
