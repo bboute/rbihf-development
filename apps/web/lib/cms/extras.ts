@@ -50,7 +50,7 @@ export async function getPageExtras(page: CopyPage, lang: Locale): Promise<PageE
     const raw = await sanityClient.fetch<Raw>(
       query,
       { settingsId: `page-${page}`, lang },
-      { next: { revalidate: 300, tags: [`page-${page}`, "staff"] } },
+      { next: { revalidate: 60, tags: [`page-${page}`, "staff"] } },
     )
     const photos: Photos = {}
     for (const [k, v] of Object.entries(raw?.photos ?? {})) photos[k] = sized(v ?? undefined, 2000)
@@ -79,7 +79,7 @@ export async function getFaqItems(lang: Locale): Promise<FaqItem[]> {
         "a": coalesce(answer[$lang], answer.en, answer.nl, "")
       }`,
       { lang },
-      { next: { revalidate: 300, tags: ["faq"] } },
+      { next: { revalidate: 60, tags: ["faq"] } },
     )
     return (items ?? []).filter((i) => i.q)
   } catch {

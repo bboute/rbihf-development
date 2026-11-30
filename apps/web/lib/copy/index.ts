@@ -15,7 +15,7 @@ async function fromSanity(page: CopyPage): Promise<Map<string, SanityText>> {
     const rows = await sanityClient.fetch<SanityText[] | null>(
       `*[_id == $id][0].texts[]{ "key": _key, nl, fr, en }`,
       { id: `page-${page}` },
-      { next: { revalidate: 300, tags: [`copy-${page}`] } },
+      { next: { revalidate: 60, tags: [`copy-${page}`] } },
     )
     return new Map((rows ?? []).map((r) => [r.key, r]))
   } catch {
