@@ -1,6 +1,6 @@
 import type {StructureBuilder, StructureResolver} from 'sanity/structure'
 import {pathwayPages} from '../../content/pathwayPages'
-import {pageCopyPages, photoPages} from './schemaTypes/pageCopy'
+import {pageCopyPages, settingsPages} from './schemaTypes/pageCopy'
 import {FAQ_TOPICS} from './schemaTypes/siteContent'
 
 const list = (S: StructureBuilder, type: string, title: string) =>
@@ -25,26 +25,28 @@ export const deskStructure: StructureResolver = (S) =>
                 .child(S.documentTypeList('pageText').title('All texts')),
               S.divider(),
               ...pageCopyPages.map((page) => {
-                const photos = photoPages.find((p) => p.id === page.id)
+                const settings = settingsPages.find((p) => p.id === page.id)
                 const texts = S.documentTypeList('pageText')
                   .title(`Texts · ${page.title}`)
                   .filter('_type == "pageText" && page == $page')
                   .params({page: page.id})
                   .defaultOrdering([{field: 'order', direction: 'asc'}])
+                const settingsTitle = settings?.photos && settings.staff ? 'Photos & staff' : settings?.staff ? 'Staff' : 'Photos'
                 return S.listItem()
                   .title(page.title)
                   .child(
-                    photos
+                    settings
                       ? S.list()
                           .title(page.title)
                           .items([
                             S.listItem()
-                              .title('Photos')
+                              .title(settingsTitle)
                               .child(
                                 S.document()
-                                  .schemaType('pagePhotos')
-                                  .documentId(`photos-${page.id}`)
-                                  .initialValueTemplate('pagePhotos-page', {page: page.id}),
+                                  .title(`${settingsTitle} · ${page.title}`)
+                                  .schemaType('pageSettings')
+                                  .documentId(`page-${page.id}`)
+                                  .initialValueTemplate('pageSettings-page', {page: page.id}),
                               ),
                             S.listItem().title('Texts').child(texts),
                           ])
@@ -71,11 +73,7 @@ export const deskStructure: StructureResolver = (S) =>
       S.listItem()
         .title('Staff')
         .schemaType('staffMember')
-        .child(
-          S.documentTypeList('staffMember')
-            .title('Staff')
-            .defaultOrdering([{field: 'order', direction: 'asc'}]),
-        ),
+        .child(S.documentTypeList('staffMember').title('Staff').defaultOrdering([{field: 'name', direction: 'asc'}])),
       S.listItem()
         .title('Questions (FAQ)')
         .schemaType('faqItem')

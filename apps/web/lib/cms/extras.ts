@@ -1,5 +1,5 @@
-/* Structured content that sits next to the page texts: photos (the
-   "photos-<page>" document) and staff (staffMember documents linked to pages). */
+/* Structured content that sits next to the page texts: the photos and the
+   ordered staff list of a page (its "page-<page>" Photos & staff document). */
 import { sanityClient } from "@/lib/sanityClient"
 import type { Locale } from "@/lib/i18n"
 import type { CopyPage } from "@/lib/copy"
@@ -23,27 +23,25 @@ export interface PageExtras {
 
 export const NO_EXTRAS: PageExtras = { photos: {}, staff: [], lead: null }
 
-const query = `{
-  "photos": *[_id == $photosId][0]{
+const query = `*[_id == $settingsId][0]{
+  "photos": {
     "hero": hero.asset->url,
     "feature": feature.asset->url,
     "band": band.asset->url
   },
-  "staff": *[_type == "staffMember" && $page in pages[].page] | order(coalesce(order, 99) asc, name asc){
-    name,
-    "role": coalesce(role[$lang], role.en, role.nl, ""),
-    "photo": photo.asset->url,
-    "slot": pages[page == $page][0]{
-      "label": coalesce(label[$lang], label.en, label.nl, ""),
-      "contact": coalesce(contact, false)
-    }
+  "staff": staff[defined(person)]{
+    "name": person->name,
+    "role": coalesce(person->role[$lang], person->role.en, person->role.nl, ""),
+    "photo": person->photo.asset->url,
+    "label": coalesce(label[$lang], label.en, label.nl, ""),
+    "contact": coalesce(contact, false)
   }
 }`
 
 type Raw = {
   photos: Photos | null
-  staff: Array<{ name: string; role: string; photo?: string; slot?: { label: string; contact: boolean } }> | null
-}
+  staff: Array<{ name: string | null; role: string; photo?: string; label: string; contact: boolean }> | null
+} | null
 
 const sized = (url: string | undefined, w: number) => (url ? `${url}?w=${w}&auto=format&fit=max` : undefined)
 
@@ -51,18 +49,14 @@ export async function getPageExtras(page: CopyPage, lang: Locale): Promise<PageE
   try {
     const raw = await sanityClient.fetch<Raw>(
       query,
-      { photosId: `photos-${page}`, page, lang },
-      { next: { revalidate: 300, tags: [`copy-${page}`, "staff"] } },
+      { settingsId: `page-${page}`, lang },
+      { next: { revalidate: 300, tags: [`page-${page}`, "staff"] } },
     )
     const photos: Photos = {}
     for (const [k, v] of Object.entries(raw?.photos ?? {})) photos[k] = sized(v ?? undefined, 2000)
-    const staff: StaffCard[] = (raw?.staff ?? []).map((s) => ({
-      name: s.name,
-      role: s.role,
-      photo: sized(s.photo, 800),
-      label: s.slot?.label ?? "",
-      contact: Boolean(s.slot?.contact),
-    }))
+    const staff: StaffCard[] = (raw?.staff ?? [])
+      .filter((s) => s.name)
+      .map((s) => ({ name: s.name ?? "", role: s.role, photo: sized(s.photo, 800), label: s.label, contact: s.contact }))
     return { photos, staff, lead: staff.find((s) => s.contact) ?? null }
   } catch {
     return NO_EXTRAS

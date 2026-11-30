@@ -1,4 +1,4 @@
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 import manifest from '../../web/lib/copy/manifest.json'
 import photoSlots from '../../web/lib/cms/photoSlots.json'
 
@@ -13,7 +13,8 @@ import photoSlots from '../../web/lib/cms/photoSlots.json'
  * (apps/sanity/seed); editors only change them. Empty languages fall back to
  * the website's built-in text.
  *
- * Photos for a page live in one "pagePhotos" document (id photos-<page>).
+ * Photos and the staff list of a page live in one "pageSettings" document
+ * (id page-<page>), shown as "Photos & staff".
  */
 
 type Page = {id: string; title: string}
@@ -60,16 +61,32 @@ const PHOTO_FIELDS: Record<string, {title: string; description: string}> = {
   band: {title: 'Wide photo', description: 'The wide photo under the introduction.'},
 }
 
-/** Pages that have photo areas, and which ones. */
-export const photoPages = Object.entries(photoSlots as Record<string, string[]>).map(([id, slots]) => ({
-  id,
-  title: pageTitle(id),
-  slots,
-}))
+const SLOTS = photoSlots as Record<string, string[]>
 
-export const pagePhotos = defineType({
-  name: 'pagePhotos',
-  title: 'Page photos',
+/** Pages with staff cards, or whose contact person is shown elsewhere. */
+export const STAFF_PAGES: Record<string, string> = {
+  talentPool: 'Staff cards on the page. The contact person is also shown on the contact page.',
+  categoryU14: 'Staff cards on the page; the contact person is shown at the top.',
+  categoryU15: 'Staff cards on the page; the contact person is shown at the top.',
+  categoryU16: 'Staff cards on the page; the contact person is shown at the top.',
+  categoryGirls: 'Staff cards on the page; the contact person is shown at the top.',
+  nationalTeams: 'This page has no staff cards: the contact person is shown on the contact page.',
+  teamU18Men: 'Staff cards on the page; the contact person is shown at the top.',
+  teamU18Women: 'Staff cards on the page; the contact person is shown at the top.',
+  teamU20Men: 'Staff cards on the page; the contact person is shown at the top.',
+  goalies: 'Staff cards on the page. The contact person is also shown on the contact page.',
+}
+
+/** Pages that get a "Photos & staff" document. */
+export const settingsPages = pageCopyPages
+  .filter((p) => (SLOTS[p.id] ?? []).length || p.id in STAFF_PAGES)
+  .map((p) => ({...p, photos: (SLOTS[p.id] ?? []).length > 0, staff: p.id in STAFF_PAGES}))
+
+const pageOf = (document: unknown) => String((document as {page?: string} | undefined)?.page ?? '')
+
+export const pageSettings = defineType({
+  name: 'pageSettings',
+  title: 'Photos & staff',
   type: 'document',
   fields: [
     defineField({name: 'page', title: 'Page', type: 'string', readOnly: true, hidden: true}),
@@ -81,13 +98,38 @@ export const pagePhotos = defineType({
         type: 'image',
         options: {hotspot: true},
         // Only show the photo areas this page has.
-        hidden: ({document}) =>
-          !((photoSlots as Record<string, string[]>)[String(document?.page ?? '')] ?? []).includes(name),
+        hidden: ({document}) => !(SLOTS[pageOf(document)] ?? []).includes(name),
       }),
     ),
+    defineField({
+      name: 'staff',
+      title: 'Staff',
+      type: 'array',
+      description: 'Drag to change the order. Add people under "Staff" in the main menu first.',
+      hidden: ({document}) => !(pageOf(document) in STAFF_PAGES),
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'staffSlot',
+          fields: [
+            defineField({name: 'person', title: 'Person', type: 'reference', to: [{type: 'staffMember'}], validation: (r) => r.required()}),
+            defineField({name: 'label', title: 'Red label under the role', type: 'localeString', description: 'For example "Contact person" or "U14 · U15 · U16". Optional.'}),
+            defineField({name: 'contact', title: 'Contact person for this page', type: 'boolean', initialValue: false}),
+          ],
+          preview: {
+            select: {name: 'person.name', role: 'person.role.nl', roleEn: 'person.role.en', media: 'person.photo', contact: 'contact'},
+            prepare: ({name, role, roleEn, media, contact}) => ({
+              title: name ?? '(choose a person)',
+              subtitle: [role || roleEn, contact ? 'Contact person' : null].filter(Boolean).join(' · '),
+              media,
+            }),
+          },
+        }),
+      ],
+    }),
   ],
   preview: {
     select: {page: 'page', media: 'hero'},
-    prepare: ({page, media}) => ({title: `Photos · ${pageTitle(page)}`, media}),
+    prepare: ({page, media}) => ({title: `Photos & staff · ${pageTitle(page)}`, media}),
   },
 })

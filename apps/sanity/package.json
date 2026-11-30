@@ -13,7 +13,8 @@
     "build:vercel": "sanity build && vite build",
     "seed:copy": "sanity dataset import seed/page-copy.ndjson production --missing",
     "migrate:texts": "sanity exec scripts/remove-old-page-texts.ts --with-user-token && sanity dataset import seed/page-copy.ndjson production --missing",
-    "merge:news": "sanity exec scripts/merge-news-languages.ts --with-user-token"
+    "merge:news": "sanity exec scripts/merge-news-languages.ts --with-user-token",
+    "migrate:staff": "sanity exec scripts/move-staff-to-pages.ts --with-user-token"
   },
   "keywords": [
     "sanity"

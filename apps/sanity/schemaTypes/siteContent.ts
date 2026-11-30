@@ -1,20 +1,8 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
-/* Structured content for the public website: staff and questions. Pages
-   that show staff are listed here; the ids match the page texts documents. */
-
-export const STAFF_PAGES = [
-  {title: 'Talent Pool (overview)', value: 'talentPool'},
-  {title: 'Talent Pool U14', value: 'categoryU14'},
-  {title: 'Talent Pool U15', value: 'categoryU15'},
-  {title: 'Talent Pool U16', value: 'categoryU16'},
-  {title: 'Girls Talent Pool', value: 'categoryGirls'},
-  {title: 'National Teams (overview)', value: 'nationalTeams'},
-  {title: 'U18 Men', value: 'teamU18Men'},
-  {title: 'U18 Women', value: 'teamU18Women'},
-  {title: 'U20 Men', value: 'teamU20Men'},
-  {title: 'Goalie Development', value: 'goalies'},
-]
+/* Structured content for the public website: staff and questions. Which
+   staff appear on a page, and in what order, is set on that page's
+   "Photos & staff" document (pageSettings). */
 
 export const FAQ_TOPICS = [
   {title: 'Talent Pool', value: 'tp'},
@@ -51,40 +39,9 @@ export const staffMember = defineType({
       description: 'Not shown on the website. Used to forward contact form messages.',
       validation: (r) => r.email(),
     }),
-    defineField({
-      name: 'pages',
-      title: 'Shown on',
-      type: 'array',
-      of: [
-        defineArrayMember({
-          type: 'object',
-          name: 'staffPage',
-          fields: [
-            defineField({name: 'page', title: 'Page', type: 'string', options: {list: STAFF_PAGES}, validation: (r) => r.required()}),
-            defineField({name: 'label', title: 'Red label under the role', type: 'localeString', description: 'For example "Contact person" or "U14 · U15 · U16". Optional.'}),
-            defineField({
-              name: 'contact',
-              title: 'Contact person for this page',
-              type: 'boolean',
-              initialValue: false,
-              description: 'Shown at the top of the page. On Talent Pool, National Teams and Goalie Development, also shown on the contact page.',
-            }),
-          ],
-          preview: {
-            select: {page: 'page', contact: 'contact'},
-            prepare: ({page, contact}) => ({
-              title: STAFF_PAGES.find((p) => p.value === page)?.title ?? page,
-              subtitle: contact ? 'Contact person' : undefined,
-            }),
-          },
-        }),
-      ],
-    }),
-    defineField({name: 'order', title: 'Order', type: 'number', description: 'Lower numbers are shown first.'}),
   ],
-  orderings: [{title: 'Order', name: 'order', by: [{field: 'order', direction: 'asc'}]}],
   preview: {
-    select: {title: 'name', subtitle: 'role.en', media: 'photo'},
+    select: {title: 'name', subtitle: 'role.nl', media: 'photo'},
   },
 })
 

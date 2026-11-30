@@ -12,7 +12,7 @@ const hubPageTypes = new Set([
   'eventLabels',
   'pathwayPage',
   'pageText',
-  'pagePhotos',
+  'pageSettings',
 ])
 
 export default defineConfig({
@@ -34,9 +34,9 @@ export default defineConfig({
     templates: (templates) => [
       ...templates.filter((template) => !hubPageTypes.has(template.schemaType)),
       {
-        id: 'pagePhotos-page',
-        title: 'Page photos',
-        schemaType: 'pagePhotos',
+        id: 'pageSettings-page',
+        title: 'Photos & staff',
+        schemaType: 'pageSettings',
         parameters: [{name: 'page', type: 'string'}],
         value: (params: {page: string}) => ({page: params.page}),
       },
