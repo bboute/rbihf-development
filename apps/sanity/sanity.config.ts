@@ -6,7 +6,6 @@ import {LANGUAGES} from './schemaTypes/languages'
 import {schemaTypes} from './schemaTypes'
 import {deskStructure} from './deskStructure'
 
-import {pageCopyPages} from './schemaTypes/pageCopy'
 
 const hubPageTypes = new Set([
   'homePage',
@@ -14,7 +13,8 @@ const hubPageTypes = new Set([
   'nationalTeamsPage',
   'eventLabels',
   'pathwayPage',
-  ...pageCopyPages.map((p) => `copy_${p.id}`),
+  'pageText',
+  'pagePhotos',
 ])
 
 export default defineConfig({
@@ -41,6 +41,13 @@ export default defineConfig({
       // News is created per language through the translation plugin's templates,
       // so the plain "Post" template (no language) is removed.
       ...templates.filter((template) => !hubPageTypes.has(template.schemaType) && template.id !== 'post'),
+      {
+        id: 'pagePhotos-page',
+        title: 'Page photos',
+        schemaType: 'pagePhotos',
+        parameters: [{name: 'page', type: 'string'}],
+        value: (params: {page: string}) => ({page: params.page}),
+      },
       {
         id: 'faqItem-topic',
         title: 'Question in topic',

@@ -1,6 +1,6 @@
 import type {StructureBuilder, StructureResolver} from 'sanity/structure'
 import {pathwayPages} from '../../content/pathwayPages'
-import {pageCopyPages} from './schemaTypes/pageCopy'
+import {pageCopyPages, photoPages} from './schemaTypes/pageCopy'
 import {FAQ_TOPICS} from './schemaTypes/siteContent'
 import {LANGUAGES} from './schemaTypes/languages'
 
@@ -18,14 +18,41 @@ export const deskStructure: StructureResolver = (S) =>
         .title('Page texts & photos (NL · FR · EN)')
         .child(
           S.list()
-            .title('Page texts & photos')
-            .items(
-              pageCopyPages.map((page) =>
-                S.listItem()
+            .title('Pages')
+            .items([
+              S.listItem()
+                .title('Search all texts')
+                .schemaType('pageText')
+                .child(S.documentTypeList('pageText').title('All texts')),
+              S.divider(),
+              ...pageCopyPages.map((page) => {
+                const photos = photoPages.find((p) => p.id === page.id)
+                const texts = S.documentTypeList('pageText')
+                  .title(`Texts · ${page.title}`)
+                  .filter('_type == "pageText" && page == $page')
+                  .params({page: page.id})
+                  .defaultOrdering([{field: 'order', direction: 'asc'}])
+                return S.listItem()
                   .title(page.title)
-                  .child(S.document().schemaType(`copy_${page.id}`).documentId(`copy-${page.id}`)),
-              ),
-            ),
+                  .child(
+                    photos
+                      ? S.list()
+                          .title(page.title)
+                          .items([
+                            S.listItem()
+                              .title('Photos')
+                              .child(
+                                S.document()
+                                  .schemaType('pagePhotos')
+                                  .documentId(`photos-${page.id}`)
+                                  .initialValueTemplate('pagePhotos-page', {page: page.id}),
+                              ),
+                            S.listItem().title('Texts').child(texts),
+                          ])
+                      : texts,
+                  )
+              }),
+            ]),
         ),
       S.listItem()
         .title('News')

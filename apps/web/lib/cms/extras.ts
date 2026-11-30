@@ -1,5 +1,5 @@
-/* Structured content that sits next to the page texts: photos (fields on the
-   "copy-<page>" document) and staff (staffMember documents linked to pages). */
+/* Structured content that sits next to the page texts: photos (the
+   "photos-<page>" document) and staff (staffMember documents linked to pages). */
 import { sanityClient } from "@/lib/sanityClient"
 import type { Locale } from "@/lib/i18n"
 import type { CopyPage } from "@/lib/copy"
@@ -24,10 +24,10 @@ export interface PageExtras {
 export const NO_EXTRAS: PageExtras = { photos: {}, staff: [], lead: null }
 
 const query = `{
-  "photos": *[_id == $copyId][0]{
-    "hero": photo_hero.asset->url,
-    "feature": photo_feature.asset->url,
-    "band": photo_band.asset->url
+  "photos": *[_id == $photosId][0]{
+    "hero": hero.asset->url,
+    "feature": feature.asset->url,
+    "band": band.asset->url
   },
   "staff": *[_type == "staffMember" && $page in pages[].page] | order(coalesce(order, 99) asc, name asc){
     name,
@@ -51,7 +51,7 @@ export async function getPageExtras(page: CopyPage, lang: Locale): Promise<PageE
   try {
     const raw = await sanityClient.fetch<Raw>(
       query,
-      { copyId: `copy-${page}`, page, lang },
+      { photosId: `photos-${page}`, page, lang },
       { next: { revalidate: 300, tags: [`copy-${page}`, "staff"] } },
     )
     const photos: Photos = {}
