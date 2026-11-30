@@ -20,6 +20,246 @@
    "key": "p004",
    "en": "One address for every question. Pick a topic and your message goes straight to the right person.",
    "section": 1
+  },
+  {
+   "key": "f001",
+   "en": "Do not fill this in:",
+   "section": 1
+  },
+  {
+   "key": "f002",
+   "en": "What is your question about?",
+   "section": 1
+  },
+  {
+   "key": "f003",
+   "en": "Your name",
+   "section": 1
+  },
+  {
+   "key": "f004",
+   "en": "Email",
+   "section": 1
+  },
+  {
+   "key": "f005",
+   "en": "You are",
+   "section": 1
+  },
+  {
+   "key": "f006",
+   "en": "A parent",
+   "section": 1
+  },
+  {
+   "key": "f007",
+   "en": "A player",
+   "section": 1
+  },
+  {
+   "key": "f008",
+   "en": "A club coach",
+   "section": 1
+  },
+  {
+   "key": "f009",
+   "en": "Other",
+   "section": 1
+  },
+  {
+   "key": "f010",
+   "en": "Club",
+   "section": 1
+  },
+  {
+   "key": "f011",
+   "en": "(optional)",
+   "section": 1
+  },
+  {
+   "key": "f012",
+   "en": "Your message",
+   "section": 1
+  },
+  {
+   "key": "f013",
+   "en": "I agree that the RBIHF uses my details to answer this question.",
+   "section": 1
+  },
+  {
+   "key": "f014",
+   "en": "Thank you, your message is on its way.",
+   "section": 1
+  },
+  {
+   "key": "f015",
+   "en": "Send another message",
+   "section": 1
+  },
+  {
+   "key": "f016",
+   "en": "Before you write",
+   "section": 1
+  },
+  {
+   "key": "f017",
+   "en": "Most answers are already in the FAQ. Invitations, registrations and costs are handled by email with selected players, not through this form.",
+   "section": 1
+  },
+  {
+   "key": "f018",
+   "en": "Read the FAQ",
+   "section": 1
+  },
+  {
+   "key": "f019",
+   "en": "Who reads your message",
+   "section": 1
+  },
+  {
+   "key": "f020",
+   "en": "Talent Pool Manager",
+   "section": 1
+  },
+  {
+   "key": "f021",
+   "en": "[Name]",
+   "section": 1
+  },
+  {
+   "key": "f022",
+   "en": "Talent Pool U14–U16, Girls, selection day",
+   "section": 1
+  },
+  {
+   "key": "f023",
+   "en": "National Teams Manager",
+   "section": 1
+  },
+  {
+   "key": "f024",
+   "en": "[Name]",
+   "section": 1
+  },
+  {
+   "key": "f025",
+   "en": "U18 Men, U18 Women, U20 Men, test days",
+   "section": 1
+  },
+  {
+   "key": "f026",
+   "en": "Head of Goalie Development",
+   "section": 1
+  },
+  {
+   "key": "f027",
+   "en": "[Name]",
+   "section": 1
+  },
+  {
+   "key": "f028",
+   "en": "Goalie practices and camps",
+   "section": 1
+  },
+  {
+   "key": "f029",
+   "en": "Royal Belgian Ice Hockey Federation",
+   "section": 1
+  },
+  {
+   "key": "f030",
+   "en": "[Street and number]",
+   "section": 1
+  },
+  {
+   "key": "f031",
+   "en": "[Postcode, city]",
+   "section": 1
+  },
+  {
+   "key": "f032",
+   "en": "rbihf.be ↗",
+   "section": 1
+  },
+  {
+   "key": "ct_tp",
+   "en": "Talent Pool",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_nt",
+   "en": "National teams",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_gk",
+   "en": "Goalie Development",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_gen",
+   "en": "Something else",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_to_tp",
+   "en": "Talent Pool Manager",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_to_nt",
+   "en": "National Teams Manager",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_to_gk",
+   "en": "Head of Goalie Development",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_to_gen",
+   "en": "Development Committee",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_sub_tp",
+   "en": "Which category?",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_sub_nt",
+   "en": "Which team?",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_girls",
+   "en": "Girls U14–16",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_send",
+   "en": "Send to {to}",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_sending",
+   "en": "Sending…",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_failed",
+   "en": "Sending failed. Please try again in a moment.",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_answer",
+   "en": "We answer within [3] working days.",
+   "group": "Form: topics and messages"
+  },
+  {
+   "key": "ct_sentTo",
+   "en": "It went to the {to}. You get an answer within [3] working days.",
+   "group": "Form: topics and messages"
   }
  ]
 }

@@ -37,7 +37,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
 </div>
 </section>
 
-<ContactForm />
+<ContactForm c={c} />
 <div style={{ height: 120 }} />
     </main>
   )

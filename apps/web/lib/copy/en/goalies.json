@@ -510,6 +510,21 @@
    "key": "t102",
    "en": "Yes. Club coaches are welcome to join our practices on the ice and learn the drills.",
    "section": 8
+  },
+  {
+   "key": "cal_title",
+   "en": "Goalie calendar",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_sub",
+   "en": "Subscribe",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_note",
+   "en": "Practices are open to every goalie in the age group. Camp places are limited; details follow by email after you sign up.",
+   "group": "Calendar block"
   }
  ]
 }

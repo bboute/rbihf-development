@@ -615,6 +615,31 @@
    "key": "t123",
    "en": "Players move on to the U18 Women national team. There is no U20 Women team; after U18 comes senior women’s hockey.",
    "section": 8
+  },
+  {
+   "key": "cal_title",
+   "en": "Girls U14–16 calendar",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_sub",
+   "en": "Subscribe to Girls U14–16",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_note",
+   "en": "Invitations and practical details are sent to selected players by email.",
+   "group": "Calendar block"
+  },
+  {
+   "key": "next_tba",
+   "en": "To be announced",
+   "group": "Calendar block"
+  },
+  {
+   "key": "next_soon",
+   "en": "New dates follow soon",
+   "group": "Calendar block"
   }
  ]
 }

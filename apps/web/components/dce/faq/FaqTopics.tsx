@@ -3,6 +3,8 @@
 import type { CSSProperties, JSX } from "react"
 import Link from "@/components/dce/LocaleLink"
 import { useState } from "react"
+import type { Copy } from "@/lib/copy"
+import { fmt } from "@/lib/copy/format"
 
 const HEAD = "var(--font-heading), 'Inter Tight', sans-serif"
 const R = "#C8102E"
@@ -15,48 +17,24 @@ export interface FaqTopic {
   items: Array<{ q: string; a: string }>
 }
 
-export const FAQ_TOPICS: FaqTopic[] = [
-  {
-    id: "tp", title: "Talent Pool", link: "Go to Talent Pool", href: "/talent-pool",
-    items: [
-      { q: "How does my child get into the Talent Pool?", a: "Clubs put players forward and federation scouts follow players in Belgium and abroad. Every year there is a selection day with 3 vs 3 on the ice and physical tests." },
-      { q: "Which category is my child in?", a: "That depends on the birth year. Use the birth year finder on the Pathway page to see this season and the seasons after." },
-      { q: "Not selected this year. What now?", a: "Keep developing in your club. Every season starts with a new selection day, and many players join a year later." },
-      { q: "Does the Talent Pool replace club training?", a: "No. Players keep training and playing with their club; Talent Pool days and camps come on top." },
-    ],
-  },
-  {
-    id: "nt", title: "National Teams", link: "Go to National Teams", href: "/national-teams",
-    items: [
-      { q: "Can my child sign up for a national team?", a: "Not directly. Clubs can send their best players to the two test days each season, and the staff follow every Talent Pool player." },
-      { q: "My child plays abroad. Can they be called up?", a: "Yes. Let us know their club, league and birth year via the contact form." },
-      { q: "Is there a U20 Women team?", a: "No. After U18 Women, players move on to senior women’s hockey and the senior women’s national team." },
-    ],
-  },
-  {
-    id: "gk", title: "Goalies", link: "Go to Goalie Development", href: "/goalies",
-    items: [
-      { q: "Does my child need to be in the Talent Pool for goalie training?", a: "No. Goalie Development is open to every young goalie in Belgium, from any club." },
-      { q: "How do goalies sign up?", a: "Through the RBIHF shop on rbihf.be: choose Goalie Development for practices or a camp. Practice dates follow by email." },
-    ],
-  },
-  {
-    id: "pr", title: "Practical", link: "Practical information", href: "/talent-pool#practical",
-    items: [
-      { q: "What should my child bring?", a: "Full hockey gear, a water bottle, training clothes and shoes for off-ice, and a snack. Goalies bring their full goalie gear." },
-      { q: "How much does it cost?", a: "Costs are not on the website. Any contribution is explained in the invitation email, before you confirm." },
-      { q: "What if my child can’t come?", a: "Reply to the invitation email as soon as possible. Missing a day is no problem when there is a reason." },
-      { q: "Are there photos of my child online?", a: "We use action photos on the website without names in captions. Consent is covered by the RBIHF registration." },
-    ],
-  },
-  {
-    id: "cl", title: "For club coaches", link: "For club coaches", href: "/talent-pool#club-coaches",
-    items: [
-      { q: "How do I put a player forward?", a: "Send the player’s name, birth year and position to the Talent Pool Manager before the selection day, or to the national teams before a test day." },
-      { q: "Can I join a Talent Pool day or goalie practice?", a: "Yes. Club coaches are welcome to watch and, for goalie practices, to join on the ice." },
-    ],
-  },
+/** Topic structure; the questions and answers themselves are page texts (faq). */
+const STRUCTURE: Array<{ id: string; href: string; count: number }> = [
+  { id: "tp", href: "/talent-pool", count: 4 },
+  { id: "nt", href: "/national-teams", count: 3 },
+  { id: "gk", href: "/goalies", count: 2 },
+  { id: "pr", href: "/talent-pool#practical", count: 4 },
+  { id: "cl", href: "/talent-pool#club-coaches", count: 2 },
 ]
+
+export function faqTopicsFrom(c: Copy): FaqTopic[] {
+  return STRUCTURE.map(({ id, href, count }) => ({
+    id,
+    href,
+    title: c[`${id}_title`] ?? "",
+    link: c[`${id}_link`] ?? "",
+    items: Array.from({ length: count }, (_, i) => ({ q: c[`${id}_q${i + 1}`] ?? "", a: c[`${id}_a${i + 1}`] ?? "" })).filter((x) => x.q),
+  }))
+}
 
 const arrow = (
   <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke={R} strokeWidth="1.6" /></svg>
@@ -67,7 +45,8 @@ const linkBtn: CSSProperties = {
   font: "inherit", fontSize: 15, fontWeight: 600, color: "#16181C", cursor: "pointer",
 }
 
-export function FaqTopics({ topics = FAQ_TOPICS }: { topics?: FaqTopic[] }): JSX.Element {
+export function FaqTopics({ c }: { c: Copy }): JSX.Element {
+  const topics = faqTopicsFrom(c)
   const [topic, setTopic] = useState<string | null>(null)
   const [open, setOpen] = useState<number | null>(null)
   const pick = (id: string | null, i: number | null = null) => {
@@ -83,10 +62,10 @@ export function FaqTopics({ topics = FAQ_TOPICS }: { topics?: FaqTopic[] }): JSX
         {!topic || !cur ? (
           <>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 32px", marginBottom: 48 }}>
-              <h2 className="dce-h2" style={{ margin: "0 auto 0 0", fontFamily: HEAD, fontWeight: 600, fontSize: 44, letterSpacing: "-0.03em", lineHeight: 1 }}>Choose a topic</h2>
+              <h2 className="dce-h2" style={{ margin: "0 auto 0 0", fontFamily: HEAD, fontWeight: 600, fontSize: 44, letterSpacing: "-0.03em", lineHeight: 1 }}>{c.q001}</h2>
               <Link href="/search" style={{ display: "inline-flex", alignItems: "center", gap: 10, minHeight: 48, padding: "0 18px", border: "1px solid #D8DADE", fontSize: 15, color: "#5A606B", textDecoration: "none" }}>
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M13 13l5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-                Search all questions
+                {c.q002}
               </Link>
             </div>
             <div className="dce-grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "56px 40px" }}>
@@ -95,7 +74,7 @@ export function FaqTopics({ topics = FAQ_TOPICS }: { topics?: FaqTopic[] }): JSX
                   <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, padding: "22px 0 10px" }}>
                     <h3 style={{ margin: 0, fontFamily: HEAD, fontWeight: 600, fontSize: 28, letterSpacing: "-0.025em", lineHeight: 1.1 }}>{g.title}</h3>
                     <span style={{ fontSize: 13, color: "#5A606B", whiteSpace: "nowrap" }}>
-                      {g.items.length} {g.items.length === 1 ? "question" : "questions"}
+                      {fmt(g.items.length === 1 ? c.q_count1 : c.q_countN, { n: g.items.length })}
                     </span>
                   </div>
                   <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
@@ -109,7 +88,7 @@ export function FaqTopics({ topics = FAQ_TOPICS }: { topics?: FaqTopic[] }): JSX
                     ))}
                   </ul>
                   <button type="button" onClick={() => pick(g.id)} style={{ ...linkBtn, alignSelf: "flex-start", marginTop: 18 }}>
-                    All {g.items.length} questions {arrow}
+                    {fmt(c.q_allN, { n: g.items.length })} {arrow}
                   </button>
                 </div>
               ))}
@@ -120,7 +99,7 @@ export function FaqTopics({ topics = FAQ_TOPICS }: { topics?: FaqTopic[] }): JSX
             <nav aria-label="Topics" style={{ flex: "0 0 260px", position: "sticky", top: 32, display: "flex", flexDirection: "column" }}>
               <button type="button" onClick={() => pick(null)} style={{ ...linkBtn, alignSelf: "flex-start", marginBottom: 24 }}>
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke={R} strokeWidth="1.6" /></svg>
-                All topics
+                {c.q003}
               </button>
               {topics.map((t) => {
                 const on = t.id === cur.id

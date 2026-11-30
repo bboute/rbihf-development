@@ -4,6 +4,8 @@ import type { CSSProperties, JSX } from "react"
 import Link from "@/components/dce/LocaleLink"
 import { useRouter } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
+import { useUi } from "@/components/dce/UiProvider"
+import { fmt } from "@/lib/copy/format"
 
 const HEAD = "var(--font-heading), 'Inter Tight', sans-serif"
 const R = "#C8102E"
@@ -11,17 +13,17 @@ const R = "#C8102E"
 type Hit = { url: string; title: string; excerpt: string; section: Section }
 type Section = "tp" | "nt" | "gk" | "cal" | "news" | "faq" | "page"
 
-const SECTIONS: Array<{ id: "all" | Section; label: string }> = [
-  { id: "all", label: "All" },
-  { id: "tp", label: "Talent Pool" },
-  { id: "nt", label: "National Teams" },
-  { id: "gk", label: "Goalies" },
-  { id: "cal", label: "Calendar" },
-  { id: "news", label: "News" },
-  { id: "faq", label: "FAQ" },
+const SECTIONS: Array<{ id: "all" | Section; key: string }> = [
+  { id: "all", key: "f_all" },
+  { id: "tp", key: "f_talentPool" },
+  { id: "nt", key: "f_nationalTeams" },
+  { id: "gk", key: "f_goalies" },
+  { id: "cal", key: "nav_calendar" },
+  { id: "news", key: "nav_news" },
+  { id: "faq", key: "nav_faq" },
 ]
 
-const BADGE: Record<Section, string> = { tp: "Page", nt: "Page", gk: "Page", cal: "Dates", news: "News", faq: "FAQ", page: "Page" }
+const BADGE: Record<Section, string> = { tp: "s_badgePage", nt: "s_badgePage", gk: "s_badgePage", cal: "s_badgeDates", news: "s_badgeNews", faq: "s_badgeFaq", page: "s_badgePage" }
 
 function sectionOf(raw: string): Section {
   const url = raw.replace(/^\/(nl|fr|en)(?=\/|$)/, "") || "/"
@@ -69,6 +71,7 @@ const tab = (on: boolean): CSSProperties => ({
 })
 
 export function SiteSearch({ initialQuery = "" }: { initialQuery?: string }): JSX.Element {
+  const { ui } = useUi()
   const router = useRouter()
   const input = useRef<HTMLInputElement>(null)
   const [q, setQ] = useState(initialQuery)
@@ -135,15 +138,15 @@ export function SiteSearch({ initialQuery = "" }: { initialQuery?: string }): JS
           <input
             ref={input}
             type="search"
-            aria-label="Search the site"
-            placeholder="Search Talent Pool, national teams, dates, FAQ…"
+            aria-label={ui.nav_searchSite}
+            placeholder={ui.s_placeholder}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             style={{ flex: "1 1 auto", minWidth: 0, minHeight: 84, border: 0, outline: "none", background: "transparent", fontFamily: HEAD, fontWeight: 600, fontSize: 30, letterSpacing: "-0.02em", color: "#16181C" }}
           />
           {q ? (
             <button type="button" onClick={() => { setQ(""); input.current?.focus() }} style={{ background: "none", border: 0, font: "inherit", fontSize: 14, fontWeight: 600, color: "#5A606B", cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }}>
-              Clear
+              {ui.s_clear}
             </button>
           ) : null}
           <kbd style={{ padding: "3px 8px", border: "1px solid #D8DADE", borderRadius: 3, font: "inherit", fontSize: 12, color: "#5A606B" }}>Esc</kbd>
@@ -153,7 +156,7 @@ export function SiteSearch({ initialQuery = "" }: { initialQuery?: string }): JS
           <div role="tablist" aria-label="Filter results" style={{ display: "flex", flexWrap: "wrap", gap: 24, padding: "0 28px", borderBottom: "1px solid #E5E6E9" }}>
             {SECTIONS.filter((s) => s.id === "all" || counts[s.id]).map((s) => (
               <button key={s.id} type="button" role="tab" aria-selected={filter === s.id} onClick={() => setFilter(s.id)} style={tab(filter === s.id)}>
-                {s.label} <span style={{ fontWeight: 500, color: "#8C919A" }}>{counts[s.id] ?? 0}</span>
+                {ui[s.key]} <span style={{ fontWeight: 500, color: "#8C919A" }}>{counts[s.id] ?? 0}</span>
               </button>
             ))}
           </div>
@@ -161,22 +164,22 @@ export function SiteSearch({ initialQuery = "" }: { initialQuery?: string }): JS
 
         <ol style={{ listStyle: "none", margin: 0, padding: "8px 28px" }}>
           {status === "idle" ? (
-            <li style={{ padding: "28px 0", fontSize: 16, color: "#5A606B" }}>Type a word, a category (U15) or an event (test day).</li>
+            <li style={{ padding: "28px 0", fontSize: 16, color: "#5A606B" }}>{ui.s_hint}</li>
           ) : null}
-          {status === "loading" && !hits.length ? <li style={{ padding: "28px 0", fontSize: 16, color: "#5A606B" }}>Searching…</li> : null}
+          {status === "loading" && !hits.length ? <li style={{ padding: "28px 0", fontSize: 16, color: "#5A606B" }}>{ui.s_searching}</li> : null}
           {status === "unavailable" ? (
-            <li style={{ padding: "28px 0", fontSize: 16, color: "#5A606B" }}>Search is not available on this version of the site yet.</li>
+            <li style={{ padding: "28px 0", fontSize: 16, color: "#5A606B" }}>{ui.s_unavailable}</li>
           ) : null}
           {status === "ready" && !shown.length ? (
             <li style={{ padding: "28px 0", fontSize: 16, color: "#5A606B" }}>
-              Nothing found for “{q}”. Try another word, or <Link href="/faq">browse the FAQ</Link>.
+              {fmt(ui.s_nothing, { q })} <Link href="/faq">{ui.s_browseFaq}</Link>.
             </li>
           ) : null}
           {shown.map((h) => (
             <li key={h.url} style={{ padding: "22px 0", borderBottom: "1px solid #E5E6E9" }}>
               <Link href={h.url} style={{ display: "flex", gap: 20, textDecoration: "none", color: "#16181C" }}>
                 <span style={{ flex: "0 0 64px", height: 24, marginTop: 2, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#5A606B", border: "1px solid #D8DADE" }}>
-                  {BADGE[h.section]}
+                  {ui[BADGE[h.section]]}
                 </span>
                 <span style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   <span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 20, letterSpacing: "-0.015em" }}>{h.title}</span>

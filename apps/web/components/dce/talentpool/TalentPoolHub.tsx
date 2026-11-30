@@ -123,7 +123,7 @@ export function TalentPoolHub({
 </section>
 
 
-<CalendarSection id="tp-calendar" title={'Talent Pool calendar'} subscribeLabel={'Subscribe'} entries={entries} filters={[{ id: "all", label: "All" }, { id: "u14", label: "U14", slugs: ["u14"] }, { id: "u15", label: "U15", slugs: ["u15"] }, { id: "u16", label: "U16", slugs: ["u16"] }, { id: "girls", label: "Girls U14–16", slugs: ["girls"] }]} note={'Invitations and practical details are sent to selected players by email.'} />
+<CalendarSection id="tp-calendar" title={c.cal_title} subscribeLabel={c.cal_sub} entries={entries} filters={[{ id: "all", label: c.flt_all ?? "" }, { id: "u14", label: c.flt_u14 ?? "", slugs: ["u14"] }, { id: "u15", label: c.flt_u15 ?? "", slugs: ["u15"] }, { id: "u16", label: c.flt_u16 ?? "", slugs: ["u16"] }, { id: "girls", label: c.flt_girlsu1416 ?? "", slugs: ["girls"] }]} note={c.cal_note} />
 <section id="practical" style={{ padding: "0 40px" }}>
 <div className="dce-reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "128px 36px 128px", boxSizing: "border-box" }}>
 <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 48px", alignItems: "flex-end", marginBottom: "40px" }}>

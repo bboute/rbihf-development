@@ -1,5 +1,5 @@
 import type { JSX } from "react"
-import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
+import { DATE_LOCALE, DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { filterCalendarEntries, type CalendarEntry } from "@/lib/calendar"
@@ -46,5 +46,5 @@ export default async function NationalTeamPage({ params }: TeamPageProps): Promi
   const entries = filterCalendarEntries(await getCalendarEntries(), slug)
   const { Page } = config
   const c = await getCopy(COPY_PAGE[slug] ?? "site", lang)
-  return <Page entries={entries} next={nextEventFrom(entries)} c={c} />
+  return <Page entries={entries} next={nextEventFrom(entries, DATE_LOCALE[lang])} c={c} />
 }

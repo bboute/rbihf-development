@@ -25,11 +25,11 @@ export function programmesOf(post: NewsPost): Programme[] {
   return [...out]
 }
 
-export const categoryLabel = (post: NewsPost) => post.categories?.find((c) => c?.title)?.title ?? "News"
+export const categoryLabel = (post: NewsPost, fallback = "News") => post.categories?.find((c) => c?.title)?.title ?? fallback
 
-export const postDate = (post: NewsPost) =>
+export const postDate = (post: NewsPost, loc = "en-BE") =>
   post.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString("en-BE", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Brussels" })
+    ? new Date(post.publishedAt).toLocaleDateString(loc, { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Brussels" })
     : ""
 
 export const postHref = (post: NewsPost) => (post.slug?.current ? `/news/${post.slug.current}` : "/news")

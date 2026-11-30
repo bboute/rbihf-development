@@ -500,6 +500,31 @@
    "key": "t100",
    "en": "Players move on to senior hockey. The best can be called up for the senior national team.",
    "section": 6
+  },
+  {
+   "key": "cal_title",
+   "en": "U20 Men calendar",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_sub",
+   "en": "Subscribe to U20 Men",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_note",
+   "en": "Invitations and practical details are sent to selected players by email.",
+   "group": "Calendar block"
+  },
+  {
+   "key": "next_tba",
+   "en": "To be announced",
+   "group": "Calendar block"
+  },
+  {
+   "key": "next_soon",
+   "en": "New dates follow soon",
+   "group": "Calendar block"
   }
  ]
 }

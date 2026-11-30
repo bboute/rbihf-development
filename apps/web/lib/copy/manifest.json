@@ -103,6 +103,454 @@
    ]
   },
   {
+   "id": "ui",
+   "title": "Interface (buttons, filters, forms)",
+   "groups": [
+    {
+     "name": "g1",
+     "title": "1. Talent Pool"
+    },
+    {
+     "name": "g2",
+     "title": "2. Talent Pool"
+    },
+    {
+     "name": "g3",
+     "title": "3. Full calendar"
+    },
+    {
+     "name": "g4",
+     "title": "4. Updates from the Talent Pool, the youth…"
+    },
+    {
+     "name": "g5",
+     "title": "5. Search Talent Pool, national teams, date…"
+    }
+   ],
+   "entries": [
+    {
+     "key": "nav_talentPool",
+     "en": "Talent Pool",
+     "group": "g1"
+    },
+    {
+     "key": "nav_nationalTeams",
+     "en": "National Teams",
+     "group": "g1"
+    },
+    {
+     "key": "nav_goalies",
+     "en": "Goalies",
+     "group": "g1"
+    },
+    {
+     "key": "nav_calendar",
+     "en": "Calendar",
+     "group": "g1"
+    },
+    {
+     "key": "nav_news",
+     "en": "News",
+     "group": "g1"
+    },
+    {
+     "key": "nav_clubCoaches",
+     "en": "For club coaches",
+     "group": "g1"
+    },
+    {
+     "key": "nav_pathway",
+     "en": "The pathway",
+     "group": "g1"
+    },
+    {
+     "key": "nav_faq",
+     "en": "FAQ",
+     "group": "g1"
+    },
+    {
+     "key": "nav_contact",
+     "en": "Contact",
+     "group": "g1"
+    },
+    {
+     "key": "nav_partOf",
+     "en": "Part of the Royal Belgian Ice Hockey Federation ↗",
+     "group": "g1"
+    },
+    {
+     "key": "nav_search",
+     "en": "Search",
+     "group": "g1"
+    },
+    {
+     "key": "nav_searchSite",
+     "en": "Search the site",
+     "group": "g1"
+    },
+    {
+     "key": "nav_home",
+     "en": "Home",
+     "group": "g1"
+    },
+    {
+     "key": "nav_openMenu",
+     "en": "Open menu",
+     "group": "g1"
+    },
+    {
+     "key": "nav_closeMenu",
+     "en": "Close menu",
+     "group": "g1"
+    },
+    {
+     "key": "nav_language",
+     "en": "Language",
+     "group": "g1"
+    },
+    {
+     "key": "brand_line1",
+     "en": "Development Center",
+     "group": "g1"
+    },
+    {
+     "key": "brand_line2",
+     "en": "of Excellence",
+     "group": "g1"
+    },
+    {
+     "key": "f_all",
+     "en": "All",
+     "group": "g2"
+    },
+    {
+     "key": "f_talentPool",
+     "en": "Talent Pool",
+     "group": "g2"
+    },
+    {
+     "key": "f_nationalTeams",
+     "en": "National Teams",
+     "group": "g2"
+    },
+    {
+     "key": "f_goalies",
+     "en": "Goalies",
+     "group": "g2"
+    },
+    {
+     "key": "f_goalieDevelopment",
+     "en": "Goalie Development",
+     "group": "g2"
+    },
+    {
+     "key": "f_clubCoaches",
+     "en": "Club coaches",
+     "group": "g2"
+    },
+    {
+     "key": "f_girls",
+     "en": "Girls U14–16",
+     "group": "g2"
+    },
+    {
+     "key": "f_u18m",
+     "en": "U18 Men",
+     "group": "g2"
+    },
+    {
+     "key": "f_u18w",
+     "en": "U18 Women",
+     "group": "g2"
+    },
+    {
+     "key": "f_u20",
+     "en": "U20 Men",
+     "group": "g2"
+    },
+    {
+     "key": "f_category",
+     "en": "Category",
+     "group": "g2"
+    },
+    {
+     "key": "f_team",
+     "en": "Team",
+     "group": "g2"
+    },
+    {
+     "key": "f_allPrograms",
+     "en": "All programs",
+     "group": "g2"
+    },
+    {
+     "key": "cal_subscribe",
+     "en": "Subscribe",
+     "group": "g3"
+    },
+    {
+     "key": "cal_fullCalendar",
+     "en": "Full calendar",
+     "group": "g3"
+    },
+    {
+     "key": "cal_none",
+     "en": "No dates published yet. New dates appear here as soon as they are confirmed.",
+     "group": "g3"
+    },
+    {
+     "key": "cal_noneHome",
+     "en": "No upcoming dates yet. New dates appear here as soon as they are published.",
+     "group": "g3"
+    },
+    {
+     "key": "cal_done",
+     "en": "Done",
+     "group": "g3"
+    },
+    {
+     "key": "cal_fullDay",
+     "en": "Full day",
+     "group": "g3"
+    },
+    {
+     "key": "cal_days",
+     "en": "{n} days",
+     "group": "g3"
+    },
+    {
+     "key": "cal_vs",
+     "en": "vs {team}",
+     "group": "g3"
+    },
+    {
+     "key": "cal_tbc",
+     "en": "To be confirmed",
+     "group": "g3"
+    },
+    {
+     "key": "cal_comingUp",
+     "en": "events coming up",
+     "group": "g3"
+    },
+    {
+     "key": "cal_comingUpOne",
+     "en": "event coming up",
+     "group": "g3"
+    },
+    {
+     "key": "cal_showPast",
+     "en": "Show past events",
+     "group": "g3"
+    },
+    {
+     "key": "cal_clear",
+     "en": "Clear filters",
+     "group": "g3"
+    },
+    {
+     "key": "cal_openAll",
+     "en": "Open all months",
+     "group": "g3"
+    },
+    {
+     "key": "cal_closeAll",
+     "en": "Close all",
+     "group": "g3"
+    },
+    {
+     "key": "cal_event",
+     "en": "event",
+     "group": "g3"
+    },
+    {
+     "key": "cal_events",
+     "en": "events",
+     "group": "g3"
+    },
+    {
+     "key": "cal_noMatch",
+     "en": "No events match these filters yet.",
+     "group": "g3"
+    },
+    {
+     "key": "cal_note",
+     "en": "Invitations and practical details are sent to selected players by email. Dates can still change; subscribed calendars update automatically.",
+     "group": "g3"
+    },
+    {
+     "key": "cal_addTitle",
+     "en": "Add this selection to your calendar",
+     "group": "g3"
+    },
+    {
+     "key": "cal_youSubscribe",
+     "en": "You subscribe to:",
+     "group": "g3"
+    },
+    {
+     "key": "cal_autoUpdate",
+     "en": "New and changed dates appear automatically.",
+     "group": "g3"
+    },
+    {
+     "key": "cal_google",
+     "en": "Google Calendar",
+     "group": "g3"
+    },
+    {
+     "key": "cal_apple",
+     "en": "Apple Calendar",
+     "group": "g3"
+    },
+    {
+     "key": "cal_outlook",
+     "en": "Outlook",
+     "group": "g3"
+    },
+    {
+     "key": "cal_copy",
+     "en": "Copy link (.ics)",
+     "group": "g3"
+    },
+    {
+     "key": "cal_copied",
+     "en": "Link copied",
+     "group": "g3"
+    },
+    {
+     "key": "cal_tba",
+     "en": "To be announced",
+     "group": "g3"
+    },
+    {
+     "key": "cal_datesSoon",
+     "en": "New dates follow soon",
+     "group": "g3"
+    },
+    {
+     "key": "news_title",
+     "en": "News",
+     "group": "g4"
+    },
+    {
+     "key": "news_intro",
+     "en": "Updates from the Talent Pool, the youth national teams and Goalie Development.",
+     "group": "g4"
+    },
+    {
+     "key": "news_featured",
+     "en": "Featured",
+     "group": "g4"
+    },
+    {
+     "key": "news_readStory",
+     "en": "Read the story",
+     "group": "g4"
+    },
+    {
+     "key": "news_none",
+     "en": "No news in this category yet.",
+     "group": "g4"
+    },
+    {
+     "key": "news_all",
+     "en": "All news",
+     "group": "g4"
+    },
+    {
+     "key": "news_more",
+     "en": "More news",
+     "group": "g4"
+    },
+    {
+     "key": "news_share",
+     "en": "Share",
+     "group": "g4"
+    },
+    {
+     "key": "news_minRead",
+     "en": "{n} min read",
+     "group": "g4"
+    },
+    {
+     "key": "news_default",
+     "en": "News",
+     "group": "g4"
+    },
+    {
+     "key": "s_placeholder",
+     "en": "Search Talent Pool, national teams, dates, FAQ…",
+     "group": "g5"
+    },
+    {
+     "key": "s_clear",
+     "en": "Clear",
+     "group": "g5"
+    },
+    {
+     "key": "s_hint",
+     "en": "Type a word, a category (U15) or an event (test day).",
+     "group": "g5"
+    },
+    {
+     "key": "s_searching",
+     "en": "Searching…",
+     "group": "g5"
+    },
+    {
+     "key": "s_unavailable",
+     "en": "Search is not available on this version of the site yet.",
+     "group": "g5"
+    },
+    {
+     "key": "s_nothing",
+     "en": "Nothing found for “{q}”. Try another word, or",
+     "group": "g5"
+    },
+    {
+     "key": "s_browseFaq",
+     "en": "browse the FAQ",
+     "group": "g5"
+    },
+    {
+     "key": "s_badgePage",
+     "en": "Page",
+     "group": "g5"
+    },
+    {
+     "key": "s_badgeDates",
+     "en": "Dates",
+     "group": "g5"
+    },
+    {
+     "key": "s_badgeNews",
+     "en": "News",
+     "group": "g5"
+    },
+    {
+     "key": "s_badgeFaq",
+     "en": "FAQ",
+     "group": "g5"
+    },
+    {
+     "key": "f_u14",
+     "en": "U14",
+     "group": "g2"
+    },
+    {
+     "key": "f_u15",
+     "en": "U15",
+     "group": "g2"
+    },
+    {
+     "key": "f_u16",
+     "en": "U16",
+     "group": "g2"
+    }
+   ]
+  },
+  {
    "id": "home",
    "title": "Home",
    "groups": [
@@ -117,6 +565,14 @@
     {
      "name": "g3",
      "title": "3. Our philosophy"
+    },
+    {
+     "name": "g4",
+     "title": "4. From your club to the national team, ste…"
+    },
+    {
+     "name": "g5",
+     "title": "5. Every season"
     }
    ],
    "entries": [
@@ -284,6 +740,116 @@
      "key": "f009",
      "en": "Read our philosophy",
      "group": "g3"
+    },
+    {
+     "key": "s001",
+     "en": "From your club to the national team, step by step.",
+     "group": "g4"
+    },
+    {
+     "key": "s002",
+     "en": "See the full pathway",
+     "group": "g4"
+    },
+    {
+     "key": "ps_boys",
+     "en": "Boys",
+     "group": "g5"
+    },
+    {
+     "key": "ps_girls",
+     "en": "Girls",
+     "group": "g5"
+    },
+    {
+     "key": "ps_k_club",
+     "en": "Start",
+     "group": "g5"
+    },
+    {
+     "key": "ps_k_sel",
+     "en": "Every season",
+     "group": "g5"
+    },
+    {
+     "key": "ps_k_tp",
+     "en": "Talent Pool",
+     "group": "g5"
+    },
+    {
+     "key": "ps_k_nt",
+     "en": "National team",
+     "group": "g5"
+    },
+    {
+     "key": "ps_club_name",
+     "en": "Your club",
+     "group": "g5"
+    },
+    {
+     "key": "ps_club_text",
+     "en": "Play, train and develop in your own club. This is where every player starts.",
+     "group": "g5"
+    },
+    {
+     "key": "ps_sel_name",
+     "en": "Selection day",
+     "group": "g5"
+    },
+    {
+     "key": "ps_sel_text",
+     "en": "Clubs send players, federation scouts call them up. 3 vs 3 on the ice plus physical testing.",
+     "group": "g5"
+    },
+    {
+     "key": "ps_tp_name",
+     "en": "Talent Pool",
+     "group": "g5"
+    },
+    {
+     "key": "ps_tp_text",
+     "en": "U14, U15 and U16. Talent Pool days, camps and the goalie track, next to club hockey.",
+     "group": "g5"
+    },
+    {
+     "key": "ps_u18m_name",
+     "en": "U18 Men",
+     "group": "g5"
+    },
+    {
+     "key": "ps_u18m_text",
+     "en": "The first national team. Training camps and the IIHF U18 World Championship.",
+     "group": "g5"
+    },
+    {
+     "key": "ps_u20_name",
+     "en": "U20 Men",
+     "group": "g5"
+    },
+    {
+     "key": "ps_u20_text",
+     "en": "The last youth step: the IIHF U20 World Championship, the bridge to senior hockey.",
+     "group": "g5"
+    },
+    {
+     "key": "ps_tpg_name",
+     "en": "Talent Pool Girls",
+     "group": "g5"
+    },
+    {
+     "key": "ps_tpg_text",
+     "en": "One combined Talent Pool for girls U14 to U16, with its own days and camps.",
+     "group": "g5"
+    },
+    {
+     "key": "ps_u18w_name",
+     "en": "U18 Women",
+     "group": "g5"
+    },
+    {
+     "key": "ps_u18w_text",
+     "en": "The national team for girls: training camps and the IIHF U18 Women's World Championship.",
+     "group": "g5"
     }
    ]
   },
@@ -318,6 +884,10 @@
     {
      "name": "g7",
      "title": "7. Questions from parents"
+    },
+    {
+     "name": "g8",
+     "title": "8. Talent Pool calendar"
     }
    ],
    "entries": [
@@ -740,6 +1310,46 @@
      "key": "t084",
      "en": "They stay in the game. Every season there is a new selection day, and players grow at different speeds.",
      "group": "g7"
+    },
+    {
+     "key": "cal_title",
+     "en": "Talent Pool calendar",
+     "group": "g8"
+    },
+    {
+     "key": "cal_sub",
+     "en": "Subscribe",
+     "group": "g8"
+    },
+    {
+     "key": "cal_note",
+     "en": "Invitations and practical details are sent to selected players by email.",
+     "group": "g8"
+    },
+    {
+     "key": "flt_all",
+     "en": "All",
+     "group": "g8"
+    },
+    {
+     "key": "flt_u14",
+     "en": "U14",
+     "group": "g8"
+    },
+    {
+     "key": "flt_u15",
+     "en": "U15",
+     "group": "g8"
+    },
+    {
+     "key": "flt_u16",
+     "en": "U16",
+     "group": "g8"
+    },
+    {
+     "key": "flt_girlsu1416",
+     "en": "Girls U14–16",
+     "group": "g8"
     }
    ]
   },
@@ -778,6 +1388,10 @@
     {
      "name": "g8",
      "title": "8. U14 questions"
+    },
+    {
+     "name": "g9",
+     "title": "9. U14 calendar"
     }
    ],
    "entries": [
@@ -1415,6 +2029,31 @@
      "key": "t127",
      "en": "Players move on to U15. Every season starts with a new selection day.",
      "group": "g8"
+    },
+    {
+     "key": "cal_title",
+     "en": "U14 calendar",
+     "group": "g9"
+    },
+    {
+     "key": "cal_sub",
+     "en": "Subscribe to U14",
+     "group": "g9"
+    },
+    {
+     "key": "cal_note",
+     "en": "Invitations and practical details are sent to selected players by email.",
+     "group": "g9"
+    },
+    {
+     "key": "next_tba",
+     "en": "To be announced",
+     "group": "g9"
+    },
+    {
+     "key": "next_soon",
+     "en": "New dates follow soon",
+     "group": "g9"
     }
    ]
   },
@@ -1453,6 +2092,10 @@
     {
      "name": "g8",
      "title": "8. U15 questions"
+    },
+    {
+     "name": "g9",
+     "title": "9. U15 calendar"
     }
    ],
    "entries": [
@@ -2045,6 +2688,31 @@
      "key": "t118",
      "en": "Players move on to U16, the last Talent Pool year, and from there to the U18 Men national team program.",
      "group": "g8"
+    },
+    {
+     "key": "cal_title",
+     "en": "U15 calendar",
+     "group": "g9"
+    },
+    {
+     "key": "cal_sub",
+     "en": "Subscribe to U15",
+     "group": "g9"
+    },
+    {
+     "key": "cal_note",
+     "en": "Invitations and practical details are sent to selected players by email.",
+     "group": "g9"
+    },
+    {
+     "key": "next_tba",
+     "en": "To be announced",
+     "group": "g9"
+    },
+    {
+     "key": "next_soon",
+     "en": "New dates follow soon",
+     "group": "g9"
     }
    ]
   },
@@ -2083,6 +2751,10 @@
     {
      "name": "g8",
      "title": "8. U16 questions"
+    },
+    {
+     "name": "g9",
+     "title": "9. U16 calendar"
     }
    ],
    "entries": [
@@ -2720,6 +3392,31 @@
      "key": "t127",
      "en": "Keep developing in the club. Clubs can send their best players to the two national team test days every season.",
      "group": "g8"
+    },
+    {
+     "key": "cal_title",
+     "en": "U16 calendar",
+     "group": "g9"
+    },
+    {
+     "key": "cal_sub",
+     "en": "Subscribe to U16",
+     "group": "g9"
+    },
+    {
+     "key": "cal_note",
+     "en": "Invitations and practical details are sent to selected players by email.",
+     "group": "g9"
+    },
+    {
+     "key": "next_tba",
+     "en": "To be announced",
+     "group": "g9"
+    },
+    {
+     "key": "next_soon",
+     "en": "New dates follow soon",
+     "group": "g9"
     }
    ]
   },
@@ -2758,6 +3455,10 @@
     {
      "name": "g8",
      "title": "8. Girls U14–16 questions"
+    },
+    {
+     "name": "g9",
+     "title": "9. Girls U14–16 calendar"
     }
    ],
    "entries": [
@@ -3375,6 +4076,31 @@
      "key": "t123",
      "en": "Players move on to the U18 Women national team. There is no U20 Women team; after U18 comes senior women’s hockey.",
      "group": "g8"
+    },
+    {
+     "key": "cal_title",
+     "en": "Girls U14–16 calendar",
+     "group": "g9"
+    },
+    {
+     "key": "cal_sub",
+     "en": "Subscribe to Girls U14–16",
+     "group": "g9"
+    },
+    {
+     "key": "cal_note",
+     "en": "Invitations and practical details are sent to selected players by email.",
+     "group": "g9"
+    },
+    {
+     "key": "next_tba",
+     "en": "To be announced",
+     "group": "g9"
+    },
+    {
+     "key": "next_soon",
+     "en": "New dates follow soon",
+     "group": "g9"
     }
    ]
   },
@@ -3401,6 +4127,10 @@
     {
      "name": "g5",
      "title": "5. Questions about the national teams"
+    },
+    {
+     "name": "g6",
+     "title": "6. National teams calendar"
     }
    ],
    "entries": [
@@ -3753,6 +4483,41 @@
      "key": "t070",
      "en": "Yes. Parents are welcome. Tickets and live stream links are shared with families before the tournament.",
      "group": "g5"
+    },
+    {
+     "key": "cal_title",
+     "en": "National teams calendar",
+     "group": "g6"
+    },
+    {
+     "key": "cal_sub",
+     "en": "Subscribe",
+     "group": "g6"
+    },
+    {
+     "key": "cal_note",
+     "en": "Camps are for invited players. Tournament dates are set by the IIHF; invitations and details go to players by email.",
+     "group": "g6"
+    },
+    {
+     "key": "flt_all",
+     "en": "All",
+     "group": "g6"
+    },
+    {
+     "key": "flt_u18men",
+     "en": "U18 Men",
+     "group": "g6"
+    },
+    {
+     "key": "flt_u18women",
+     "en": "U18 Women",
+     "group": "g6"
+    },
+    {
+     "key": "flt_u20men",
+     "en": "U20 Men",
+     "group": "g6"
     }
    ]
   },
@@ -3783,6 +4548,10 @@
     {
      "name": "g6",
      "title": "6. U18 Men questions"
+    },
+    {
+     "name": "g7",
+     "title": "7. U18 Men calendar"
     }
    ],
    "entries": [
@@ -4300,6 +5069,31 @@
      "key": "t103",
      "en": "Players move on to the U20 Men, the last youth national team, and from there to senior hockey.",
      "group": "g6"
+    },
+    {
+     "key": "cal_title",
+     "en": "U18 Men calendar",
+     "group": "g7"
+    },
+    {
+     "key": "cal_sub",
+     "en": "Subscribe to U18 Men",
+     "group": "g7"
+    },
+    {
+     "key": "cal_note",
+     "en": "Invitations and practical details are sent to selected players by email.",
+     "group": "g7"
+    },
+    {
+     "key": "next_tba",
+     "en": "To be announced",
+     "group": "g7"
+    },
+    {
+     "key": "next_soon",
+     "en": "New dates follow soon",
+     "group": "g7"
     }
    ]
   },
@@ -4330,6 +5124,10 @@
     {
      "name": "g6",
      "title": "6. U18 Women questions"
+    },
+    {
+     "name": "g7",
+     "title": "7. U18 Women calendar"
     }
    ],
    "entries": [
@@ -4832,6 +5630,31 @@
      "key": "t100",
      "en": "There is no U20 Women team, so players move on to senior women’s hockey and the senior women’s national team.",
      "group": "g6"
+    },
+    {
+     "key": "cal_title",
+     "en": "U18 Women calendar",
+     "group": "g7"
+    },
+    {
+     "key": "cal_sub",
+     "en": "Subscribe to U18 Women",
+     "group": "g7"
+    },
+    {
+     "key": "cal_note",
+     "en": "Invitations and practical details are sent to selected players by email.",
+     "group": "g7"
+    },
+    {
+     "key": "next_tba",
+     "en": "To be announced",
+     "group": "g7"
+    },
+    {
+     "key": "next_soon",
+     "en": "New dates follow soon",
+     "group": "g7"
     }
    ]
   },
@@ -4862,6 +5685,10 @@
     {
      "name": "g6",
      "title": "6. U20 Men questions"
+    },
+    {
+     "name": "g7",
+     "title": "7. U20 Men calendar"
     }
    ],
    "entries": [
@@ -5364,6 +6191,31 @@
      "key": "t100",
      "en": "Players move on to senior hockey. The best can be called up for the senior national team.",
      "group": "g6"
+    },
+    {
+     "key": "cal_title",
+     "en": "U20 Men calendar",
+     "group": "g7"
+    },
+    {
+     "key": "cal_sub",
+     "en": "Subscribe to U20 Men",
+     "group": "g7"
+    },
+    {
+     "key": "cal_note",
+     "en": "Invitations and practical details are sent to selected players by email.",
+     "group": "g7"
+    },
+    {
+     "key": "next_tba",
+     "en": "To be announced",
+     "group": "g7"
+    },
+    {
+     "key": "next_soon",
+     "en": "New dates follow soon",
+     "group": "g7"
     }
    ]
   },
@@ -5402,6 +6254,10 @@
     {
      "name": "g8",
      "title": "8. Goalie questions"
+    },
+    {
+     "name": "g9",
+     "title": "9. Goalie calendar"
     }
    ],
    "entries": [
@@ -5914,6 +6770,21 @@
      "key": "t102",
      "en": "Yes. Club coaches are welcome to join our practices on the ice and learn the drills.",
      "group": "g8"
+    },
+    {
+     "key": "cal_title",
+     "en": "Goalie calendar",
+     "group": "g9"
+    },
+    {
+     "key": "cal_sub",
+     "en": "Subscribe",
+     "group": "g9"
+    },
+    {
+     "key": "cal_note",
+     "en": "Practices are open to every goalie in the age group. Camp places are limited; details follow by email after you sign up.",
+     "group": "g9"
     }
    ]
   },
@@ -5936,6 +6807,14 @@
     {
      "name": "g4",
      "title": "4. Not on the pathway yet? You stay in the…"
+    },
+    {
+     "name": "g5",
+     "title": "5. Find your place"
+    },
+    {
+     "name": "g6",
+     "title": "6. Your club"
     }
    ],
    "entries": [
@@ -6373,6 +7252,136 @@
      "key": "t087",
      "en": "Goalie Development",
      "group": "g4"
+    },
+    {
+     "key": "b001",
+     "en": "Find your place",
+     "group": "g5"
+    },
+    {
+     "key": "b002",
+     "en": "When were you born?",
+     "group": "g5"
+    },
+    {
+     "key": "bf_boys",
+     "en": "Boys",
+     "group": "g6"
+    },
+    {
+     "key": "bf_girls",
+     "en": "Girls",
+     "group": "g6"
+    },
+    {
+     "key": "bf_club",
+     "en": "Club",
+     "group": "g6"
+    },
+    {
+     "key": "bf_kindClub",
+     "en": "Your club",
+     "group": "g6"
+    },
+    {
+     "key": "bf_girlsTp",
+     "en": "Girls U14–16",
+     "group": "g6"
+    },
+    {
+     "key": "bf_kindTp",
+     "en": "Talent Pool",
+     "group": "g6"
+    },
+    {
+     "key": "bf_u18m",
+     "en": "U18 Men",
+     "group": "g6"
+    },
+    {
+     "key": "bf_u18w",
+     "en": "U18 Women",
+     "group": "g6"
+    },
+    {
+     "key": "bf_u20",
+     "en": "U20 Men",
+     "group": "g6"
+    },
+    {
+     "key": "bf_kindNt",
+     "en": "National team",
+     "group": "g6"
+    },
+    {
+     "key": "bf_senior",
+     "en": "Senior",
+     "group": "g6"
+    },
+    {
+     "key": "bf_kindSenior",
+     "en": "Club & senior hockey",
+     "group": "g6"
+    },
+    {
+     "key": "bf_thisSeason",
+     "en": "This season",
+     "group": "g6"
+    },
+    {
+     "key": "bf_clubLead",
+     "en": "This season you play in your club.",
+     "group": "g6"
+    },
+    {
+     "key": "bf_clubBody",
+     "en": "The Talent Pool starts at U14. Keep developing: clubs put players forward for the selection day.",
+     "group": "g6"
+    },
+    {
+     "key": "bf_clubLink",
+     "en": "How players get in",
+     "group": "g6"
+    },
+    {
+     "key": "bf_tpLead",
+     "en": "This season you are {name}.",
+     "group": "g6"
+    },
+    {
+     "key": "bf_tpBody",
+     "en": "If you are in the Talent Pool, you train with us on Talent Pool days and camps, next to club hockey.",
+     "group": "g6"
+    },
+    {
+     "key": "bf_goTo",
+     "en": "Go to {name}",
+     "group": "g6"
+    },
+    {
+     "key": "bf_ntLead",
+     "en": "This season you are {name} age.",
+     "group": "g6"
+    },
+    {
+     "key": "bf_ntBody",
+     "en": "Players are called up for national team camps and the IIHF World Championship.",
+     "group": "g6"
+    },
+    {
+     "key": "bf_seniorLead",
+     "en": "You have finished the youth pathway.",
+     "group": "g6"
+    },
+    {
+     "key": "bf_seniorBody",
+     "en": "The next step is senior hockey, in your club and with the senior national team.",
+     "group": "g6"
+    },
+    {
+     "key": "bf_seniorLink",
+     "en": "Senior national teams on rbihf.be",
+     "group": "g6"
     }
    ]
   },
@@ -6434,6 +7443,14 @@
     {
      "name": "g2",
      "title": "2. Still have a question?"
+    },
+    {
+     "name": "g3",
+     "title": "3. Choose a topic"
+    },
+    {
+     "name": "g4",
+     "title": "4. Talent Pool"
     }
    ],
    "entries": [
@@ -6481,6 +7498,236 @@
      "key": "p009",
      "en": "Contact us",
      "group": "g2"
+    },
+    {
+     "key": "q001",
+     "en": "Choose a topic",
+     "group": "g3"
+    },
+    {
+     "key": "q002",
+     "en": "Search all questions",
+     "group": "g3"
+    },
+    {
+     "key": "q003",
+     "en": "All topics",
+     "group": "g3"
+    },
+    {
+     "key": "tp_title",
+     "en": "Talent Pool",
+     "group": "g4"
+    },
+    {
+     "key": "tp_link",
+     "en": "Go to Talent Pool",
+     "group": "g4"
+    },
+    {
+     "key": "tp_q1",
+     "en": "How does my child get into the Talent Pool?",
+     "group": "g4"
+    },
+    {
+     "key": "tp_a1",
+     "en": "Clubs put players forward and federation scouts follow players in Belgium and abroad. Every year there is a selection day with 3 vs 3 on the ice and physical tests.",
+     "group": "g4"
+    },
+    {
+     "key": "tp_q2",
+     "en": "Which category is my child in?",
+     "group": "g4"
+    },
+    {
+     "key": "tp_a2",
+     "en": "That depends on the birth year. Use the birth year finder on the Pathway page to see this season and the seasons after.",
+     "group": "g4"
+    },
+    {
+     "key": "tp_q3",
+     "en": "Not selected this year. What now?",
+     "group": "g4"
+    },
+    {
+     "key": "tp_a3",
+     "en": "Keep developing in your club. Every season starts with a new selection day, and many players join a year later.",
+     "group": "g4"
+    },
+    {
+     "key": "tp_q4",
+     "en": "Does the Talent Pool replace club training?",
+     "group": "g4"
+    },
+    {
+     "key": "tp_a4",
+     "en": "No. Players keep training and playing with their club; Talent Pool days and camps come on top.",
+     "group": "g4"
+    },
+    {
+     "key": "nt_title",
+     "en": "National Teams",
+     "group": "g4"
+    },
+    {
+     "key": "nt_link",
+     "en": "Go to National Teams",
+     "group": "g4"
+    },
+    {
+     "key": "nt_q1",
+     "en": "Can my child sign up for a national team?",
+     "group": "g4"
+    },
+    {
+     "key": "nt_a1",
+     "en": "Not directly. Clubs can send their best players to the two test days each season, and the staff follow every Talent Pool player.",
+     "group": "g4"
+    },
+    {
+     "key": "nt_q2",
+     "en": "My child plays abroad. Can they be called up?",
+     "group": "g4"
+    },
+    {
+     "key": "nt_a2",
+     "en": "Yes. Let us know their club, league and birth year via the contact form.",
+     "group": "g4"
+    },
+    {
+     "key": "nt_q3",
+     "en": "Is there a U20 Women team?",
+     "group": "g4"
+    },
+    {
+     "key": "nt_a3",
+     "en": "No. After U18 Women, players move on to senior women’s hockey and the senior women’s national team.",
+     "group": "g4"
+    },
+    {
+     "key": "gk_title",
+     "en": "Goalies",
+     "group": "g4"
+    },
+    {
+     "key": "gk_link",
+     "en": "Go to Goalie Development",
+     "group": "g4"
+    },
+    {
+     "key": "gk_q1",
+     "en": "Does my child need to be in the Talent Pool for goalie training?",
+     "group": "g4"
+    },
+    {
+     "key": "gk_a1",
+     "en": "No. Goalie Development is open to every young goalie in Belgium, from any club.",
+     "group": "g4"
+    },
+    {
+     "key": "gk_q2",
+     "en": "How do goalies sign up?",
+     "group": "g4"
+    },
+    {
+     "key": "gk_a2",
+     "en": "Through the RBIHF shop on rbihf.be: choose Goalie Development for practices or a camp. Practice dates follow by email.",
+     "group": "g4"
+    },
+    {
+     "key": "pr_title",
+     "en": "Practical",
+     "group": "g4"
+    },
+    {
+     "key": "pr_link",
+     "en": "Practical information",
+     "group": "g4"
+    },
+    {
+     "key": "pr_q1",
+     "en": "What should my child bring?",
+     "group": "g4"
+    },
+    {
+     "key": "pr_a1",
+     "en": "Full hockey gear, a water bottle, training clothes and shoes for off-ice, and a snack. Goalies bring their full goalie gear.",
+     "group": "g4"
+    },
+    {
+     "key": "pr_q2",
+     "en": "How much does it cost?",
+     "group": "g4"
+    },
+    {
+     "key": "pr_a2",
+     "en": "Costs are not on the website. Any contribution is explained in the invitation email, before you confirm.",
+     "group": "g4"
+    },
+    {
+     "key": "pr_q3",
+     "en": "What if my child can’t come?",
+     "group": "g4"
+    },
+    {
+     "key": "pr_a3",
+     "en": "Reply to the invitation email as soon as possible. Missing a day is no problem when there is a reason.",
+     "group": "g4"
+    },
+    {
+     "key": "pr_q4",
+     "en": "Are there photos of my child online?",
+     "group": "g4"
+    },
+    {
+     "key": "pr_a4",
+     "en": "We use action photos on the website without names in captions. Consent is covered by the RBIHF registration.",
+     "group": "g4"
+    },
+    {
+     "key": "cl_title",
+     "en": "For club coaches",
+     "group": "g4"
+    },
+    {
+     "key": "cl_link",
+     "en": "For club coaches",
+     "group": "g4"
+    },
+    {
+     "key": "cl_q1",
+     "en": "How do I put a player forward?",
+     "group": "g4"
+    },
+    {
+     "key": "cl_a1",
+     "en": "Send the player’s name, birth year and position to the Talent Pool Manager before the selection day, or to the national teams before a test day.",
+     "group": "g4"
+    },
+    {
+     "key": "cl_q2",
+     "en": "Can I join a Talent Pool day or goalie practice?",
+     "group": "g4"
+    },
+    {
+     "key": "cl_a2",
+     "en": "Yes. Club coaches are welcome to watch and, for goalie practices, to join on the ice.",
+     "group": "g4"
+    },
+    {
+     "key": "q_count1",
+     "en": "{n} question",
+     "group": "g4"
+    },
+    {
+     "key": "q_countN",
+     "en": "{n} questions",
+     "group": "g4"
+    },
+    {
+     "key": "q_allN",
+     "en": "All {n} questions",
+     "group": "g4"
     }
    ]
   },
@@ -6491,6 +7738,14 @@
     {
      "name": "g1",
      "title": "1. One address for every question. Pick a t…"
+    },
+    {
+     "name": "g2",
+     "title": "2. Do not fill this in:"
+    },
+    {
+     "name": "g3",
+     "title": "3. Talent Pool"
     }
    ],
    "entries": [
@@ -6513,6 +7768,246 @@
      "key": "p004",
      "en": "One address for every question. Pick a topic and your message goes straight to the right person.",
      "group": "g1"
+    },
+    {
+     "key": "f001",
+     "en": "Do not fill this in:",
+     "group": "g2"
+    },
+    {
+     "key": "f002",
+     "en": "What is your question about?",
+     "group": "g2"
+    },
+    {
+     "key": "f003",
+     "en": "Your name",
+     "group": "g2"
+    },
+    {
+     "key": "f004",
+     "en": "Email",
+     "group": "g2"
+    },
+    {
+     "key": "f005",
+     "en": "You are",
+     "group": "g2"
+    },
+    {
+     "key": "f006",
+     "en": "A parent",
+     "group": "g2"
+    },
+    {
+     "key": "f007",
+     "en": "A player",
+     "group": "g2"
+    },
+    {
+     "key": "f008",
+     "en": "A club coach",
+     "group": "g2"
+    },
+    {
+     "key": "f009",
+     "en": "Other",
+     "group": "g2"
+    },
+    {
+     "key": "f010",
+     "en": "Club",
+     "group": "g2"
+    },
+    {
+     "key": "f011",
+     "en": "(optional)",
+     "group": "g2"
+    },
+    {
+     "key": "f012",
+     "en": "Your message",
+     "group": "g2"
+    },
+    {
+     "key": "f013",
+     "en": "I agree that the RBIHF uses my details to answer this question.",
+     "group": "g2"
+    },
+    {
+     "key": "f014",
+     "en": "Thank you, your message is on its way.",
+     "group": "g2"
+    },
+    {
+     "key": "f015",
+     "en": "Send another message",
+     "group": "g2"
+    },
+    {
+     "key": "f016",
+     "en": "Before you write",
+     "group": "g2"
+    },
+    {
+     "key": "f017",
+     "en": "Most answers are already in the FAQ. Invitations, registrations and costs are handled by email with selected players, not through this form.",
+     "group": "g2"
+    },
+    {
+     "key": "f018",
+     "en": "Read the FAQ",
+     "group": "g2"
+    },
+    {
+     "key": "f019",
+     "en": "Who reads your message",
+     "group": "g2"
+    },
+    {
+     "key": "f020",
+     "en": "Talent Pool Manager",
+     "group": "g2"
+    },
+    {
+     "key": "f021",
+     "en": "[Name]",
+     "group": "g2"
+    },
+    {
+     "key": "f022",
+     "en": "Talent Pool U14–U16, Girls, selection day",
+     "group": "g2"
+    },
+    {
+     "key": "f023",
+     "en": "National Teams Manager",
+     "group": "g2"
+    },
+    {
+     "key": "f024",
+     "en": "[Name]",
+     "group": "g2"
+    },
+    {
+     "key": "f025",
+     "en": "U18 Men, U18 Women, U20 Men, test days",
+     "group": "g2"
+    },
+    {
+     "key": "f026",
+     "en": "Head of Goalie Development",
+     "group": "g2"
+    },
+    {
+     "key": "f027",
+     "en": "[Name]",
+     "group": "g2"
+    },
+    {
+     "key": "f028",
+     "en": "Goalie practices and camps",
+     "group": "g2"
+    },
+    {
+     "key": "f029",
+     "en": "Royal Belgian Ice Hockey Federation",
+     "group": "g2"
+    },
+    {
+     "key": "f030",
+     "en": "[Street and number]",
+     "group": "g2"
+    },
+    {
+     "key": "f031",
+     "en": "[Postcode, city]",
+     "group": "g2"
+    },
+    {
+     "key": "f032",
+     "en": "rbihf.be ↗",
+     "group": "g2"
+    },
+    {
+     "key": "ct_tp",
+     "en": "Talent Pool",
+     "group": "g3"
+    },
+    {
+     "key": "ct_nt",
+     "en": "National teams",
+     "group": "g3"
+    },
+    {
+     "key": "ct_gk",
+     "en": "Goalie Development",
+     "group": "g3"
+    },
+    {
+     "key": "ct_gen",
+     "en": "Something else",
+     "group": "g3"
+    },
+    {
+     "key": "ct_to_tp",
+     "en": "Talent Pool Manager",
+     "group": "g3"
+    },
+    {
+     "key": "ct_to_nt",
+     "en": "National Teams Manager",
+     "group": "g3"
+    },
+    {
+     "key": "ct_to_gk",
+     "en": "Head of Goalie Development",
+     "group": "g3"
+    },
+    {
+     "key": "ct_to_gen",
+     "en": "Development Committee",
+     "group": "g3"
+    },
+    {
+     "key": "ct_sub_tp",
+     "en": "Which category?",
+     "group": "g3"
+    },
+    {
+     "key": "ct_sub_nt",
+     "en": "Which team?",
+     "group": "g3"
+    },
+    {
+     "key": "ct_girls",
+     "en": "Girls U14–16",
+     "group": "g3"
+    },
+    {
+     "key": "ct_send",
+     "en": "Send to {to}",
+     "group": "g3"
+    },
+    {
+     "key": "ct_sending",
+     "en": "Sending…",
+     "group": "g3"
+    },
+    {
+     "key": "ct_failed",
+     "en": "Sending failed. Please try again in a moment.",
+     "group": "g3"
+    },
+    {
+     "key": "ct_answer",
+     "en": "We answer within [3] working days.",
+     "group": "g3"
+    },
+    {
+     "key": "ct_sentTo",
+     "en": "It went to the {to}. You get an answer within [3] working days.",
+     "group": "g3"
     }
    ]
   }

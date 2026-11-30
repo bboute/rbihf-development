@@ -45,6 +45,236 @@
    "key": "p009",
    "en": "Contact us",
    "section": 2
+  },
+  {
+   "key": "q001",
+   "en": "Choose a topic",
+   "section": 1
+  },
+  {
+   "key": "q002",
+   "en": "Search all questions",
+   "section": 1
+  },
+  {
+   "key": "q003",
+   "en": "All topics",
+   "section": 1
+  },
+  {
+   "key": "tp_title",
+   "en": "Talent Pool",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "tp_link",
+   "en": "Go to Talent Pool",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "tp_q1",
+   "en": "How does my child get into the Talent Pool?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "tp_a1",
+   "en": "Clubs put players forward and federation scouts follow players in Belgium and abroad. Every year there is a selection day with 3 vs 3 on the ice and physical tests.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "tp_q2",
+   "en": "Which category is my child in?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "tp_a2",
+   "en": "That depends on the birth year. Use the birth year finder on the Pathway page to see this season and the seasons after.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "tp_q3",
+   "en": "Not selected this year. What now?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "tp_a3",
+   "en": "Keep developing in your club. Every season starts with a new selection day, and many players join a year later.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "tp_q4",
+   "en": "Does the Talent Pool replace club training?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "tp_a4",
+   "en": "No. Players keep training and playing with their club; Talent Pool days and camps come on top.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "nt_title",
+   "en": "National Teams",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "nt_link",
+   "en": "Go to National Teams",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "nt_q1",
+   "en": "Can my child sign up for a national team?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "nt_a1",
+   "en": "Not directly. Clubs can send their best players to the two test days each season, and the staff follow every Talent Pool player.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "nt_q2",
+   "en": "My child plays abroad. Can they be called up?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "nt_a2",
+   "en": "Yes. Let us know their club, league and birth year via the contact form.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "nt_q3",
+   "en": "Is there a U20 Women team?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "nt_a3",
+   "en": "No. After U18 Women, players move on to senior women’s hockey and the senior women’s national team.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "gk_title",
+   "en": "Goalies",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "gk_link",
+   "en": "Go to Goalie Development",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "gk_q1",
+   "en": "Does my child need to be in the Talent Pool for goalie training?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "gk_a1",
+   "en": "No. Goalie Development is open to every young goalie in Belgium, from any club.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "gk_q2",
+   "en": "How do goalies sign up?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "gk_a2",
+   "en": "Through the RBIHF shop on rbihf.be: choose Goalie Development for practices or a camp. Practice dates follow by email.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "pr_title",
+   "en": "Practical",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "pr_link",
+   "en": "Practical information",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "pr_q1",
+   "en": "What should my child bring?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "pr_a1",
+   "en": "Full hockey gear, a water bottle, training clothes and shoes for off-ice, and a snack. Goalies bring their full goalie gear.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "pr_q2",
+   "en": "How much does it cost?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "pr_a2",
+   "en": "Costs are not on the website. Any contribution is explained in the invitation email, before you confirm.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "pr_q3",
+   "en": "What if my child can’t come?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "pr_a3",
+   "en": "Reply to the invitation email as soon as possible. Missing a day is no problem when there is a reason.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "pr_q4",
+   "en": "Are there photos of my child online?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "pr_a4",
+   "en": "We use action photos on the website without names in captions. Consent is covered by the RBIHF registration.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "cl_title",
+   "en": "For club coaches",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "cl_link",
+   "en": "For club coaches",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "cl_q1",
+   "en": "How do I put a player forward?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "cl_a1",
+   "en": "Send the player’s name, birth year and position to the Talent Pool Manager before the selection day, or to the national teams before a test day.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "cl_q2",
+   "en": "Can I join a Talent Pool day or goalie practice?",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "cl_a2",
+   "en": "Yes. Club coaches are welcome to watch and, for goalie practices, to join on the ice.",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "q_count1",
+   "en": "{n} question",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "q_countN",
+   "en": "{n} questions",
+   "group": "Questions and answers"
+  },
+  {
+   "key": "q_allN",
+   "en": "All {n} questions",
+   "group": "Questions and answers"
   }
  ]
 }

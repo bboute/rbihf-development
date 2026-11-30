@@ -420,6 +420,46 @@
    "key": "t084",
    "en": "They stay in the game. Every season there is a new selection day, and players grow at different speeds.",
    "section": 7
+  },
+  {
+   "key": "cal_title",
+   "en": "Talent Pool calendar",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_sub",
+   "en": "Subscribe",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_note",
+   "en": "Invitations and practical details are sent to selected players by email.",
+   "group": "Calendar block"
+  },
+  {
+   "key": "flt_all",
+   "en": "All",
+   "group": "Calendar block"
+  },
+  {
+   "key": "flt_u14",
+   "en": "U14",
+   "group": "Calendar block"
+  },
+  {
+   "key": "flt_u15",
+   "en": "U15",
+   "group": "Calendar block"
+  },
+  {
+   "key": "flt_u16",
+   "en": "U16",
+   "group": "Calendar block"
+  },
+  {
+   "key": "flt_girlsu1416",
+   "en": "Girls U14–16",
+   "group": "Calendar block"
   }
  ]
 }

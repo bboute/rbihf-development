@@ -635,6 +635,31 @@
    "key": "t127",
    "en": "Keep developing in the club. Clubs can send their best players to the two national team test days every season.",
    "section": 8
+  },
+  {
+   "key": "cal_title",
+   "en": "U16 calendar",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_sub",
+   "en": "Subscribe to U16",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_note",
+   "en": "Invitations and practical details are sent to selected players by email.",
+   "group": "Calendar block"
+  },
+  {
+   "key": "next_tba",
+   "en": "To be announced",
+   "group": "Calendar block"
+  },
+  {
+   "key": "next_soon",
+   "en": "New dates follow soon",
+   "group": "Calendar block"
   }
  ]
 }

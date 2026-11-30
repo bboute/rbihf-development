@@ -1,0 +1,425 @@
+{
+ "page": "ui",
+ "entries": [
+  {
+   "key": "nav_talentPool",
+   "en": "Talent Pool",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_nationalTeams",
+   "en": "National Teams",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_goalies",
+   "en": "Goalies",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_calendar",
+   "en": "Calendar",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_news",
+   "en": "News",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_clubCoaches",
+   "en": "For club coaches",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_pathway",
+   "en": "The pathway",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_faq",
+   "en": "FAQ",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_contact",
+   "en": "Contact",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_partOf",
+   "en": "Part of the Royal Belgian Ice Hockey Federation ↗",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_search",
+   "en": "Search",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_searchSite",
+   "en": "Search the site",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_home",
+   "en": "Home",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_openMenu",
+   "en": "Open menu",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_closeMenu",
+   "en": "Close menu",
+   "group": "Navigation"
+  },
+  {
+   "key": "nav_language",
+   "en": "Language",
+   "group": "Navigation"
+  },
+  {
+   "key": "brand_line1",
+   "en": "Development Center",
+   "group": "Navigation"
+  },
+  {
+   "key": "brand_line2",
+   "en": "of Excellence",
+   "group": "Navigation"
+  },
+  {
+   "key": "f_all",
+   "en": "All",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_talentPool",
+   "en": "Talent Pool",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_nationalTeams",
+   "en": "National Teams",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_goalies",
+   "en": "Goalies",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_goalieDevelopment",
+   "en": "Goalie Development",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_clubCoaches",
+   "en": "Club coaches",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_girls",
+   "en": "Girls U14–16",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_u18m",
+   "en": "U18 Men",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_u18w",
+   "en": "U18 Women",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_u20",
+   "en": "U20 Men",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_category",
+   "en": "Category",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_team",
+   "en": "Team",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_allPrograms",
+   "en": "All programs",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "cal_subscribe",
+   "en": "Subscribe",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_fullCalendar",
+   "en": "Full calendar",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_none",
+   "en": "No dates published yet. New dates appear here as soon as they are confirmed.",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_noneHome",
+   "en": "No upcoming dates yet. New dates appear here as soon as they are published.",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_done",
+   "en": "Done",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_fullDay",
+   "en": "Full day",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_days",
+   "en": "{n} days",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_vs",
+   "en": "vs {team}",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_tbc",
+   "en": "To be confirmed",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_comingUp",
+   "en": "events coming up",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_comingUpOne",
+   "en": "event coming up",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_showPast",
+   "en": "Show past events",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_clear",
+   "en": "Clear filters",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_openAll",
+   "en": "Open all months",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_closeAll",
+   "en": "Close all",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_event",
+   "en": "event",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_events",
+   "en": "events",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_noMatch",
+   "en": "No events match these filters yet.",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_note",
+   "en": "Invitations and practical details are sent to selected players by email. Dates can still change; subscribed calendars update automatically.",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_addTitle",
+   "en": "Add this selection to your calendar",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_youSubscribe",
+   "en": "You subscribe to:",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_autoUpdate",
+   "en": "New and changed dates appear automatically.",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_google",
+   "en": "Google Calendar",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_apple",
+   "en": "Apple Calendar",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_outlook",
+   "en": "Outlook",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_copy",
+   "en": "Copy link (.ics)",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_copied",
+   "en": "Link copied",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_tba",
+   "en": "To be announced",
+   "group": "Calendar"
+  },
+  {
+   "key": "cal_datesSoon",
+   "en": "New dates follow soon",
+   "group": "Calendar"
+  },
+  {
+   "key": "news_title",
+   "en": "News",
+   "group": "News"
+  },
+  {
+   "key": "news_intro",
+   "en": "Updates from the Talent Pool, the youth national teams and Goalie Development.",
+   "group": "News"
+  },
+  {
+   "key": "news_featured",
+   "en": "Featured",
+   "group": "News"
+  },
+  {
+   "key": "news_readStory",
+   "en": "Read the story",
+   "group": "News"
+  },
+  {
+   "key": "news_none",
+   "en": "No news in this category yet.",
+   "group": "News"
+  },
+  {
+   "key": "news_all",
+   "en": "All news",
+   "group": "News"
+  },
+  {
+   "key": "news_more",
+   "en": "More news",
+   "group": "News"
+  },
+  {
+   "key": "news_share",
+   "en": "Share",
+   "group": "News"
+  },
+  {
+   "key": "news_minRead",
+   "en": "{n} min read",
+   "group": "News"
+  },
+  {
+   "key": "news_default",
+   "en": "News",
+   "group": "News"
+  },
+  {
+   "key": "s_placeholder",
+   "en": "Search Talent Pool, national teams, dates, FAQ…",
+   "group": "Search"
+  },
+  {
+   "key": "s_clear",
+   "en": "Clear",
+   "group": "Search"
+  },
+  {
+   "key": "s_hint",
+   "en": "Type a word, a category (U15) or an event (test day).",
+   "group": "Search"
+  },
+  {
+   "key": "s_searching",
+   "en": "Searching…",
+   "group": "Search"
+  },
+  {
+   "key": "s_unavailable",
+   "en": "Search is not available on this version of the site yet.",
+   "group": "Search"
+  },
+  {
+   "key": "s_nothing",
+   "en": "Nothing found for “{q}”. Try another word, or",
+   "group": "Search"
+  },
+  {
+   "key": "s_browseFaq",
+   "en": "browse the FAQ",
+   "group": "Search"
+  },
+  {
+   "key": "s_badgePage",
+   "en": "Page",
+   "group": "Search"
+  },
+  {
+   "key": "s_badgeDates",
+   "en": "Dates",
+   "group": "Search"
+  },
+  {
+   "key": "s_badgeNews",
+   "en": "News",
+   "group": "Search"
+  },
+  {
+   "key": "s_badgeFaq",
+   "en": "FAQ",
+   "group": "Search"
+  },
+  {
+   "key": "f_u14",
+   "en": "U14",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_u15",
+   "en": "U15",
+   "group": "Filters & labels"
+  },
+  {
+   "key": "f_u16",
+   "en": "U16",
+   "group": "Filters & labels"
+  }
+ ]
+}

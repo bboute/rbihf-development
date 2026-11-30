@@ -35,7 +35,7 @@ export function PathwayPage({ c }: { c: Copy }): JSX.Element {
 </div>
 </div>
 </section>
-<BirthYearFinder />
+<BirthYearFinder c={c} />
 <section aria-labelledby="stages" style={{ padding: "0 40px" }}>
 <div className="dce-reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "128px 36px 0", boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: "40px 64px", alignItems: "flex-start" }}>
 <div style={{ flex: "1 1 320px", maxWidth: "400px", position: "sticky", top: "32px", display: "flex", flexDirection: "column", gap: "20px" }}>

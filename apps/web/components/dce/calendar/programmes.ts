@@ -1,16 +1,16 @@
 export type ProgrammeId = "all" | "tp" | "nt" | "gk"
 
-export const PROGRAMMES: Array<{ id: ProgrammeId; label: string; slugs?: string[]; groups: Array<{ slug: string; label: string }> }> = [
-  { id: "all", label: "All", groups: [] },
+export const PROGRAMMES: Array<{ id: ProgrammeId; key: string; slugs?: string[]; groups: Array<{ slug: string; key: string }> }> = [
+  { id: "all", key: "f_all", groups: [] },
   {
-    id: "tp", label: "Talent Pool", slugs: ["u14", "u15", "u16", "girls"],
-    groups: [ { slug: "u14", label: "U14" }, { slug: "u15", label: "U15" }, { slug: "u16", label: "U16" }, { slug: "girls", label: "Girls U14–16" } ],
+    id: "tp", key: "f_talentPool", slugs: ["u14", "u15", "u16", "girls"],
+    groups: [ { slug: "u14", key: "f_u14" }, { slug: "u15", key: "f_u15" }, { slug: "u16", key: "f_u16" }, { slug: "girls", key: "f_girls" } ],
   },
   {
-    id: "nt", label: "National Teams", slugs: ["u18", "u18m", "u18w", "u20"],
-    groups: [ { slug: "u18m", label: "U18 Men" }, { slug: "u18w", label: "U18 Women" }, { slug: "u20", label: "U20 Men" } ],
+    id: "nt", key: "f_nationalTeams", slugs: ["u18", "u18m", "u18w", "u20"],
+    groups: [ { slug: "u18m", key: "f_u18m" }, { slug: "u18w", key: "f_u18w" }, { slug: "u20", key: "f_u20" } ],
   },
-  { id: "gk", label: "Goalies", slugs: ["goalies", "goalie", "goalie-development"], groups: [] },
+  { id: "gk", key: "f_goalies", slugs: ["goalies", "goalie", "goalie-development"], groups: [] },
 ]
 
 /** Category slugs that belong to a programme, or a single group inside it. */

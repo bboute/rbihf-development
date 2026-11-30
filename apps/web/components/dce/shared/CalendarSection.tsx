@@ -4,6 +4,9 @@ import type { CSSProperties, JSX } from "react"
 import Link from "@/components/dce/LocaleLink"
 import { useMemo, useState } from "react"
 import type { CalendarEntry } from "@/lib/calendar"
+import type { Copy } from "@/lib/copy"
+import { fmt } from "@/lib/copy/format"
+import { useUi } from "@/components/dce/UiProvider"
 
 const HEAD = "var(--font-heading), 'Inter Tight', sans-serif"
 const BRAND = "#C8102E"
@@ -32,26 +35,26 @@ const tabStyle = (selected: boolean): CSSProperties => ({
 
 const TZ = "Europe/Brussels"
 
-export function dateParts(iso: string) {
+export function dateParts(iso: string, loc = "en-BE") {
   const d = new Date(iso)
   return {
-    day: d.toLocaleDateString("en-BE", { day: "2-digit", timeZone: TZ }),
-    mon: d.toLocaleDateString("en-BE", { month: "short", timeZone: TZ }),
-    dow: d.toLocaleDateString("en-BE", { weekday: "short", timeZone: TZ }),
-    long: d.toLocaleDateString("en-BE", { weekday: "long", day: "numeric", month: "long", timeZone: TZ }),
-    time: d.toLocaleTimeString("en-BE", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ }),
+    day: d.toLocaleDateString(loc, { day: "2-digit", timeZone: TZ }),
+    mon: d.toLocaleDateString(loc, { month: "short", timeZone: TZ }),
+    dow: d.toLocaleDateString(loc, { weekday: "short", timeZone: TZ }),
+    long: d.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", timeZone: TZ }),
+    time: d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ }),
   }
 }
 
-export function entryDetail(entry: CalendarEntry): string {
+export function entryDetail(entry: CalendarEntry, ui: Copy = {}, loc = "en-BE"): string {
   if (entry.endDate) {
     const days =
       Math.round((new Date(entry.endDate).getTime() - new Date(entry.eventDate).getTime()) / 86400000) + 1
-    if (days > 1) return `${days} days`
+    if (days > 1) return fmt(ui.cal_days ?? "{n} days", { n: days })
   }
-  const { time } = dateParts(entry.eventDate)
-  if (time !== "00:00") return entry.endDate ? `${time} – ${dateParts(entry.endDate).time}` : time
-  return entry.opponent ? `vs ${entry.opponent}` : "Full day"
+  const { time } = dateParts(entry.eventDate, loc)
+  if (time !== "00:00") return entry.endDate ? `${time} – ${dateParts(entry.endDate, loc).time}` : time
+  return entry.opponent ? fmt(ui.cal_vs ?? "vs {team}", { team: entry.opponent }) : ui.cal_fullDay ?? "Full day"
 }
 
 const isPast = (e: CalendarEntry, now: number) => new Date(e.endDate ?? e.eventDate).getTime() < now
@@ -59,7 +62,7 @@ const isPast = (e: CalendarEntry, now: number) => new Date(e.endDate ?? e.eventD
 export function CalendarSection({
   id,
   title,
-  subscribeLabel = "Subscribe",
+  subscribeLabel,
   filters,
   entries,
   note,
@@ -68,7 +71,7 @@ export function CalendarSection({
   style,
 }: {
   id?: string
-  title: string
+  title?: string
   subscribeLabel?: string
   filters?: CalendarFilter[]
   entries: CalendarEntry[]
@@ -77,6 +80,7 @@ export function CalendarSection({
   showLastPast?: boolean
   style?: CSSProperties
 }): JSX.Element {
+  const { ui, dateLocale } = useUi()
   const [filter, setFilter] = useState(filters?.[0]?.id ?? "all")
 
   const rows = useMemo(() => {
@@ -103,7 +107,7 @@ export function CalendarSection({
           </h2>
           <Link href="/calendar#subscribe" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 600, textDecoration: "none" }}>
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="#16181C" strokeWidth="1.6" /></svg>
-            {subscribeLabel}
+            {subscribeLabel ?? ui.cal_subscribe}
           </Link>
         </div>
 
@@ -122,11 +126,11 @@ export function CalendarSection({
         <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
           {rows.length === 0 ? (
             <li style={{ padding: "26px 0", borderBottom: "1px solid #D8DADE", fontSize: 15, color: "#5A606B" }}>
-              No dates published yet. New dates appear here as soon as they are confirmed.
+              {ui.cal_none}
             </li>
           ) : null}
           {rows.map((entry) => {
-            const p = dateParts(entry.eventDate)
+            const p = dateParts(entry.eventDate, dateLocale)
             const past = isPast(entry, now)
             return (
               <li key={entry._id} style={{ borderBottom: "1px solid #D8DADE" }}>
@@ -144,9 +148,9 @@ export function CalendarSection({
                   <span style={{ flex: "1 1 280px", display: "flex", flexDirection: "column", gap: 4 }}>
                     <span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 22, letterSpacing: "-0.015em" }}>
                       {entry.title}
-                      {past ? <span style={{ marginLeft: 10, fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" }}>Done</span> : null}
+                      {past ? <span style={{ marginLeft: 10, fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" }}>{ui.cal_done}</span> : null}
                     </span>
-                    <span style={{ fontSize: 14, color: past ? "#8C919A" : "#5A606B" }}>{entryDetail(entry)}</span>
+                    <span style={{ fontSize: 14, color: past ? "#8C919A" : "#5A606B" }}>{entryDetail(entry, ui, dateLocale)}</span>
                   </span>
                   <span style={{ width: 200, fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: past ? "#8C919A" : "#3E434B" }}>
                     {entry.categories.map((c) => c.title).join(" · ")}

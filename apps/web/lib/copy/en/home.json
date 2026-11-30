@@ -165,6 +165,116 @@
    "key": "f009",
    "en": "Read our philosophy",
    "section": 1
+  },
+  {
+   "key": "s001",
+   "en": "From your club to the national team, step by step.",
+   "section": 1
+  },
+  {
+   "key": "s002",
+   "en": "See the full pathway",
+   "section": 1
+  },
+  {
+   "key": "ps_boys",
+   "en": "Boys",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_girls",
+   "en": "Girls",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_k_club",
+   "en": "Start",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_k_sel",
+   "en": "Every season",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_k_tp",
+   "en": "Talent Pool",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_k_nt",
+   "en": "National team",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_club_name",
+   "en": "Your club",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_club_text",
+   "en": "Play, train and develop in your own club. This is where every player starts.",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_sel_name",
+   "en": "Selection day",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_sel_text",
+   "en": "Clubs send players, federation scouts call them up. 3 vs 3 on the ice plus physical testing.",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_tp_name",
+   "en": "Talent Pool",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_tp_text",
+   "en": "U14, U15 and U16. Talent Pool days, camps and the goalie track, next to club hockey.",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_u18m_name",
+   "en": "U18 Men",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_u18m_text",
+   "en": "The first national team. Training camps and the IIHF U18 World Championship.",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_u20_name",
+   "en": "U20 Men",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_u20_text",
+   "en": "The last youth step: the IIHF U20 World Championship, the bridge to senior hockey.",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_tpg_name",
+   "en": "Talent Pool Girls",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_tpg_text",
+   "en": "One combined Talent Pool for girls U14 to U16, with its own days and camps.",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_u18w_name",
+   "en": "U18 Women",
+   "group": "Pathway steps"
+  },
+  {
+   "key": "ps_u18w_text",
+   "en": "The national team for girls: training camps and the IIHF U18 Women's World Championship.",
+   "group": "Pathway steps"
   }
  ]
 }

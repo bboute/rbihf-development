@@ -350,6 +350,41 @@
    "key": "t070",
    "en": "Yes. Parents are welcome. Tickets and live stream links are shared with families before the tournament.",
    "section": 5
+  },
+  {
+   "key": "cal_title",
+   "en": "National teams calendar",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_sub",
+   "en": "Subscribe",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_note",
+   "en": "Camps are for invited players. Tournament dates are set by the IIHF; invitations and details go to players by email.",
+   "group": "Calendar block"
+  },
+  {
+   "key": "flt_all",
+   "en": "All",
+   "group": "Calendar block"
+  },
+  {
+   "key": "flt_u18men",
+   "en": "U18 Men",
+   "group": "Calendar block"
+  },
+  {
+   "key": "flt_u18women",
+   "en": "U18 Women",
+   "group": "Calendar block"
+  },
+  {
+   "key": "flt_u20men",
+   "en": "U20 Men",
+   "group": "Calendar block"
   }
  ]
 }

@@ -155,7 +155,7 @@ export function GoaliePage({
 </div>
 
 </section>
-<CalendarSection id="goalie-calendar" title={'Goalie calendar'} subscribeLabel={'Subscribe'} entries={entries} note={'Practices are open to every goalie in the age group. Camp places are limited; details follow by email after you sign up.'} />
+<CalendarSection id="goalie-calendar" title={c.cal_title} subscribeLabel={c.cal_sub} entries={entries} note={c.cal_note} />
 <section id="coaches" style={{ padding: "0 40px" }}>
 <div className="dce-reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "144px 0 0", boxSizing: "border-box" }}>
 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: "16px 32px", margin: "0 36px 44px" }}>

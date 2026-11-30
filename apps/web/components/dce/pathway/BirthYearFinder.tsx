@@ -3,6 +3,8 @@
 import type { CSSProperties, JSX } from "react"
 import Link from "@/components/dce/LocaleLink"
 import { useMemo, useState } from "react"
+import type { Copy } from "@/lib/copy"
+import { fmt } from "@/lib/copy/format"
 
 const HEAD = "var(--font-heading), 'Inter Tight', sans-serif"
 const R = "#C8102E"
@@ -15,21 +17,21 @@ function currentSeason(now = new Date()): number {
   return now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1
 }
 
-function category(age: number, girls: boolean): Cat {
-  if (age <= 13) return { name: "Club", kind: "Your club", look: "club", href: "/talent-pool#selection" }
+function category(age: number, girls: boolean, c: Copy): Cat {
+  if (age <= 13) return { name: c.bf_club ?? "", kind: c.bf_kindClub ?? "", look: "club", href: "/talent-pool#selection" }
   if (age <= 16)
     return girls
-      ? { name: "Girls U14–16", kind: "Talent Pool", look: "tp", href: "/talentpools/girls" }
-      : { name: `U${age}`, kind: "Talent Pool", look: "tp", href: `/talentpools/u${age}` }
+      ? { name: c.bf_girlsTp ?? "", kind: c.bf_kindTp ?? "", look: "tp", href: "/talentpools/girls" }
+      : { name: `U${age}`, kind: c.bf_kindTp ?? "", look: "tp", href: `/talentpools/u${age}` }
   if (age <= 18)
     return {
-      name: girls ? "U18 Women" : "U18 Men",
-      kind: "National team",
+      name: (girls ? c.bf_u18w : c.bf_u18m) ?? "",
+      kind: c.bf_kindNt ?? "",
       look: "nt",
       href: girls ? "/national-teams/u18w" : "/national-teams/u18m",
     }
-  if (age <= 20 && !girls) return { name: "U20 Men", kind: "National team", look: "nt", href: "/national-teams/u20" }
-  return { name: "Senior", kind: "Club & senior hockey", look: "senior", href: "https://www.rbihf.be" }
+  if (age <= 20 && !girls) return { name: c.bf_u20 ?? "", kind: c.bf_kindNt ?? "", look: "nt", href: "/national-teams/u20" }
+  return { name: c.bf_senior ?? "", kind: c.bf_kindSenior ?? "", look: "senior", href: "https://www.rbihf.be" }
 }
 
 const LOOKS: Record<Look, CSSProperties> = {
@@ -67,7 +69,7 @@ const chip = (on: boolean): CSSProperties => ({
   color: on ? "#FFFFFF" : "#16181C",
 })
 
-export function BirthYearFinder(): JSX.Element {
+export function BirthYearFinder({ c }: { c: Copy }): JSX.Element {
   const season = currentSeason()
   const years = useMemo(() => Array.from({ length: 9 }, (_, i) => season - 19 + i), [season])
   const [route, setRoute] = useState<"boys" | "girls">("boys")
@@ -76,33 +78,33 @@ export function BirthYearFinder(): JSX.Element {
 
   const road = Array.from({ length: 6 }, (_, i) => {
     const s = season + i
-    const c = category(s - year + 1, girls)
-    return { season: `${s}–${String(s + 1).slice(2)}`, cat: c, now: i === 0 }
+    const cat = category(s - year + 1, girls, c)
+    return { season: `${s}–${String(s + 1).slice(2)}`, cat, now: i === 0 }
   })
-  const cur = category(season - year + 1, girls)
+  const cur = category(season - year + 1, girls, c)
   const copy: Record<Look, [string, string, string, string]> = {
     club: [
-      "This season you play in your club.",
-      "The Talent Pool starts at U14. Keep developing: clubs put players forward for the selection day.",
-      "How players get in",
+      c.bf_clubLead ?? "",
+      c.bf_clubBody ?? "",
+      c.bf_clubLink ?? "",
       "/talent-pool#selection",
     ],
     tp: [
-      `This season you are ${cur.name}.`,
-      "If you are in the Talent Pool, you train with us on Talent Pool days and camps, next to club hockey.",
-      `Go to ${cur.name}`,
+      fmt(c.bf_tpLead, { name: cur.name }),
+      c.bf_tpBody ?? "",
+      fmt(c.bf_goTo, { name: cur.name }),
       cur.href,
     ],
     nt: [
-      `This season you are ${cur.name} age.`,
-      "Players are called up for national team camps and the IIHF World Championship.",
-      `Go to ${cur.name}`,
+      fmt(c.bf_ntLead, { name: cur.name }),
+      c.bf_ntBody ?? "",
+      fmt(c.bf_goTo, { name: cur.name }),
       cur.href,
     ],
     senior: [
-      "You have finished the youth pathway.",
-      "The next step is senior hockey, in your club and with the senior national team.",
-      "Senior national teams on rbihf.be",
+      c.bf_seniorLead ?? "",
+      c.bf_seniorBody ?? "",
+      c.bf_seniorLink ?? "",
       "https://www.rbihf.be",
     ],
   }
@@ -114,15 +116,15 @@ export function BirthYearFinder(): JSX.Element {
       <div className="dce-panel-in" style={{ maxWidth: 1280, margin: "0 auto", background: "#FFFFFF", boxShadow: "0 24px 48px rgba(18,19,22,0.10)", padding: "48px 36px 44px", boxSizing: "border-box" }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: "20px 48px", marginBottom: 28 }}>
           <div style={{ flex: "1 1 420px", display: "flex", flexDirection: "column", gap: 8 }}>
-            <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: R }}>Find your place</span>
+            <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: R }}>{c.b001}</span>
             <h2 id="finder" style={{ margin: 0, fontFamily: HEAD, fontWeight: 600, fontSize: 36, letterSpacing: "-0.03em", lineHeight: 1.05 }}>
-              When were you born?
+              {c.b002}
             </h2>
           </div>
           <div role="tablist" aria-label="Pathway" style={{ display: "flex", gap: 28, borderBottom: "1px solid #D8DADE" }}>
             {(["boys", "girls"] as const).map((id) => (
               <button key={id} type="button" role="tab" aria-selected={route === id} onClick={() => setRoute(id)} style={tab(route === id)}>
-                {id === "boys" ? "Boys" : "Girls"}
+                {id === "boys" ? c.bf_boys : c.bf_girls}
               </button>
             ))}
           </div>
@@ -156,7 +158,7 @@ export function BirthYearFinder(): JSX.Element {
               <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: "0.04em", opacity: 0.8 }}>{r.season}</span>
               <span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 30, letterSpacing: "-0.03em", lineHeight: 1 }}>{r.cat.name}</span>
               <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", opacity: 0.85 }}>
-                {r.now ? `This season · ${r.cat.kind}` : r.cat.kind}
+                {r.now ? `${c.bf_thisSeason} · ${r.cat.kind}` : r.cat.kind}
               </span>
             </li>
           ))}

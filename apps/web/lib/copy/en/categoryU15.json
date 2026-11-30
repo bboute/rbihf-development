@@ -590,6 +590,31 @@
    "key": "t118",
    "en": "Players move on to U16, the last Talent Pool year, and from there to the U18 Men national team program.",
    "section": 8
+  },
+  {
+   "key": "cal_title",
+   "en": "U15 calendar",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_sub",
+   "en": "Subscribe to U15",
+   "group": "Calendar block"
+  },
+  {
+   "key": "cal_note",
+   "en": "Invitations and practical details are sent to selected players by email.",
+   "group": "Calendar block"
+  },
+  {
+   "key": "next_tba",
+   "en": "To be announced",
+   "group": "Calendar block"
+  },
+  {
+   "key": "next_soon",
+   "en": "New dates follow soon",
+   "group": "Calendar block"
   }
  ]
 }

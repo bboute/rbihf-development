@@ -435,6 +435,136 @@
    "key": "t087",
    "en": "Goalie Development",
    "section": 4
+  },
+  {
+   "key": "b001",
+   "en": "Find your place",
+   "section": 1
+  },
+  {
+   "key": "b002",
+   "en": "When were you born?",
+   "section": 1
+  },
+  {
+   "key": "bf_boys",
+   "en": "Boys",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_girls",
+   "en": "Girls",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_club",
+   "en": "Club",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_kindClub",
+   "en": "Your club",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_girlsTp",
+   "en": "Girls U14–16",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_kindTp",
+   "en": "Talent Pool",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_u18m",
+   "en": "U18 Men",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_u18w",
+   "en": "U18 Women",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_u20",
+   "en": "U20 Men",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_kindNt",
+   "en": "National team",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_senior",
+   "en": "Senior",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_kindSenior",
+   "en": "Club & senior hockey",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_thisSeason",
+   "en": "This season",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_clubLead",
+   "en": "This season you play in your club.",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_clubBody",
+   "en": "The Talent Pool starts at U14. Keep developing: clubs put players forward for the selection day.",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_clubLink",
+   "en": "How players get in",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_tpLead",
+   "en": "This season you are {name}.",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_tpBody",
+   "en": "If you are in the Talent Pool, you train with us on Talent Pool days and camps, next to club hockey.",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_goTo",
+   "en": "Go to {name}",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_ntLead",
+   "en": "This season you are {name} age.",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_ntBody",
+   "en": "Players are called up for national team camps and the IIHF World Championship.",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_seniorLead",
+   "en": "You have finished the youth pathway.",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_seniorBody",
+   "en": "The next step is senior hockey, in your club and with the senior national team.",
+   "group": "Birth-year finder"
+  },
+  {
+   "key": "bf_seniorLink",
+   "en": "Senior national teams on rbihf.be",
+   "group": "Birth-year finder"
   }
  ]
 }

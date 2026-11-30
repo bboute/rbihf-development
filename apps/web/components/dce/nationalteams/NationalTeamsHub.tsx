@@ -129,7 +129,7 @@ export function NationalTeamsHub({
 </section>
 
 
-<CalendarSection id="nt-calendar" title={'National teams calendar'} subscribeLabel={'Subscribe'} entries={entries} filters={[{ id: "all", label: "All" }, { id: "u18m", label: "U18 Men", slugs: ["u18m", "u18"] }, { id: "u18w", label: "U18 Women", slugs: ["u18w", "u18"] }, { id: "u20", label: "U20 Men", slugs: ["u20"] }]} note={'Camps are for invited players. Tournament dates are set by the IIHF; invitations and details go to players by email.'} />
+<CalendarSection id="nt-calendar" title={c.cal_title} subscribeLabel={c.cal_sub} entries={entries} filters={[{ id: "all", label: c.flt_all ?? "" }, { id: "u18m", label: c.flt_u18men ?? "", slugs: ["u18m", "u18"] }, { id: "u18w", label: c.flt_u18women ?? "", slugs: ["u18w", "u18"] }, { id: "u20", label: c.flt_u20men ?? "", slugs: ["u20"] }]} note={c.cal_note} />
 <section id="parents" style={{ position: "relative", overflow: "hidden", background: "#16181C", color: "#FFFFFF", padding: "0 40px" }}>
 <svg aria-hidden="true" width="100%" height="100%" style={{ position: "absolute", inset: "0" }}>
 <defs>

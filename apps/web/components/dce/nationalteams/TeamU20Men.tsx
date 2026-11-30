@@ -53,8 +53,8 @@ export function TeamU20Men({
 <div className="dce-panel-in" style={{ maxWidth: "1280px", margin: "0 auto", background: "#FFFFFF", boxShadow: "0 24px 48px rgba(18,19,22,0.10)", display: "flex", flexWrap: "wrap" }}>
 <div style={{ flex: "1 1 300px", padding: "32px 36px", borderRight: "1px solid #E5E6E9", display: "flex", flexDirection: "column", gap: "6px", boxSizing: "border-box" }}>
 <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#C8102E" }}>{c.t010}</span>
-<span style={{ fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "26px", letterSpacing: "-0.02em", lineHeight: "1.1", marginTop: "4px" }}>{next?.date ?? "To be announced"}</span>
-<span style={{ fontSize: "16px", fontWeight: 600 }}>{next ? next.line : "New dates follow soon"}</span>
+<span style={{ fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "26px", letterSpacing: "-0.02em", lineHeight: "1.1", marginTop: "4px" }}>{next?.date ?? c.next_tba}</span>
+<span style={{ fontSize: "16px", fontWeight: 600 }}>{next ? next.line : c.next_soon}</span>
 <span style={{ fontSize: "15px", color: "#5A606B" }}>{next?.venue ?? ""}</span>
 <a href="#team-calendar" style={{ marginTop: "auto", paddingTop: "10px", display: "flex", alignItems: "center", gap: "8px", fontSize: "15px", fontWeight: 600, color: "#C8102E", textDecoration: "none" }}>{c.t011}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="#C8102E" strokeWidth="1.6" /></svg></a>
 </div>
@@ -166,7 +166,7 @@ export function TeamU20Men({
 </section>
 
 
-<CalendarSection id="team-calendar" title={'U20 Men calendar'} subscribeLabel={'Subscribe to U20 Men'} entries={entries} note={'Invitations and practical details are sent to selected players by email.'} />
+<CalendarSection id="team-calendar" title={c.cal_title} subscribeLabel={c.cal_sub} entries={entries} note={c.cal_note} />
 <section style={{ padding: "0 40px" }}>
 <div className="dce-reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "128px 0 0", boxSizing: "border-box" }}>
 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: "16px 48px", margin: "0 36px 48px" }}>
