@@ -2,7 +2,11 @@ import type { CalendarEntry } from "@/lib/calendar"
 
 export interface NextEvent {
   date: string
+  /** Title plus clock times when it is a single day. */
   line: string
+  title: string
+  /** " · 09:00 – 12:00" for single-day events, otherwise "". */
+  when: string
   venue?: string
 }
 
@@ -33,5 +37,5 @@ export function nextEventFrom(entries: CalendarEntry[], loc = "en-BE", now = Dat
         : ` · ${time}`
     }
   }
-  return { date, line: `${next.title}${when}`, venue: next.venue || undefined }
+  return { date, line: `${next.title}${when}`, title: next.title, when, venue: next.venue || undefined }
 }

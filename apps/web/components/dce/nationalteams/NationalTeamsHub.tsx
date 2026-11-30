@@ -1,5 +1,6 @@
 import type { JSX } from "react"
 import type { Copy } from "@/lib/copy"
+import type { NextEvent } from "@/components/dce/shared/nextEvent"
 import { NO_EXTRAS, type PageExtras } from "@/lib/cms/extras"
 import { PhotoSlot } from "@/components/dce/shared/PhotoSlot"
 import Link from "@/components/dce/LocaleLink"
@@ -10,10 +11,12 @@ import { CalendarSection } from "@/components/dce/shared/CalendarSection"
    is placeholder copy to be replaced with real content. */
 export function NationalTeamsHub({
   entries,
+  next = null,
   c,
   x = NO_EXTRAS,
 }: {
   entries: CalendarEntry[]
+  next?: NextEvent | null
   c: Copy
   x?: PageExtras
 }): JSX.Element {
@@ -40,8 +43,8 @@ export function NationalTeamsHub({
 </div>
 <div style={{ flex: "1 1 300px", padding: "4px 36px", borderLeft: "1px solid rgba(255,255,255,0.25)", display: "flex", flexDirection: "column", gap: "8px", boxSizing: "border-box" }}>
 <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#C9CCD1" }}>{c.t005}</span>
-<span style={{ fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "32px", letterSpacing: "-0.025em", lineHeight: "1.05" }}>{c.t006}</span>
-<span style={{ fontSize: "15px", color: "#C9CCD1" }}>{c.t007}</span>
+<span style={{ fontFamily: "var(--font-heading), 'Inter Tight', sans-serif", fontWeight: 600, fontSize: "32px", letterSpacing: "-0.025em", lineHeight: "1.05" }}>{next ? next.title : c.t006}</span>
+<span style={{ fontSize: "15px", color: "#C9CCD1" }}>{next ? [next.date + next.when, next.venue].filter(Boolean).join(" · ") : c.t007}</span>
 </div>
 </div>
 </div>
