@@ -1,18 +1,34 @@
-import {defineField, defineType} from 'sanity'
+import {defineField, defineType, type SlugValidationContext} from 'sanity'
+
+/* News is translated per document: each article has one language, and the
+   document-internationalization plugin links an article to its translations.
+   The same slug may be used once per language. */
+async function isUniqueInLanguage(slug: string, context: SlugValidationContext) {
+  const {document, getClient} = context
+  const id = document?._id.replace(/^drafts\./, '')
+  if (!id) return true
+  const client = getClient({apiVersion: '2024-10-01'})
+  return client.fetch<boolean>(
+    `!defined(*[_type == "post" && !(_id in [$draft, $published]) && slug.current == $slug && language == $language][0]._id)`,
+    {draft: `drafts.${id}`, published: id, slug, language: (document as {language?: string}).language ?? null},
+  )
+}
 
 export const post = defineType({
   name: 'post',
   title: 'Post',
   type: 'document',
-  fieldsets: [
-    {name: 'nl', title: 'Nederlands', description: 'Leave empty to show the main text.', options: {collapsible: true, collapsed: true}},
-    {name: 'fr', title: 'Français', description: 'Leave empty to show the main text.', options: {collapsible: true, collapsed: true}},
-  ],
   fields: [
+    defineField({
+      name: 'language',
+      title: 'Language',
+      type: 'string',
+      readOnly: true,
+      hidden: true,
+    }),
     defineField({
       name: 'title',
       title: 'Title',
-      description: 'Main text (English). Dutch and French versions are at the bottom.',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
@@ -23,6 +39,7 @@ export const post = defineType({
       options: {
         source: 'title',
         maxLength: 96,
+        isUnique: isUniqueInLanguage,
       },
       validation: (Rule) => Rule.required(),
     }),
@@ -74,17 +91,17 @@ export const post = defineType({
       of: [{type: 'reference', to: {type: 'fundamentalCategory'}}],
       description: 'Associate this post with fundamental categories',
     }),
-    defineField({name: 'title_nl', title: 'Title', type: 'string', fieldset: 'nl'}),
-    defineField({name: 'excerpt_nl', title: 'Excerpt', type: 'text', rows: 3, fieldset: 'nl', validation: (Rule) => Rule.max(200)}),
-    defineField({name: 'content_nl', title: 'Content', type: 'array', of: [{type: 'block'}], fieldset: 'nl'}),
-    defineField({name: 'title_fr', title: 'Title', type: 'string', fieldset: 'fr'}),
-    defineField({name: 'excerpt_fr', title: 'Excerpt', type: 'text', rows: 3, fieldset: 'fr', validation: (Rule) => Rule.max(200)}),
-    defineField({name: 'content_fr', title: 'Content', type: 'array', of: [{type: 'block'}], fieldset: 'fr'}),
   ],
   preview: {
     select: {
       title: 'title',
+      language: 'language',
       media: 'mainImage',
     },
+    prepare: ({title, language, media}) => ({
+      title,
+      subtitle: language ? String(language).toUpperCase() : 'No language set',
+      media,
+    }),
   },
 })

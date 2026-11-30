@@ -175,23 +175,56 @@ export function getNationalTeamsPageContent() {
 }
 
 // GROQ query to get all posts
-/** Posts in the visitor's language: Dutch/French versions when written, else the main (English) text. */
-export async function getAllPosts(lang: string = "en") {
-  const query = `*[_type == "post"] | order(publishedAt desc) {
+/* News is translated per document (one article per language, linked by the
+   document-internationalization plugin). Articles without a language count as
+   English. */
+export interface PostSummary {
+  _id: string
+  title: string
+  slug: { current: string }
+  excerpt: string
+  publishedAt: string
+  language: string
+  categories?: Array<{ _id: string; title: string; slug: { current: string } } | null> | null
+  imageUrl?: string
+  /** Id shared by an article and its translations. */
+  group: string
+}
+type PostLang = PostSummary
+
+const POST_FIELDS = `
     _id,
-    "title": coalesce(select($lang == "nl" => title_nl, $lang == "fr" => title_fr), title),
+    title,
     slug,
-    "excerpt": coalesce(select($lang == "nl" => excerpt_nl, $lang == "fr" => excerpt_fr), excerpt),
+    excerpt,
     publishedAt,
+    "language": coalesce(language, "en"),
     categories[]->{
       _id,
       title,
       slug
     },
-    "imageUrl": mainImage.asset->url
-  }`
+    "imageUrl": mainImage.asset->url,
+    "group": coalesce(*[_type == "translation.metadata" && references(^._id)][0]._id, _id)`
 
-  return await sanityClient.fetch(query, { lang })
+const LANG_ORDER = ["nl", "fr", "en"]
+
+/** One version per article: the visitor's language when it exists, otherwise another. */
+function pickLanguage<T extends PostLang>(posts: T[], lang: string): T[] {
+  const rank = (l: string) => (l === lang ? 0 : 1 + LANG_ORDER.indexOf(l))
+  const best = new Map<string, T>()
+  for (const p of posts) {
+    const cur = best.get(p.group)
+    if (!cur || rank(p.language) < rank(cur.language)) best.set(p.group, p)
+  }
+  return [...best.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+}
+
+/** News for the visitor's language. */
+export async function getAllPosts(lang: string = "en"): Promise<PostSummary[]> {
+  const posts = await sanityClient.fetch<PostLang[]>(`*[_type == "post"] | order(publishedAt desc) {${POST_FIELDS}
+  }`)
+  return pickLanguage(posts ?? [], lang)
 }
 
 // GROQ query to get a page by slug
@@ -217,20 +250,27 @@ export async function getAllPages() {
   return await sanityClient.fetch(query)
 }
 
-// GROQ query to get a single post by slug
-export async function getPostBySlug(slug: string, lang: string = "en") {
-  const query = `*[_type == "post" && slug.current == $slug][0] {
-    _id,
-    "title": coalesce(select($lang == "nl" => title_nl, $lang == "fr" => title_fr), title),
-    slug,
-    "excerpt": coalesce(select($lang == "nl" => excerpt_nl, $lang == "fr" => excerpt_fr), excerpt),
-    publishedAt,
-    "body": coalesce(select($lang == "nl" => content_nl, $lang == "fr" => content_fr), content, body),
-    categories[]->{ _id, title, slug },
-    "imageUrl": mainImage.asset->url
-  }`
+export interface PostTranslation {
+  language: string
+  slug: string
+}
 
-  return await sanityClient.fetch(query, { slug, lang })
+/** The article with this slug, preferring the visitor's language, with links to its translations. */
+export async function getPostBySlug(
+  slug: string,
+  lang: string = "en",
+): Promise<(PostSummary & { body?: unknown; translations?: PostTranslation[] | null }) | null> {
+  const posts = await sanityClient.fetch<Array<PostLang & { body?: unknown; translations?: PostTranslation[] | null }>>(
+    `*[_type == "post" && slug.current == $slug] {${POST_FIELDS},
+    "body": coalesce(content, body),
+    "translations": *[_type == "translation.metadata" && references(^._id)][0].translations[].value->{
+      "language": coalesce(language, "en"),
+      "slug": slug.current
+    }
+  }`,
+    { slug },
+  )
+  return pickLanguage(posts ?? [], lang)[0] ?? null
 }
 
 // GROQ query to get guides filtered by user role

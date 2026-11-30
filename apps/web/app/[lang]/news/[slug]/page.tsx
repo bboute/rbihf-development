@@ -1,8 +1,8 @@
 import type { JSX } from "react"
 import type { Metadata } from "next"
 import Link from "@/components/dce/LocaleLink"
-import { notFound } from "next/navigation"
-import { getAllPosts, getPostBySlug } from "@/lib/sanityClient"
+import { notFound, redirect } from "next/navigation"
+import { getAllPosts, getPostBySlug, type PostTranslation } from "@/lib/sanityClient"
 import { ArticleBody } from "@/components/dce/news/ArticleBody"
 import { getCopy } from "@/lib/copy"
 import { fmt } from "@/lib/copy/format"
@@ -18,11 +18,11 @@ interface PageProps {
   params: Promise<{ slug: string; lang: string }>
 }
 
-type Post = NewsPost & { body?: unknown }
+type Post = NewsPost & { body?: unknown; language?: string; translations?: PostTranslation[] | null }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params
-  const post = (await getPostBySlug(slug)) as Post | null
+  const { slug, lang } = await params
+  const post = (await getPostBySlug(slug, lang)) as Post | null
   if (!post) return {}
   return { title: `${post.title} — Development Center of Excellence`, description: post.excerpt ?? undefined }
 }
@@ -39,6 +39,9 @@ export default async function NewsArticlePage({ params }: PageProps): Promise<JS
   const loc = DATE_LOCALE[lang]
   const [post, all, ui] = await Promise.all([getPostBySlug(slug, lang) as Promise<Post | null>, getAllPosts(lang) as Promise<NewsPost[]>, getCopy("ui", lang)])
   if (!post) notFound()
+  // Switching language keeps the slug; send the visitor to the translated article when there is one.
+  const translated = post.language !== lang ? post.translations?.find((t) => t.language === lang && t.slug) : undefined
+  if (translated && translated.slug !== slug) redirect(`/${lang}/news/${translated.slug}`)
 
   const more = all.filter((p) => p._id !== post._id).slice(0, 3)
   const label = categoryLabel(post, ui.news_default)

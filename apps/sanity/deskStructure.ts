@@ -2,6 +2,7 @@ import type {StructureBuilder, StructureResolver} from 'sanity/structure'
 import {pathwayPages} from '../../content/pathwayPages'
 import {pageCopyPages} from './schemaTypes/pageCopy'
 import {FAQ_TOPICS} from './schemaTypes/siteContent'
+import {LANGUAGES} from './schemaTypes/languages'
 
 const list = (S: StructureBuilder, type: string, title: string) =>
   S.listItem().title(title).schemaType(type).child(S.documentTypeList(type).title(title))
@@ -26,7 +27,29 @@ export const deskStructure: StructureResolver = (S) =>
               ),
             ),
         ),
-      list(S, 'post', 'News'),
+      S.listItem()
+        .title('News')
+        .schemaType('post')
+        .child(
+          S.list()
+            .title('News')
+            .items([
+              ...LANGUAGES.map((l) =>
+                S.listItem()
+                  .title(l.title)
+                  .schemaType('post')
+                  .child(
+                    S.documentTypeList('post')
+                      .title(`News · ${l.title}`)
+                      .filter('_type == "post" && language == $language')
+                      .params({language: l.id})
+                      .defaultOrdering([{field: 'publishedAt', direction: 'desc'}]),
+                  ),
+              ),
+              S.divider(),
+              list(S, 'post', 'All news'),
+            ]),
+        ),
       S.listItem()
         .title('Calendar')
         .child(
