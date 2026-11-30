@@ -1,6 +1,6 @@
 import type { JSX } from "react"
 import type { Metadata } from "next"
-import Link from "next/link"
+import Link from "@/components/dce/LocaleLink"
 import { getCalendarEntries } from "@/lib/sanityClient"
 import { CalendarBrowser } from "@/components/dce/calendar/CalendarBrowser"
 

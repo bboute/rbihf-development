@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/dce/LocaleLink"
 /** Site footer, ported 1:1 from the A+ Belgian red design. */
 export function SiteFooter() {
   return (

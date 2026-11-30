@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/dce/LocaleLink"
 import type { JSX } from "react"
 
 export function Philosophy(): JSX.Element {

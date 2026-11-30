@@ -1,6 +1,6 @@
 import type { JSX } from "react"
 import type { Metadata } from "next"
-import Link from "next/link"
+import Link from "@/components/dce/LocaleLink"
 import { ContactForm } from "@/components/dce/contact/ContactForm"
 
 export const metadata: Metadata = {

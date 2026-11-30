@@ -1,7 +1,7 @@
 "use client"
 
 import type { CSSProperties, JSX } from "react"
-import Link from "next/link"
+import Link from "@/components/dce/LocaleLink"
 import { useMemo, useState } from "react"
 import type { CalendarEntry } from "@/lib/calendar"
 

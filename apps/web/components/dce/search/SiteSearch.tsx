@@ -1,7 +1,7 @@
 "use client"
 
 import type { CSSProperties, JSX } from "react"
-import Link from "next/link"
+import Link from "@/components/dce/LocaleLink"
 import { useRouter } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 
@@ -23,7 +23,8 @@ const SECTIONS: Array<{ id: "all" | Section; label: string }> = [
 
 const BADGE: Record<Section, string> = { tp: "Page", nt: "Page", gk: "Page", cal: "Dates", news: "News", faq: "FAQ", page: "Page" }
 
-function sectionOf(url: string): Section {
+function sectionOf(raw: string): Section {
+  const url = raw.replace(/^\/(nl|fr|en)(?=\/|$)/, "") || "/"
   if (url.startsWith("/talent-pool") || url.startsWith("/talentpools")) return "tp"
   if (url.startsWith("/national-teams")) return "nt"
   if (url.startsWith("/goalies")) return "gk"

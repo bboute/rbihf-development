@@ -1,7 +1,7 @@
 "use client"
 
 import type { CSSProperties, JSX } from "react"
-import Link from "next/link"
+import Link from "@/components/dce/LocaleLink"
 import { useState } from "react"
 
 const HEAD = "var(--font-heading), 'Inter Tight', sans-serif"

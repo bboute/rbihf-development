@@ -1,6 +1,6 @@
 import type { JSX } from "react"
 import type { Metadata } from "next"
-import Link from "next/link"
+import Link from "@/components/dce/LocaleLink"
 import { notFound } from "next/navigation"
 import { getAllPosts, getPostBySlug } from "@/lib/sanityClient"
 import { ArticleBody } from "@/components/dce/news/ArticleBody"

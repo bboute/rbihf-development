@@ -1,5 +1,5 @@
 import type { JSX } from "react"
-import Link from "next/link"
+import Link from "@/components/dce/LocaleLink"
 import type { CalendarEntry } from "@/lib/calendar"
 import { CalendarSection } from "@/components/dce/shared/CalendarSection"
 import { Countdown } from "@/components/dce/shared/Countdown"

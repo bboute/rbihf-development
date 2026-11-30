@@ -1,5 +1,5 @@
 import type { JSX } from "react"
-import Link from "next/link"
+import Link from "@/components/dce/LocaleLink"
 
 const HEAD = "var(--font-heading), 'Inter Tight', sans-serif"
 

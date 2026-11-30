@@ -1,10 +1,11 @@
 "use client"
 
 import type { JSX } from "react"
-import Link from "next/link"
+import Link from "@/components/dce/LocaleLink"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { DceLogo } from "./DceLogo"
+import { LanguageSwitch } from "./LanguageSwitch"
 
 const HEAD = "var(--font-heading), 'Inter Tight', sans-serif"
 const R = "#C8102E"
@@ -33,6 +34,7 @@ const searchIcon = (
 /** Phone header and full-screen menu, from the mobile design. Shown below 900 px. */
 export function MobileHeader(): JSX.Element {
   const pathname = usePathname() ?? "/"
+  const bare = pathname.replace(/^\/(nl|fr|en)(?=\/|$)/, "") || "/"
   const [open, setOpen] = useState(false)
 
   useEffect(() => setOpen(false), [pathname])
@@ -73,7 +75,7 @@ export function MobileHeader(): JSX.Element {
           </Link>
           <nav aria-label="Main" style={{ display: "flex", flexDirection: "column", padding: "8px 20px" }}>
             {NAV.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
+              const active = bare === item.href || bare.startsWith(`${item.href}/`)
               return (
                 <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 0", borderBottom: "1px solid #2E3137", fontFamily: HEAD, fontWeight: 600, fontSize: 30, letterSpacing: "-0.025em", color: active ? R : "#FFFFFF", textDecoration: "none" }}>
                   {item.label}
@@ -91,9 +93,7 @@ export function MobileHeader(): JSX.Element {
           </div>
           <div style={{ marginTop: "auto", padding: 20, borderTop: "1px solid #2E3137", display: "flex", alignItems: "center", gap: 20, fontSize: 15 }}>
             <span style={{ color: "#8C919A" }}>Language</span>
-            <span>NL</span>
-            <span>FR</span>
-            <span style={{ fontWeight: 700, boxShadow: `inset 0 -2px 0 ${R}` }}>EN</span>
+            <LanguageSwitch variant="menu" />
             <a href="https://www.rbihf.be" target="_blank" rel="noreferrer" style={{ marginLeft: "auto", color: "#8C919A", fontSize: 13, textDecoration: "none" }}>
               rbihf.be ↗
             </a>

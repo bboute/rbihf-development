@@ -73,7 +73,7 @@ export function CalendarBrowser({ entries }: { entries: CalendarEntry[] }): JSX.
   const openKeys = open ?? months.slice(0, 3).map((m) => m.key)
   const upcomingCount = filtered.filter((e) => !isPast(e, now)).length
 
-  const feedPath = `/calendar/feed.ics${programme !== "all" ? `?programme=${programme}${group !== "all" ? `&group=${group}` : ""}` : ""}`
+  const feedPath = `/feed/calendar.ics${programme !== "all" ? `?programme=${programme}${group !== "all" ? `&group=${group}` : ""}` : ""}`
   const feedUrl = `${origin}${feedPath}`
   const webcal = feedUrl.replace(/^https?:/, "webcal:")
   const selection = programme === "all" ? "All programs" : group === "all" ? current.label : current.groups.find((g) => g.slug === group)?.label ?? current.label

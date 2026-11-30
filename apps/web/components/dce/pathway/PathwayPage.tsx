@@ -1,5 +1,5 @@
 import type { JSX } from "react"
-import Link from "next/link"
+import Link from "@/components/dce/LocaleLink"
 import { BirthYearFinder } from "@/components/dce/pathway/BirthYearFinder"
 
 /* Ported from the approved design (A+ Belgian red). Text in [brackets]

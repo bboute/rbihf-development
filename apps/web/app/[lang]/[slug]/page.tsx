@@ -1,6 +1,6 @@
 import type { JSX } from "react"
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/dce/LocaleLink";
 import { PortableText } from "@portabletext/react";
 import { getPageBySlug, getAllPages } from "@/lib/sanityClient";
 import { portableTextComponents } from "@/lib/portableTextComponents";

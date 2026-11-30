@@ -1,7 +1,7 @@
 "use client"
 
 import type { CSSProperties, JSX } from "react"
-import Link from "next/link"
+import Link from "@/components/dce/LocaleLink"
 import { useMemo, useState } from "react"
 import { categoryLabel, postDate, postHref, programmesOf, type NewsPost, type Programme } from "./newsUtils"
 
