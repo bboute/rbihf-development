@@ -5,7 +5,7 @@ import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import { NewsList } from "@/components/dce/news/NewsList"
 import type { NewsPost } from "@/components/dce/news/newsUtils"
 
-export const revalidate = 300
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: "News — Development Center of Excellence",

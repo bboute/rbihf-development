@@ -7,7 +7,7 @@ import { scopeCalendarEntries } from "@/lib/calendar"
 import { getCalendarEntries } from "@/lib/sanityClient"
 import { TalentPoolHub } from "@/components/dce/talentpool/TalentPoolHub"
 
-export const revalidate = 300
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: "Talent Pool — Development Center of Excellence",

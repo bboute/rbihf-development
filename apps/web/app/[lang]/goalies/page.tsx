@@ -6,7 +6,7 @@ import type { Metadata } from "next"
 import { getCalendarEntries } from "@/lib/sanityClient"
 import { GoaliePage } from "@/components/dce/goalies/GoaliePage"
 
-export const revalidate = 300
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: "Goalie Development — Development Center of Excellence",

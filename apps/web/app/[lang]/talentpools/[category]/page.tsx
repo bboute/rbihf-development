@@ -14,7 +14,7 @@ import { CategoryGirls } from "@/components/dce/talentpool/CategoryGirls"
 
 const COPY_PAGE: Record<string, CopyPage> = { u14: "categoryU14", u15: "categoryU15", u16: "categoryU16", girls: "categoryGirls" }
 
-export const revalidate = 300
+export const revalidate = 60
 
 type Props = { entries: CalendarEntry[]; next: NextEvent | null; c: Copy; x?: PageExtras }
 

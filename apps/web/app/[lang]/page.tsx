@@ -10,7 +10,7 @@ import { HomeNews, type HomePost } from "@/components/dce/home/HomeNews"
 import { getAllPosts, getCalendarEntries, getHomePage } from "@/lib/sanityClient"
 import type { CalendarEntry } from "@/lib/calendar"
 
-export const revalidate = 300
+export const revalidate = 60
 
 function nextUpFrom(entries: CalendarEntry[], loc: string): NextUp | null {
   const now = Date.now()

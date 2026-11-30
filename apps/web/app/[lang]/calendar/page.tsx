@@ -6,7 +6,7 @@ import Link from "@/components/dce/LocaleLink"
 import { getCalendarEntries } from "@/lib/sanityClient"
 import { CalendarBrowser } from "@/components/dce/calendar/CalendarBrowser"
 
-export const revalidate = 300
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: "Calendar — Development Center of Excellence",

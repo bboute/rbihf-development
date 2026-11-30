@@ -7,7 +7,7 @@ import { scopeCalendarEntries } from "@/lib/calendar"
 import { getCalendarEntries } from "@/lib/sanityClient"
 import { NationalTeamsHub } from "@/components/dce/nationalteams/NationalTeamsHub"
 
-export const revalidate = 300
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: "National Teams — Development Center of Excellence",

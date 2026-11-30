@@ -9,7 +9,7 @@ import { fmt } from "@/lib/copy/format"
 import { DATE_LOCALE, DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 import { categoryLabel, postDate, postHref, type NewsPost } from "@/components/dce/news/newsUtils"
 
-export const revalidate = 300
+export const revalidate = 60
 
 const HEAD = "var(--font-heading), 'Inter Tight', sans-serif"
 const R = "#C8102E"

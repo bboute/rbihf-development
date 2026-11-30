@@ -13,7 +13,7 @@ import { TeamU20Men } from "@/components/dce/nationalteams/TeamU20Men"
 
 const COPY_PAGE: Record<string, CopyPage> = { u18m: "teamU18Men", u18w: "teamU18Women", u20: "teamU20Men" }
 
-export const revalidate = 300
+export const revalidate = 60
 
 type Props = { entries: CalendarEntry[]; next: NextEvent | null; c: Copy; x?: PageExtras }
 
