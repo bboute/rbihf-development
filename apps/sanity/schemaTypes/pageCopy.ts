@@ -60,49 +60,14 @@ export const pageSettings = defineType({
   name: 'pageSettings',
   title: 'Page',
   type: 'document',
-  groups: [
-    {name: 'texts', title: 'Texts', default: true},
-    {name: 'photos', title: 'Photos', hidden: ({document}) => !(SLOTS[pageOf(document)] ?? []).length},
-    {name: 'staff', title: 'Staff', hidden: ({document}) => !(pageOf(document) in STAFF_PAGES)},
-  ],
+  fieldsets: [{name: 'photos', title: 'Photos', options: {collapsible: true, collapsed: false}}],
   fields: [
     defineField({name: 'page', title: 'Page', type: 'string', readOnly: true, hidden: true}),
-    defineField({
-      name: 'texts',
-      title: 'Texts',
-      type: 'array',
-      group: 'texts',
-      of: [
-        defineArrayMember({
-          type: 'object',
-          name: 'pageTextItem',
-          fields: [
-            defineField({name: 'nl', title: 'Nederlands', type: 'text'}),
-            defineField({name: 'fr', title: 'Français', type: 'text'}),
-            defineField({name: 'en', title: 'English', type: 'text'}),
-          ],
-        }),
-      ],
-      components: {input: PageTextsInput},
-    }),
-    ...Object.entries(PHOTO_FIELDS).map(([name, f]) =>
-      defineField({
-        name,
-        title: f.title,
-        description: f.description,
-        type: 'image',
-        options: {hotspot: true},
-        group: 'photos',
-        // Only show the photo areas this page has.
-        hidden: ({document}) => !(SLOTS[pageOf(document)] ?? []).includes(name),
-      }),
-    ),
     defineField({
       name: 'staff',
       title: 'Staff',
       type: 'array',
       description: 'Drag to change the order. Add people under "Staff" in the main menu first.',
-      group: 'staff',
       hidden: ({document}) => !(pageOf(document) in STAFF_PAGES),
       of: [
         defineArrayMember({
@@ -123,6 +88,36 @@ export const pageSettings = defineType({
           },
         }),
       ],
+    }),
+    ...Object.entries(PHOTO_FIELDS).map(([name, f]) =>
+      defineField({
+        name,
+        title: f.title,
+        description: f.description,
+        type: 'image',
+        options: {hotspot: true},
+        fieldset: 'photos',
+        // Only show the photo areas this page has.
+        hidden: ({document}) => !(SLOTS[pageOf(document)] ?? []).includes(name),
+      }),
+    ),
+    defineField({
+      name: 'texts',
+      title: 'Texts',
+      type: 'array',
+      description: 'All texts on this page, in page order. Switch language at the top.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'pageTextItem',
+          fields: [
+            defineField({name: 'nl', title: 'Nederlands', type: 'text'}),
+            defineField({name: 'fr', title: 'Français', type: 'text'}),
+            defineField({name: 'en', title: 'English', type: 'text'}),
+          ],
+        }),
+      ],
+      components: {input: PageTextsInput},
     }),
   ],
   preview: {

@@ -1,6 +1,7 @@
 import {useMemo, useState, type CSSProperties, type JSX} from 'react'
 import {insert, set, setIfMissing, unset, useFormValue, type ArrayOfObjectsInputProps} from 'sanity'
 import manifest from '../../web/lib/copy/manifest.json'
+import staffKeys from '../../web/lib/cms/staffKeys.json'
 
 /* All texts of one page as a form, with a language switch on top.
    Stored as an array [{_key: <text key>, nl, fr, en}] so every page shares the
@@ -51,7 +52,9 @@ export function PageTextsInput(props: ArrayOfObjectsInputProps): JSX.Element {
 
   if (!page) return <div style={muted}>This document is not linked to a website page.</div>
 
-  const entries = page.entries.filter((e) => !(page.id === 'faq' && FAQ_KEY.test(e.key)))
+  // Staff names and roles come from the Staff list above, not from texts.
+  const hidden = new Set((staffKeys as Record<string, string[]>)[page.id] ?? [])
+  const entries = page.entries.filter((e) => !hidden.has(e.key) && !(page.id === 'faq' && FAQ_KEY.test(e.key)))
   const q = query.trim().toLowerCase()
   const matches = (e: Entry) => {
     if (!q) return true
