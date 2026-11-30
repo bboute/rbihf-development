@@ -1,6 +1,6 @@
 import type {StructureBuilder, StructureResolver} from 'sanity/structure'
 import {pathwayPages} from '../../content/pathwayPages'
-import {pageCopyPages, settingsPages} from './schemaTypes/pageCopy'
+import {pageCopyPages} from './schemaTypes/pageCopy'
 import {FAQ_TOPICS} from './schemaTypes/siteContent'
 
 const list = (S: StructureBuilder, type: string, title: string) =>
@@ -14,46 +14,23 @@ export const deskStructure: StructureResolver = (S) =>
     .title('Content')
     .items([
       S.listItem()
-        .title('Page texts & photos (NL · FR · EN)')
+        .title('Pages (NL · FR · EN)')
         .child(
           S.list()
             .title('Pages')
-            .items([
-              S.listItem()
-                .title('Search all texts')
-                .schemaType('pageText')
-                .child(S.documentTypeList('pageText').title('All texts')),
-              S.divider(),
-              ...pageCopyPages.map((page) => {
-                const settings = settingsPages.find((p) => p.id === page.id)
-                const texts = S.documentTypeList('pageText')
-                  .title(`Texts · ${page.title}`)
-                  .filter('_type == "pageText" && page == $page')
-                  .params({page: page.id})
-                  .defaultOrdering([{field: 'order', direction: 'asc'}])
-                const settingsTitle = settings?.photos && settings.staff ? 'Photos & staff' : settings?.staff ? 'Staff' : 'Photos'
-                return S.listItem()
+            .items(
+              pageCopyPages.map((page) =>
+                S.listItem()
                   .title(page.title)
                   .child(
-                    settings
-                      ? S.list()
-                          .title(page.title)
-                          .items([
-                            S.listItem()
-                              .title(settingsTitle)
-                              .child(
-                                S.document()
-                                  .title(`${settingsTitle} · ${page.title}`)
-                                  .schemaType('pageSettings')
-                                  .documentId(`page-${page.id}`)
-                                  .initialValueTemplate('pageSettings-page', {page: page.id}),
-                              ),
-                            S.listItem().title('Texts').child(texts),
-                          ])
-                      : texts,
-                  )
-              }),
-            ]),
+                    S.document()
+                      .title(page.title)
+                      .schemaType('pageSettings')
+                      .documentId(`page-${page.id}`)
+                      .initialValueTemplate('pageSettings-page', {page: page.id}),
+                  ),
+              ),
+            ),
         ),
       S.listItem()
         .title('News')

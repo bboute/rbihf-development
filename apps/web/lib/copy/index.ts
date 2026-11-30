@@ -1,6 +1,6 @@
 /* Page texts. English defaults and draft NL/FR translations are bundled so
    the site always has text; editors override any of it in Sanity
-   (one "pageText" document per text, with nl / fr / en). */
+   (the "texts" of the page-<page> document, with nl / fr / en). */
 import { sanityClient } from "@/lib/sanityClient"
 import type { Locale } from "@/lib/i18n"
 import { EN, BUNDLED, type CopyPage } from "./pages.generated"
@@ -13,8 +13,8 @@ type SanityText = { key: string; nl?: string | null; fr?: string | null; en?: st
 async function fromSanity(page: CopyPage): Promise<Map<string, SanityText>> {
   try {
     const rows = await sanityClient.fetch<SanityText[] | null>(
-      `*[_type == "pageText" && page == $page]{ key, "nl": text.nl, "fr": text.fr, "en": text.en }`,
-      { page },
+      `*[_id == $id][0].texts[]{ "key": _key, nl, fr, en }`,
+      { id: `page-${page}` },
       { next: { revalidate: 300, tags: [`copy-${page}`] } },
     )
     return new Map((rows ?? []).map((r) => [r.key, r]))

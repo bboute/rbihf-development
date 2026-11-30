@@ -1,20 +1,17 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {PageTextsInput} from '../components/PageTextsInput'
 import manifest from '../../web/lib/copy/manifest.json'
 import photoSlots from '../../web/lib/cms/photoSlots.json'
 
 /**
- * Page texts and photos.
+ * Pages. Each website page is one "pageSettings" document (id page-<page>)
+ * with its texts (a form with a language switch, see PageTextsInput), its
+ * photos and its staff list.
  *
- * Every text on the website is its own small "pageText" document (id
- * text-<page>-<key>) with Dutch, French and English. Keeping texts as
- * documents with the same few fields, instead of one field per text, keeps
- * the dataset far below Sanity's limit on distinct field names, and lets
- * editors search across all texts. Texts are created by the seed
- * (apps/sanity/seed); editors only change them. Empty languages fall back to
+ * Texts are stored as an array [{_key: <text key>, nl, fr, en}], so all
+ * pages share the same few field names and the dataset stays far below
+ * Sanity's limit of 2,000 distinct field names. Empty languages fall back to
  * the website's built-in text.
- *
- * Photos and the staff list of a page live in one "pageSettings" document
- * (id page-<page>), shown as "Photos & staff".
  */
 
 type Page = {id: string; title: string}
@@ -32,27 +29,6 @@ export const localeText = defineType({
     defineField({name: 'fr', title: 'Français', type: 'text', rows: 2}),
     defineField({name: 'en', title: 'English', type: 'text', rows: 2}),
   ],
-})
-
-export const pageText = defineType({
-  name: 'pageText',
-  title: 'Page text',
-  type: 'document',
-  fields: [
-    defineField({name: 'text', title: 'Text', type: 'localeText'}),
-    defineField({name: 'page', title: 'Page', type: 'string', readOnly: true}),
-    defineField({name: 'section', title: 'Section', type: 'string', readOnly: true}),
-    defineField({name: 'key', title: 'Key', type: 'string', readOnly: true, hidden: true}),
-    defineField({name: 'order', title: 'Order', type: 'number', readOnly: true, hidden: true}),
-  ],
-  orderings: [{title: 'Page order', name: 'order', by: [{field: 'order', direction: 'asc'}]}],
-  preview: {
-    select: {nl: 'text.nl', en: 'text.en', section: 'section', page: 'page'},
-    prepare: ({nl, en, section, page}) => ({
-      title: nl || en || '(empty)',
-      subtitle: [pageTitle(page), section].filter(Boolean).join(' · '),
-    }),
-  },
 })
 
 const PHOTO_FIELDS: Record<string, {title: string; description: string}> = {
@@ -77,19 +53,38 @@ export const STAFF_PAGES: Record<string, string> = {
   goalies: 'Staff cards on the page. The contact person is also shown on the contact page.',
 }
 
-/** Pages that get a "Photos & staff" document. */
-export const settingsPages = pageCopyPages
-  .filter((p) => (SLOTS[p.id] ?? []).length || p.id in STAFF_PAGES)
-  .map((p) => ({...p, photos: (SLOTS[p.id] ?? []).length > 0, staff: p.id in STAFF_PAGES}))
 
 const pageOf = (document: unknown) => String((document as {page?: string} | undefined)?.page ?? '')
 
 export const pageSettings = defineType({
   name: 'pageSettings',
-  title: 'Photos & staff',
+  title: 'Page',
   type: 'document',
+  groups: [
+    {name: 'texts', title: 'Texts', default: true},
+    {name: 'photos', title: 'Photos', hidden: ({document}) => !(SLOTS[pageOf(document)] ?? []).length},
+    {name: 'staff', title: 'Staff', hidden: ({document}) => !(pageOf(document) in STAFF_PAGES)},
+  ],
   fields: [
     defineField({name: 'page', title: 'Page', type: 'string', readOnly: true, hidden: true}),
+    defineField({
+      name: 'texts',
+      title: 'Texts',
+      type: 'array',
+      group: 'texts',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'pageTextItem',
+          fields: [
+            defineField({name: 'nl', title: 'Nederlands', type: 'text'}),
+            defineField({name: 'fr', title: 'Français', type: 'text'}),
+            defineField({name: 'en', title: 'English', type: 'text'}),
+          ],
+        }),
+      ],
+      components: {input: PageTextsInput},
+    }),
     ...Object.entries(PHOTO_FIELDS).map(([name, f]) =>
       defineField({
         name,
@@ -97,6 +92,7 @@ export const pageSettings = defineType({
         description: f.description,
         type: 'image',
         options: {hotspot: true},
+        group: 'photos',
         // Only show the photo areas this page has.
         hidden: ({document}) => !(SLOTS[pageOf(document)] ?? []).includes(name),
       }),
@@ -106,6 +102,7 @@ export const pageSettings = defineType({
       title: 'Staff',
       type: 'array',
       description: 'Drag to change the order. Add people under "Staff" in the main menu first.',
+      group: 'staff',
       hidden: ({document}) => !(pageOf(document) in STAFF_PAGES),
       of: [
         defineArrayMember({
@@ -130,6 +127,6 @@ export const pageSettings = defineType({
   ],
   preview: {
     select: {page: 'page', media: 'hero'},
-    prepare: ({page, media}) => ({title: `Photos & staff · ${pageTitle(page)}`, media}),
+    prepare: ({page, media}) => ({title: pageTitle(page), media}),
   },
 })

@@ -2,12 +2,13 @@
 
 `page-copy.ndjson` holds the starting content for the new website:
 
-- every text on the website as a `pageText` document (id `text-<page>-<key>`),
-  in Dutch, French and English (the Dutch and French are drafts to review);
+- one document per website page (id `page-<page>`) with all its texts in
+  Dutch, French and English (the Dutch and French are drafts to review);
 - the 15 FAQ questions as `faqItem` documents ("Questions (FAQ)").
 
-Texts are separate small documents with the same few fields, so the dataset
-stays far below Sanity's limit of 2,000 distinct field names.
+Texts are stored as an array of {_key, nl, fr, en} items, so every page uses
+the same few field names and the dataset stays far below Sanity's limit of
+2,000 distinct field names.
 
 Load it once into the `production` dataset (after deploying the studio):
 
