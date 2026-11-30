@@ -1,10 +1,25 @@
 import {StructureResolver} from 'sanity/structure'
 import {pathwayPages} from '../../content/pathwayPages'
+import {pageCopyPages} from './schemaTypes/pageCopy'
 
 export const deskStructure: StructureResolver = (S) =>
   S.list()
     .title('Content')
     .items([
+      S.listItem()
+        .title('Page texts (NL · FR · EN)')
+        .child(
+          S.list()
+            .title('Page texts')
+            .items(
+              pageCopyPages.map((page) =>
+                S.listItem()
+                  .title(page.title)
+                  .child(S.document().schemaType(`copy_${page.id}`).documentId(`copy-${page.id}`)),
+              ),
+            ),
+        ),
+      S.divider(),
       S.listItem()
         .title('Home Page')
         .child(S.document().schemaType('homePage').documentId('home-page')),

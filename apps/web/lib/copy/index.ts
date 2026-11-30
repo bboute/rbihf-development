@@ -1,6 +1,6 @@
 /* Page texts. English defaults and draft NL/FR translations are bundled so
    the site always has text; editors override any of it in Sanity
-   (document "copy.<page>", one field per text with nl / fr / en). */
+   (document "copy-<page>", one field per text with nl / fr / en). */
 import { sanityClient } from "@/lib/sanityClient"
 import type { Locale } from "@/lib/i18n"
 import en_calendar from "./en/calendar.json"
@@ -121,8 +121,8 @@ async function fromSanity(page: CopyPage): Promise<SanityCopy | null> {
   try {
     return await sanityClient.fetch<SanityCopy | null>(
       `*[_id == $id][0]`,
-      { id: `copy.${page}` },
-      { next: { revalidate: 300, tags: [`copy.${page}`] } },
+      { id: `copy-${page}` },
+      { next: { revalidate: 300, tags: [`copy-${page}`] } },
     )
   } catch {
     return null

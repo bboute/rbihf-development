@@ -13,6 +13,7 @@ import {talentPoolPage, nationalTeamsPage} from './hubPage'
 import {eventLabels} from './eventLabels'
 import {pathwayPage} from './pathwayPage'
 import {contentSectionTypes} from './contentSections'
+import {localeText, pageCopyTypes} from './pageCopy'
 
 export const schemaTypes = [
   ...contentSectionTypes,
@@ -31,4 +32,6 @@ export const schemaTypes = [
   nationalTeamsPage,
   eventLabels,
   pathwayPage,
+  localeText,
+  ...pageCopyTypes,
 ]

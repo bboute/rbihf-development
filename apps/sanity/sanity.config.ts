@@ -4,7 +4,15 @@ import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
 import {deskStructure} from './deskStructure'
 
-const hubPageTypes = new Set(['talentPoolPage', 'nationalTeamsPage', 'eventLabels', 'pathwayPage'])
+import {pageCopyPages} from './schemaTypes/pageCopy'
+
+const hubPageTypes = new Set([
+  'talentPoolPage',
+  'nationalTeamsPage',
+  'eventLabels',
+  'pathwayPage',
+  ...pageCopyPages.map((p) => `copy_${p.id}`),
+])
 
 export default defineConfig({
   name: 'default',
