@@ -163,3 +163,14 @@
   .dce-climb-step { min-height: 0 !important; flex: none !important; }
 }
 
+
+/* Home philosophy block */
+.dce-phil-item:hover .dce-phil-bar { width: 100% !important; }
+.dce-phil-link { transition: background 0.2s ease, border-color 0.2s ease; }
+.dce-phil-link:hover { background: #C8102E; border-color: #C8102E !important; }
+.dce-phil-link:hover .dce-arr path { stroke: #FFFFFF; }
+@media (max-width: 900px) {
+  .dce-phil-list { grid-template-columns: minmax(0, 1fr) !important; margin-top: 56px !important; }
+  .dce-phil-item { padding-right: 0 !important; padding-bottom: 28px !important; }
+  .dce-phil-star { right: -260px !important; opacity: 0.05 !important; }
+}
