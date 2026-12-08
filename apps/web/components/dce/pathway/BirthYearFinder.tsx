@@ -43,12 +43,16 @@ function category(age: number, girls: boolean, c: Copy): Cat {
   return { name: c.bf_senior ?? "", kind: c.bf_kindSenior ?? "", look: "senior", href: "https://www.rbihf.be" }
 }
 
+/* Colour always means the category (same as the rest of the site: red for
+   Talent Pool, dark for national teams). The current season is marked
+   separately, with a ring and a "This season" tag. */
 const LOOKS: Record<Look, CSSProperties> = {
   club: { background: "#FFFFFF", color: "#5A606B", boxShadow: "inset 0 0 0 1px #D8DADE" },
-  tp: { background: "#F6F4F3", color: "#16181C" },
+  tp: { background: "rgba(200,16,46,0.08)", color: "#16181C" },
   nt: { background: "#16181C", color: "#FFFFFF" },
   senior: { background: "#FFFFFF", color: "#5A606B", boxShadow: "inset 0 0 0 1px #D8DADE" },
 }
+const KIND_COLOR: Record<Look, string> = { club: "#5A606B", tp: R, nt: "#C9CCD1", senior: "#5A606B" }
 
 const tab = (on: boolean): CSSProperties => ({
   appearance: "none",
@@ -161,13 +165,19 @@ export function BirthYearFinder({ c }: { c: Copy }): JSX.Element {
                 padding: "20px 22px",
                 boxSizing: "border-box",
                 position: "relative",
-                ...(r.now ? { background: R, color: "#FFFFFF" } : LOOKS[r.cat.look]),
+                ...LOOKS[r.cat.look],
+                ...(r.now ? { boxShadow: `inset 0 0 0 3px ${R}` } : {}),
               }}
             >
+              {r.now ? (
+                <span style={{ position: "absolute", top: 0, left: 0, background: R, color: "#FFFFFF", fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", padding: "5px 10px" }}>
+                  {c.bf_thisSeason}
+                </span>
+              ) : null}
               <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: "0.04em", opacity: 0.8 }}>{r.season}</span>
               <span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 30, letterSpacing: "-0.03em", lineHeight: 1 }}>{r.cat.name}</span>
-              <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", opacity: 0.85 }}>
-                {r.now ? `${c.bf_thisSeason} · ${r.cat.kind}` : r.cat.kind}
+              <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: KIND_COLOR[r.cat.look] }}>
+                {r.cat.kind}
               </span>
             </li>
           ))}
