@@ -26,7 +26,7 @@ export function Philosophy({ c }: { c: Copy }): JSX.Element {
       </svg>
 
       {/* The star, large and quiet, bleeding off the right edge. */}
-      <div aria-hidden="true" className="dce-phil-star" style={{ position: "absolute", right: "-140px", top: "50%", transform: "translateY(-50%) rotate(-8deg)", opacity: 0.07, pointerEvents: "none" }}>
+      <div aria-hidden="true" className="dce-phil-star" style={{ position: "absolute", right: "-220px", top: "50%", transform: "translateY(-50%) rotate(-8deg)", opacity: 0.05, pointerEvents: "none" }}>
         <StarMark size={720} tone="dark" />
       </div>
 
