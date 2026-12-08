@@ -572,7 +572,7 @@
     },
     {
      "name": "g5",
-     "title": "5. Every season"
+     "title": "5. Talent Pool U14"
     }
    ],
    "entries": [
@@ -752,103 +752,93 @@
      "group": "g4"
     },
     {
-     "key": "ps_boys",
-     "en": "Boys",
+     "key": "grp_u14_name",
+     "en": "Talent Pool U14",
      "group": "g5"
     },
     {
-     "key": "ps_girls",
-     "en": "Girls",
+     "key": "grp_u14_focus",
+     "en": "Cohesion",
      "group": "g5"
     },
     {
-     "key": "ps_k_club",
-     "en": "Start",
+     "key": "grp_u14_text",
+     "en": "A first look beyond your club: building a team with players from all over Belgium. The season ends with a camp in Poland.",
      "group": "g5"
     },
     {
-     "key": "ps_k_sel",
-     "en": "Every season",
+     "key": "grp_u15_name",
+     "en": "Talent Pool U15",
      "group": "g5"
     },
     {
-     "key": "ps_k_tp",
-     "en": "Talent Pool",
+     "key": "grp_u15_focus",
+     "en": "International experience",
      "group": "g5"
     },
     {
-     "key": "ps_k_nt",
-     "en": "National team",
+     "key": "grp_u15_text",
+     "en": "Playing and training together with other countries in a development setting, at four to five U15 Nations Development Series events.",
      "group": "g5"
     },
     {
-     "key": "ps_club_name",
-     "en": "Your club",
+     "key": "grp_u16_name",
+     "en": "Talent Pool U16",
      "group": "g5"
     },
     {
-     "key": "ps_club_text",
-     "en": "Play, train and develop in your own club. This is where every player starts.",
+     "key": "grp_u16_focus",
+     "en": "Pre-selection",
      "group": "g5"
     },
     {
-     "key": "ps_sel_name",
-     "en": "Selection day",
+     "key": "grp_u16_text",
+     "en": "The step towards the U18 national team. Friendlies and tournaments show who performs on the international stage: no more development games.",
      "group": "g5"
     },
     {
-     "key": "ps_sel_text",
-     "en": "Clubs send players, federation scouts call them up. 3 vs 3 on the ice plus physical testing.",
-     "group": "g5"
-    },
-    {
-     "key": "ps_tp_name",
-     "en": "Talent Pool",
-     "group": "g5"
-    },
-    {
-     "key": "ps_tp_text",
-     "en": "U14, U15 and U16. Talent Pool days, camps and the goalie track, next to club hockey.",
-     "group": "g5"
-    },
-    {
-     "key": "ps_u18m_name",
+     "key": "grp_u18_name",
      "en": "U18 Men",
      "group": "g5"
     },
     {
-     "key": "ps_u18m_text",
-     "en": "The first national team. Training camps and the IIHF U18 World Championship.",
+     "key": "grp_u18_focus",
+     "en": "The real deal",
      "group": "g5"
     },
     {
-     "key": "ps_u20_name",
+     "key": "grp_u18_text",
+     "en": "Only the 20 best players are selected, and the season builds to the IIHF U18 World Championship.",
+     "group": "g5"
+    },
+    {
+     "key": "grp_u20_name",
      "en": "U20 Men",
      "group": "g5"
     },
     {
-     "key": "ps_u20_text",
-     "en": "The last youth step: the IIHF U20 World Championship, the bridge to senior hockey.",
+     "key": "grp_u20_focus",
+     "en": "The real deal",
      "group": "g5"
     },
     {
-     "key": "ps_tpg_name",
-     "en": "Talent Pool Girls",
+     "key": "grp_u20_text",
+     "en": "The same approach, one step higher: the 20 best players, building to the IIHF U20 World Championship.",
      "group": "g5"
     },
     {
-     "key": "ps_tpg_text",
-     "en": "One combined Talent Pool for girls U14 to U16, with its own days and camps.",
+     "key": "grp_join",
+     "en": "Not every player starts at U14. Every season clubs propose players and our scouts follow them, so you can step in at any stage.",
      "group": "g5"
     },
     {
-     "key": "ps_u18w_name",
-     "en": "U18 Women",
+     "key": "grp_girls",
+     "en": "Girls U14–16 train together in one Talent Pool and move on to the U18 Women.",
      "group": "g5"
     },
     {
-     "key": "ps_u18w_text",
-     "en": "The national team for girls: training camps and the IIHF U18 Women's World Championship.",
+     "key": "grp_girls_link",
+     "en": "Girls Talent Pool",
      "group": "g5"
     }
    ]
