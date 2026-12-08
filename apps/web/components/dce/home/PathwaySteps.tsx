@@ -19,6 +19,13 @@ const KINDS: Record<Kind, { node: CSSProperties; color: string; seg: string }> =
 
 type Step = { id: string; kind: Kind; href: string }
 
+const STEP_BG: Record<Kind, string> = {
+  club: "transparent",
+  sel: "#FAFAFA",
+  tp: "rgba(200,16,46,0.07)",
+  nt: "#F6F4F3",
+}
+
 const ROUTES: Record<"boys" | "girls", Step[]> = {
   boys: [
     { id: "club", kind: "club", href: "/pathway" },
@@ -77,30 +84,35 @@ export function PathwaySteps({ c }: { c: Copy }): JSX.Element {
           ))}
         </div>
 
-        <ol style={{ listStyle: "none", margin: 0, padding: "0 36px", display: "flex", flexWrap: "wrap", rowGap: 40 }}>
+        {/* The climb: each stage sits a step higher than the one before. */}
+        <ol className="dce-climb" style={{ listStyle: "none", margin: 0, padding: "0 36px", display: "flex", alignItems: "flex-end", gap: 8 }}>
           {steps.map((step, i) => {
             const kind = KINDS[step.kind]
             const name = c[`ps_${step.id}_name`]
             const text = c[`ps_${step.id}_text`]
-            const next = steps[i + 1]
+            const rise = steps.length > 1 ? i / (steps.length - 1) : 1
             return (
-              <li key={step.id} style={{ flex: "1 1 200px", minWidth: 200, paddingRight: 28, boxSizing: "border-box" }}>
-                <div style={{ position: "relative", height: 22, marginBottom: 28 }}>
-                  {next ? (
-                    <span aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: 10, height: 2, background: KINDS[next.kind].seg }} />
-                  ) : null}
-                  <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, width: 22, height: 22, borderRadius: "50%", boxSizing: "border-box", ...kind.node }} />
-                </div>
-                <span style={{ fontFamily: HEAD, fontWeight: 500, fontSize: 15, color: step.kind === "club" ? "#8C919A" : "#16181C" }}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <Link href={step.href} style={{ display: "block", marginTop: 8, fontFamily: HEAD, fontWeight: 600, fontSize: 24, letterSpacing: "-0.02em", lineHeight: 1.1, textDecoration: "none" }}>
-                  {name}
-                </Link>
-                <span style={{ display: "block", marginTop: 6, fontSize: 13, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: kind.color }}>
+              <li
+                key={step.id}
+                className="dce-climb-step"
+                style={{
+                  flex: "1 1 0",
+                  minWidth: 0,
+                  minHeight: Math.round(230 + rise * 200),
+                  boxSizing: "border-box",
+                  padding: "22px 22px 28px",
+                  borderTop: `3px solid ${kind.color}`,
+                  background: STEP_BG[step.kind],
+                }}
+              >
+                <span style={{ display: "block", fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: kind.color }}>
                   {c[`ps_k_${step.kind}`]}
                 </span>
-                <p style={{ margin: "12px 0 0", fontSize: 15, lineHeight: 1.55, color: "#5A606B", maxWidth: 230 }}>{text}</p>
+                <Link href={step.href} style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10, fontFamily: HEAD, fontWeight: 600, fontSize: 24, letterSpacing: "-0.02em", lineHeight: 1.1, textDecoration: "none" }}>
+                  {name}
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" className="dce-arr" style={{ flex: "none" }}><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke={BRAND} strokeWidth="1.6" /></svg>
+                </Link>
+                <p style={{ margin: "12px 0 0", fontSize: 15, lineHeight: 1.55, color: "#5A606B" }}>{text}</p>
               </li>
             )
           })}
