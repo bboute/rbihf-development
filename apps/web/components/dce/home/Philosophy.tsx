@@ -43,10 +43,7 @@ export function Philosophy({ c }: { c: Copy }): JSX.Element {
           {principles.map(([title, text], i) => (
             <li key={i} className="dce-phil-item" style={{ position: "relative", padding: "36px 40px 8px 0", borderTop: "1px solid rgba(255,255,255,0.18)" }}>
               <span aria-hidden="true" className="dce-phil-bar" style={{ position: "absolute", left: 0, top: "-1px", height: "3px", width: "40px", background: BRAND, transition: "width 0.4s ease" }} />
-              <span style={{ display: "block", fontFamily: HEAD, fontWeight: 600, fontSize: "14px", color: BRAND, letterSpacing: "0.04em" }}>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span style={{ display: "block", marginTop: "14px", fontFamily: HEAD, fontWeight: 600, fontSize: "26px", lineHeight: 1.15, letterSpacing: "-0.02em" }}>{title}</span>
+              <span style={{ display: "block", fontFamily: HEAD, fontWeight: 600, fontSize: "26px", lineHeight: 1.15, letterSpacing: "-0.02em" }}>{title}</span>
               <span style={{ display: "block", marginTop: "12px", fontSize: "16px", lineHeight: "1.6", color: "#AEB2BA", maxWidth: "340px" }}>{text}</span>
             </li>
           ))}
